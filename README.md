@@ -1,152 +1,145 @@
-# l2s4-projet-2025
+# Greece Mythology
+# Team
+## Customer
+- [Jean-Stéphane Varré](jean-stephane.varre@univ-lille.fr)
+- [Imen Sayar](imen.sayar@univ-lille.fr)
+## Developers
+- [Mathéo CASTRE](matheo.castre.etu@univ-lille.fr)
+- [Antoine DIREZ](antoine.direz.etu@univ-lille.fr)
+- [Maxence MAGRAS](maxence.magras.etu@univ-lille.fr)
+- [Axelle VIANDIER](axelle.viandier2.etu@univ-lille.fr)
 
-Vous devez *forker* ce projet dans votre espace de travail Gitlab (bouton `Fork`) et vidéo sur le [portail](https://www.fil.univ-lille.fr/portail/index.php?dipl=L&sem=S4&ue=Projet&label=Documents)
-Un unique fork doit être réalisé par équipe.
-
-Une fois cela réalisé, supprimer ces premières lignes et remplissez les noms des membres de votre équipe.
-N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du projet, ainsi que votre enseignant·e (statut Maintainer).
-
-# Equipe
-
-- Mathéo  CASTRE
-- Antoine DIREZ
-- Maxence MAGRAS
-- Axelle  VIANDIER
-
-# Sujet
+# Subject
 
 [Le sujet 2025](https://www.fil.univ-lille.fr/~varre/portail/l2s4-projet/sujet2025.pdf)
 
-# Livrables
+# Deliverables
 
-Les paragraphes concernant les livrables doivent être rempli avant la date de rendu du livrable. A chaque fois on décrira l'état du projet par rapport aux objectifs du livrable. Il est attendu un texte de plusieurs lignes qui explique la modélisation choisie, et/ou les algorithmes choisis et/ou les modifications apportées à la modélisation du livrable précédent.
+[//]: # (Les paragraphes concernant les livrables doivent être rempli avant la date de rendu du livrable. 
+A chaque fois on décrira l'état du projet par rapport aux objectifs du livrable. 
+Il est attendu un texte de plusieurs lignes qui explique la modélisation choisie, et/ou les algorithmes choisis 
+et/ou les modifications apportées à la modélisation du livrable précédent.
+Un lien vers une image de l'UML doit être fourni &#40;une photo d'un diagramme UML fait à la main est suffisant&#41;.)
 
-Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
+## Deliverable  1
 
-## Livrable 1
+### Achievement of objectives
 
-### Atteinte des objectifs
+### Remaining issues to be resolved
 
-### Difficultés restant à résoudre
+## Deliverable  2
 
-## Livrable 2
+### Achievement of objectives
 
-### Atteinte des objectifs
+### Remaining issues to be resolved
 
-### Difficultés restant à résoudre
+## Deliverable  3
 
-## Livrable 3
+### Achievement of objectives
 
-### Atteinte des objectifs
+### Remaining issues to be resolved
 
-### Difficultés restant à résoudre
+## Deliverable  4
 
-## Livrable 4
+### Achievement of objectives
 
-### Atteinte des objectifs
+### Remaining issues to be resolved
 
-### Difficultés restant à résoudre
+# Logbook
 
-# Journal de bord
+The logbook must be filled out at the end of each supervised session and before leaving the room.
 
-Le journal de bord doit être rempli à la fin de chaque séance encadrée, et avant de quitter la salle. 
+For each week, the following should be included:
+- What has been achieved, the difficulties encountered, and how they were overcome (content is expected, not just a sentence like "all objectives were achieved")
+- The list of objectives to be completed before the next supervised session
 
-Pour chaque semaine on y trouvera :
-- ce qui a été réalisé, les difficultés rencontrées et comment elles ont été surmontées (on attend du contenu, pas uniquement une phrase du type "tous les objectifs ont été atteints")
-- la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
+## Week 1: Friday, January 10, 2025
+No missing.
+The group was created on this day.
+### What has been achieved
+We established a communication method (Discord) and set up the main ideas for our project.
+### Difficulties encountered
+We had some difficulties understanding each other at the beginning, especially regarding the project's vision.
+This was quickly resolved.
+### Objectives for the week
+We need to complete the modeling so that we can get started quickly.
 
-## Semaine 1
+## Week 2: Monday, January 13th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Ce qui a été réalisé
+## Week 3: Monday, January 20th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Difficultés rencontrées
+## Week 4 (Deliverable  1): Monday, January 27th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Objectifs pour la semaine
+## Week 5: Monday, February 3rd, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-## Semaine 2
+## Week 6: Monday, February 10th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Ce qui a été réalisé
+## Week 7 (Deliverable  2): Monday, February 24th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Difficultés rencontrées
+## Week 8: Monday, March 3rd, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Objectifs pour la semaine
+## Week 9: Monday, March 10th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-## Semaine 3
+## Week 10: Monday, March 17th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Ce qui a été réalisé
+## Week 11 (Deliverable  3): Monday, March 24th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives for the week
 
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 4
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 5
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 6
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 7
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 8
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 9
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 10
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 11
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour la semaine
-
-## Semaine 12
-
-### Ce qui a été réalisé
-
-### Difficultés rencontrées
-
-### Objectifs pour finaliser le projet
+## Week 12: Monday, March 31st, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
+
+## Week 13 (Educational interruption): Monday, April 7th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
+
+## Week 14 (Educational interruption): Monday, April 14th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
+
+## Week 15 (Exams): Monday, April 21st, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
+
+## Week 16 (Deliverable  4): Monday, April 28th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
+
+## Week 17: Monday, May 5th, 2025
+### What has been achieved
+### Difficulties encountered
+### Objectives to finalize the project
