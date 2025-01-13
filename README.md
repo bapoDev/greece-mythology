@@ -73,6 +73,7 @@ We thought about a player class to add in the UML and we remade the UML in draw.
 We modified the generation algorithm to better represent the different islands.
 We got an idea on how to represent resources.
 We have a map generation algorithm.
+We have the Game Launcher algorithm.
 ### Difficulties encountered
 We had difficulties finding a way to manage the game resources and how the buildings behave between games.
 ### Objectives for the week
