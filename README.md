@@ -65,9 +65,15 @@ This was quickly resolved.
 We need to complete the modeling so that we can get started quickly.
 
 ## Week 2: Monday, January 13th, 2025
+Two absents.
 ### What has been achieved
+We thought about a player class to add in the UML and we remade the UML in draw.io.
+We modified the generation algorithm to better represent the different islands.
+We got an idea on how to represent resources.
 ### Difficulties encountered
+We had difficulties finding a way to manage the game resources and how the buildings behave between games.
 ### Objectives for the week
+Have a final UML for the project.
 
 ## Week 3: Monday, January 20th, 2025
 ### What has been achieved
