@@ -80,9 +80,14 @@ We had difficulties finding a way to manage the game resources and how the build
 Have a final UML for the project.
 
 ## Week 3: Monday, January 20th, 2025
+One absent...
+- Axelle VIANDIER
 ### What has been achieved
+We continued the UML with a new Resource modelisation, new Tile moedlisation, new Building modelisation and a new class for the Map.
 ### Difficulties encountered
+How to modelise the Resources...
 ### Objectives for the week
+Finish the Map and Resource modelisation and pseudocode this.
 
 ## Week 4 (Deliverable  1): Monday, January 27th, 2025
 ### What has been achieved
