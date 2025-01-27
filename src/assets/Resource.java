@@ -1,7 +1,7 @@
 public enum Resource{
     OCEAN,
     PLAIN,
-    MONTAIN,
+    MOUNTAIN,
     CROP,
     FOREST
 }
