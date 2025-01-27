@@ -23,13 +23,24 @@ public class Region {
         this.sizeX = sizeX;
         this.sizeY = sizeY;
 
-        initializeMap();
+        initializeRegion();
     }
 
+    /**
+     * Get the max number of islands that can be created.
+     *
+     * @return The number.
+     * */
     private int getMaxLand() {
         return (int) ((sizeX * sizeY) * extension.getRatio());
     }
 
+    /**
+     * Get all neighbors of coords.
+     *
+     * @param coords The coords of {@link Biome}.
+     * @return The list of neighbors.
+     * */
     private List<int[]> getNeighbors(int[] coords) {
         ArrayList<int[]> neighbors = new ArrayList<>();
         if (coords[1] > 0)
@@ -43,15 +54,21 @@ public class Region {
         return neighbors;
     }
 
+    /**
+     * Get all neighbors where this coords can extend its island.
+     *
+     * @param coords The coords of {@link Biome}.
+     * @return The list of neighbors.
+     * */
     private List<int[]> getFreeNeighbors(int[] coords) {
         Island myIsland = getBiome(coords).getIsland();
         List<int[]> freeNeighbors = new ArrayList<>();
         for (int[] neighbor : getNeighbors(coords)){
-            Biome tile = getBiome(neighbor);
+            Biome neighboringBiome = getBiome(neighbor);
             for (int[] subNeighbor : getNeighbors(coords)){
-                if (tile == null) {
-                    Island island = getBiome(subNeighbor).getIsland();
-                    if (island == null || island == myIsland)
+                if (neighboringBiome == null) {
+                    Island subNeighboringIsland = getBiome(subNeighbor).getIsland();
+                    if (subNeighboringIsland == null || subNeighboringIsland == myIsland)
                         freeNeighbors.add(neighbor);
                 }
             }
@@ -59,6 +76,11 @@ public class Region {
         return freeNeighbors;
     }
 
+    /**
+     * Is this coords surrounded by `null`?
+     *
+     * @return Yes or no.
+     * */
     private boolean isSurroundedByNothing(int[] coords) {
         List<int[]> neighbors = getNeighbors(coords);
         for (int[] neighbor : neighbors){
@@ -69,27 +91,61 @@ public class Region {
         return true;
     }
 
+    /**
+     * Isn't this coords surrounded only by `null`?
+     *
+     * @return Yes or no.
+     * */
     private boolean atLeastOneNeighborIsNotEmpty(int[] coords) {
         return !isSurroundedByNothing(coords);
     }
 
+    /**
+     * Get the biome of this coords x and y.
+     *
+     * @param x The x's position.
+     * @param y The y's position.
+     * @return The biome.
+     * */
     public Biome getBiome(int x, int y) {
         return biomes[y][x];
     }
 
+    /**
+     * Get the biome of this coords x and y.
+     *
+     * @param coords The x and y's position.
+     * @return The biome.
+     * */
     public Biome getBiome(int[] coords) {
         return getBiome(coords[0], coords[1]);
     }
 
-    public void setTile(int x, int y, Biome biome) {
+    /**
+     * Set the biome of this coords x and y.
+     *
+     * @param x The x's position.
+     * @param y The y's position.
+     * @param biome The new biome.
+     * */
+    public void setBiome(int x, int y, Biome biome) {
         biomes[y][x] = biome;
     }
 
-    public void setTile(int[] coords, Biome biome) {
-        setTile(coords[0], coords[1], biome);
+    /**
+     * Set the biome of this coords x and y.
+     *
+     * @param coords The x and y's position.
+     * @param biome The new biome.
+     * */
+    public void setBiome(int[] coords, Biome biome) {
+        setBiome(coords[0], coords[1], biome);
     }
 
-    private void initializeMap() {
+    /**
+     * Generate the biomes of this region.
+     * */
+    private void initializeRegion() {
         Random rand = new Random();
         biomes = new Biome[sizeY][sizeX];
 
@@ -106,7 +162,7 @@ public class Region {
         } while (atLeastOneNeighborIsNotEmpty(coords) && nbTry < 5);
 
         while (instanciedTiles < limit - 1 && nbTry < 5) {
-            setTile(coords, extension.getRandomBiomeInstance());
+            setBiome(coords, extension.getRandomBiomeInstance());
             List<int[]> neighbors = getFreeNeighbors(coords);
             instanciedTiles++;
             if (!neighborhood || (instanciedTiles < limit && !neighbors.isEmpty() && rand.nextBoolean())){
@@ -126,12 +182,15 @@ public class Region {
         for (int y = 0; y < sizeY; y++){
             for (int x = 0; x < sizeX; x++){
                 if (getBiome(x, y) == null)
-                    setTile(x, y, new Sea());
+                    setBiome(x, y, new Sea());
             }
         }
     }
 
-    public void printMap() {
+    /**
+     * Prints the region map in the terminal.
+     * */
+    public void printRegion() {
         StringBuilder string = new StringBuilder("+" + "---+".repeat(sizeX) + "\n");
 
         for (Biome[] line : biomes){
