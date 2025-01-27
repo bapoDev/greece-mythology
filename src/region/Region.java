@@ -2,23 +2,24 @@
 
 package region;
 
-import biome.Biome;
-import biome.Sea;
 import extension.Extension;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
 public class Region {
     private final Extension extension;
+    private LinkedList<Island> islands;
     private final int sizeX;
     private final int sizeY;
 
-    private Biome[][] tiles;
+    private Biome[][] biomes;
 
     public Region(Extension extension, int sizeX, int sizeY) {
         this.extension = extension;
+        this.islands = new LinkedList<>();
         this.sizeX = sizeX;
         this.sizeY = sizeY;
 
@@ -43,10 +44,17 @@ public class Region {
     }
 
     private List<int[]> getFreeNeighbors(int[] coords) {
+        Island myIsland = getBiome(coords).getIsland();
         List<int[]> freeNeighbors = new ArrayList<>();
         for (int[] neighbor : getNeighbors(coords)){
-            if (getTile(neighbor) == null)
-                freeNeighbors.add(neighbor);
+            Biome tile = getBiome(neighbor);
+            for (int[] subNeighbor : getNeighbors(coords)){
+                if (tile == null) {
+                    Island island = getBiome(subNeighbor).getIsland();
+                    if (island == null || island == myIsland)
+                        freeNeighbors.add(neighbor);
+                }
+            }
         }
         return freeNeighbors;
     }
@@ -54,7 +62,7 @@ public class Region {
     private boolean isSurroundedByNothing(int[] coords) {
         List<int[]> neighbors = getNeighbors(coords);
         for (int[] neighbor : neighbors){
-            Biome neighboringBiome = getTile(neighbor);
+            Biome neighboringBiome = getBiome(neighbor);
             if (neighboringBiome != null)
                 return false;
         }
@@ -65,16 +73,16 @@ public class Region {
         return !isSurroundedByNothing(coords);
     }
 
-    public Biome getTile(int x, int y) {
-        return tiles[y][x];
+    public Biome getBiome(int x, int y) {
+        return biomes[y][x];
     }
 
-    public Biome getTile(int[] coords) {
-        return getTile(coords[0], coords[1]);
+    public Biome getBiome(int[] coords) {
+        return getBiome(coords[0], coords[1]);
     }
 
     public void setTile(int x, int y, Biome biome) {
-        tiles[y][x] = biome;
+        biomes[y][x] = biome;
     }
 
     public void setTile(int[] coords, Biome biome) {
@@ -83,7 +91,7 @@ public class Region {
 
     private void initializeMap() {
         Random rand = new Random();
-        tiles = new Biome[sizeY][sizeX];
+        biomes = new Biome[sizeY][sizeX];
 
         int instanciedTiles = 0;
         int limit = rand.nextInt(1, getMaxLand());
@@ -117,7 +125,7 @@ public class Region {
 
         for (int y = 0; y < sizeY; y++){
             for (int x = 0; x < sizeX; x++){
-                if (getTile(x, y) == null)
+                if (getBiome(x, y) == null)
                     setTile(x, y, new Sea());
             }
         }
@@ -126,7 +134,7 @@ public class Region {
     public void printMap() {
         StringBuilder string = new StringBuilder("+" + "---+".repeat(sizeX) + "\n");
 
-        for (Biome[] line : tiles){
+        for (Biome[] line : biomes){
             string.append("|");
             for (Biome tile : line){
                 string.append(" ").append(tile.toString()).append(" |");
