@@ -54,7 +54,7 @@ For each week, the following should be included:
 - The list of objectives to be completed before the next supervised session
 
 ## Week 1: Friday, January 10, 2025
-No missing.
+No absent.
 The group was created on this day.
 ### What has been achieved
 We established a communication method (Discord) and set up the main ideas for our project.
@@ -80,7 +80,7 @@ We had difficulties finding a way to manage the game resources and how the build
 Have a final UML for the project.
 
 ## Week 3: Monday, January 20th, 2025
-One absent...
+One absent.
 - Axelle VIANDIER
 ### What has been achieved
 We continued the UML with a new Resource modelisation, new Tile moedlisation, new Building modelisation and a new class for the Map.
@@ -90,6 +90,7 @@ How to modelise the Resources...
 Finish the Map and Resource modelisation and pseudocode this.
 
 ## Week 4 (Deliverable  1): Monday, January 27th, 2025
+No absent.
 ### What has been achieved
 ### Difficulties encountered
 ### Objectives for the week
