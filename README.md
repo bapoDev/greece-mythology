@@ -25,7 +25,12 @@ Un lien vers une image de l'UML doit être fourni &#40;une photo d'un diagramme 
 
 ### Achievement of objectives
 
+We've made a Diagram with the world generation and the ressources
+
+<img src="../images/Diagram_V0.1.png" alt="diagram V0.1">
+
 ### Remaining issues to be resolved
+We are missing the Biome and Building class and the class name doesn't match the one in the diagram
 
 ## Deliverable  2
 
