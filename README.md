@@ -103,10 +103,18 @@ We had "difficulties" with the branches.
 ### Objectives for the week
 Make the makefile.
 
+
 ## Week 5: Monday, February 3rd, 2025
+
+One absent.
+- Axelle VIANDIER
+
 ### What has been achieved
+We've remade the classes to made them better fit the diagram
 ### Difficulties encountered
+We've had Java code that didn't fit the requirement anymore so we had to choose if we wanted to alter the exsiting code or remade it from the ground up 
 ### Objectives for the week
+
 
 ## Week 6: Monday, February 10th, 2025
 ### What has been achieved
