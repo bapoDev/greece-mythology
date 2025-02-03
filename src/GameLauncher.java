@@ -31,7 +31,7 @@ public class GameLauncher {
             case 2 :
                 lancerDemeter();
                 break;
-        }
+        } 
 
         scanner.close();
     }
