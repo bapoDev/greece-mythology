@@ -15,11 +15,11 @@
 
 # Deliverables
 
-[//]: # (Les paragraphes concernant les livrables doivent être rempli avant la date de rendu du livrable. 
+Les paragraphes concernant les livrables doivent être rempli avant la date de rendu du livrable. 
 A chaque fois on décrira l'état du projet par rapport aux objectifs du livrable. 
 Il est attendu un texte de plusieurs lignes qui explique la modélisation choisie, et/ou les algorithmes choisis 
 et/ou les modifications apportées à la modélisation du livrable précédent.
-Un lien vers une image de l'UML doit être fourni &#40;une photo d'un diagramme UML fait à la main est suffisant&#41;.)
+Un lien vers une image de l'UML doit être fourni ( une photo d'un diagramme UML fait à la main est suffisant.)
 
 ## Deliverable  1
 
