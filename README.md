@@ -11,7 +11,7 @@
 
 # Subject
 
-[Le sujet 2025](https://www.fil.univ-lille.fr/~varre/portail/l2s4-projet/sujet2025.pdf)
+[The subjet 2025](https://www.fil.univ-lille.fr/~varre/portail/l2s4-projet/sujet2025.pdf)
 
 # Deliverables
 
@@ -35,6 +35,8 @@ We are missing the Biome and Building class and the class name doesn't match the
 ## Deliverable  2
 
 ### Achievement of objectives
+
+<img src="../images/Diagram_V0.2.png" alt="diagram V0.2">
 
 ### Remaining issues to be resolved
 
@@ -117,9 +119,17 @@ We've had Java code that didn't fit the requirement anymore so we had to choose 
 
 
 ## Week 6: Monday, February 10th, 2025
+Two absents.
+- Antoine DIREZ
+- Axelle VIANDIER
 ### What has been achieved
+We've continued the rework of the filetree and of the classes
+Greenlight the UML for the second deliverable
+We are currently working on a POC([Proof Of Concept](https://en.wikipedia.org/wiki/Proof_of_concept)) that would include a map generation.
 ### Difficulties encountered
+make the map squared
 ### Objectives for the week
+
 
 ## Week 7 (Deliverable  2): Monday, February 24th, 2025
 ### What has been achieved
