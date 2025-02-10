@@ -126,9 +126,11 @@ Two absents.
 We've continued the rework of the filetree and of the classes
 Greenlight the UML for the second deliverable
 We are currently working on a POC([Proof Of Concept](https://en.wikipedia.org/wiki/Proof_of_concept)) that would include a map generation.
+We organized the GitLab for a better collaboration.
 ### Difficulties encountered
-make the map squared
+Making the map squared for a nice display is harder than thought.
 ### Objectives for the week
+Advance on the git issues.
 
 
 ## Week 7 (Deliverable  2): Monday, February 24th, 2025
