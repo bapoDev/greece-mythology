@@ -1,9 +1,11 @@
+package util;
+
 public enum Color {
     BLUE(34, 44),
     GREEN(32, 42),
     WHITE(37, 47),
     YELLOW(33,43),
-    MAGENTA(35, 45)
+    MAGENTA(35, 45);
 
     public int normal;
     public int bg;

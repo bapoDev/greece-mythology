@@ -1,10 +1,13 @@
-import util.StringStyling;
+package region;
+
+import assets.Biomes;
+import static util.StringStyling.stringify;
 
 public class Tile {
-    private Biome biome;
+    private Biomes biome;
     // private Island island;
     
-    public Tile(Biome biome)
+    public Tile(Biomes biome)
     {
         this.biome = biome;
         // this.island = island;

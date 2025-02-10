@@ -1,15 +1,17 @@
+package assets;
+
 import util.Color;
 
-public enum Biome{
+public enum Biomes {
     OCEAN(Color.BLUE),
     PLAIN(Color.GREEN),
     MOUNTAIN(Color.WHITE),
     CROP(Color.YELLOW),
-    FOREST(Color.MAGENTA)
+    FOREST(Color.MAGENTA);
 
     public Color color;
 
-    public Biome(Color color)
+    Biomes(Color color)
     {
         this.color = color;
     }

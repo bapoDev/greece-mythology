@@ -1,3 +1,5 @@
+package assets;
+
 public enum Resource {
     WHEAT,
     ORES,
