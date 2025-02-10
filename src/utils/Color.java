@@ -1,4 +1,4 @@
-package util;
+package utils;
 
 public enum Color {
     BLUE(34, 44),

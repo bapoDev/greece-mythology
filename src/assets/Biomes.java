@@ -1,6 +1,6 @@
 package assets;
 
-import util.Color;
+import utils.Color;
 
 public enum Biomes {
     OCEAN(Color.BLUE),
