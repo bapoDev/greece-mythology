@@ -81,12 +81,7 @@ public class DebugMenu{
      */
     public void generateMap(){
         Map map = new Map(10);
-        try{
-            map.generate();
-        }catch(Exception e){
-            System.out.println("Someting went wrong!");
-            e.printStackTrace();
-        }
+        map.generate();
         map.printMap();
     }
 
