@@ -2,11 +2,10 @@ package region;
 
 import assets.Biomes;
 import java.util.Random;
-import java.util.concurrent.Callable;
 
 public class Map {
 
-    private Random rand;
+    private final Random rand;
     public int size;
     public Tile[][] map;
     // public Building[][] buildingMap;
@@ -23,7 +22,6 @@ public class Map {
 
     /**
      * generates the map, only called once per game
-     * @throws Exception
      */
     public void generate()
     {
@@ -84,15 +82,8 @@ public class Map {
     }
 
     /**
-     * used to
-     * @param task
-     * @throws Exception
+     * prints the map...
      */
-    public void processMapOperation (Callable<Integer> task) throws Exception
-    {
-        task.call();
-    }
-
     public void printMap ()
     {
         for (int i = 0; i < this.size; i++)
