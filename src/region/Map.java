@@ -28,6 +28,8 @@ public class Map {
         int waterTiles = 0;
         int totalTiles = size * size;
         int minWaterTiles = (int) (totalTiles * 2 / 3.0);
+        int attempts = 0;
+        int maxAttempts = 100;
 
         this.map = new Tile[size][size];
 
@@ -41,7 +43,7 @@ public class Map {
             }
         }
 
-        while (waterTiles > minWaterTiles) 
+        while (waterTiles > minWaterTiles && attempts < maxAttempts) 
         {
             int islandSize = rand.nextInt(3) + 2;
             int startX = rand.nextInt(size);
@@ -78,6 +80,7 @@ public class Map {
                     }
                 }
             }
+            attempts++;
         }
     }
 

@@ -6,3 +6,6 @@
 /classes/
 /docs/
 *.class
+
+# =-= =< VSCode >= =-= #
+.vscode/
