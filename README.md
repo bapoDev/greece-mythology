@@ -35,20 +35,20 @@ We are missing the Biome and Building class and the class name doesn't match the
 ## Deliverable  2
 
 ### Achievement of objectives
-    We've decided that we would make an abstract class "Building" to represent the core functions of a building object.  
-    And then create childs class that will implement the Building class  
+We've decided that we would make an abstract class "Building" to represent the core functions of a building object.  
+And then create childs class that will implement the Building class  
 
 ### UML
 <img src="../images/Diagram_V0.2.png" alt="diagram V0.2">
 
 ### How to launch the game ?  
-    To compile the source code, the docs and the test, you can type the command :  
+To compile the source code, the docs and the test, you can type the command :  
         
 ``` 
 make all 
 ```
 
-    The command should tell you how to launch the jar
+The command should tell you how to launch the jar  
 
 
 
@@ -143,19 +143,19 @@ We are currently working on a POC([Proof Of Concept](https://en.wikipedia.org/wi
 We organized the GitLab for a better collaboration.
 ### Difficulties encountered
 Making the map squared for a nice display is harder than thought.
-### Objectives for the week
-Advance on the git issues.
+### Objectives for the week  
+Advance on the git issues.  
 
 
-## Week 7 (Deliverable  2): Monday, February 24th, 2025
-### What has been achieved
-    We've approuved the merge request for the debugMenu and then, fixed some issue linked to the ascii art  
-    We've updated the makefile to be able to generate a jar and also the unit tests 
-    We've started to make the "Livrable2" class that fit the demand that we've recived via email  
+## Week 7 (Deliverable  2): Monday, February 24th, 2025  
+### What has been achieved  
+We've approuved the merge request for the debugMenu and then, fixed some issue linked to the ascii art  
+We've updated the makefile to be able to generate a jar and also the unit tests  
+We've started to make the "Livrable2" class that fit the demand that we've recived via email  
 ### Difficulties encountered
-    Problem with the ascii art in the debugMenu  
-    The unit test for the MapGeneration revealed an issue in the generation   
-    Some small issue when we tried to implement the diffrents class in the Livrable2 class
+Problem with the ascii art in the debugMenu  
+The unit test for the MapGeneration revealed an issue in the generation   
+Some small issue when we tried to implement the diffrents class in the Livrable2 class  
 ### Objectives for the week
 
 ## Week 8: Monday, March 3rd, 2025
