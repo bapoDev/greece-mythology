@@ -1,5 +1,10 @@
 all: doc test exec
 
+jar: generateJar
+	java -jar Mita.jar
+
+generateJar: compile
+	jar cvfe Mita.jar Launcher -C classes .
 
 doc:
 	@echo "generation of the docs"
