@@ -1,6 +1,9 @@
 package region;
 
 import assets.Biomes;
+import region.building.Building;
+import region.building.Port;
+
 import java.util.Random;
 
 public class Map {
@@ -83,6 +86,17 @@ public class Map {
             }
             attempts++;
         }
+    }
+
+    public void placeBuilding(Building building, int posX, int posY) {
+        /* if (map[posX][posY].getBiome() == Biomes.OCEAN) {
+            return;
+        }
+        else if (building.getClass().getSimpleName().equals("Port")) {
+            return;
+        } */
+        this.buildingMap[posX][posY] = building;
+        this.map[posX][posY].setBuilding(building);
     }
 
     /**

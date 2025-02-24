@@ -1,6 +1,8 @@
 package region;
 
 import assets.Biomes;
+import region.building.Building;
+
 import static utils.StringStyling.stringify;
 
 /**
@@ -8,6 +10,7 @@ import static utils.StringStyling.stringify;
  */
 public class Tile {
     private Biomes biome;
+    private Building building;
     // private Island island;
 
     /**
@@ -37,11 +40,17 @@ public class Tile {
     }
 
     /**
+     * sets the building
+     * @param building the building
+     */
+    public void setBuilding(Building building) { this.building = building; }
+
+    /**
      * returns a nicely colored string
      * @return the nicely colored string
      */
     public String toString()
     {
-        return stringify(" ", biome.color.bg);
+        return stringify(building.toMapIcon(), biome.color.bg);
     }
 }
