@@ -135,7 +135,11 @@ Advance on the git issues.
 
 ## Week 7 (Deliverable  2): Monday, February 24th, 2025
 ### What has been achieved
+    We've approuved the merge request for the debugMenu and then, fixed some issue linked to the ascii art  
+    We've updated the makefile to be able to generate a jar and also the unit tests  
 ### Difficulties encountered
+    Problem with the ascii art in the debugMenu  
+    The unit test for the MapGeneration revealed an issue in the generation
 ### Objectives for the week
 
 ## Week 8: Monday, March 3rd, 2025
