@@ -8,7 +8,7 @@ public class Map {
     private final Random rand;
     public int size;
     public Tile[][] map;
-    // public Building[][] buildingMap;
+    public Building[][] buildingMap;
 
     /**
      * constructor for Map
@@ -18,6 +18,7 @@ public class Map {
     {
         this.rand = new Random();
         this.size = size;
+        this.buildingMap = new Building[size][size];
     }
 
     /**
@@ -38,7 +39,7 @@ public class Map {
         {
             for (int j = 0; j < this.size; j++) 
             {
-                map[i][j] = new Tile(Biomes.OCEAN);
+                this.map[i][j] = new Tile(Biomes.OCEAN);
                 waterTiles++;
             }
         }
