@@ -1,10 +1,13 @@
-all: doc test exec
+all: doc test generateJar
+	@echo "All done, to launch the program either use \"make exec\" or \"make jar\""
 
 jar: generateJar
-	java -jar Mita.jar
+	@echo "execute jar"
+	@java -jar Mita.jar
 
 generateJar: compile
-	jar cvfe Mita.jar Launcher -C classes .
+	@echo "compiling jar file"
+	@jar cfe Mita.jar Launcher -C classes .
 
 doc:
 	@echo "generation of the docs"
