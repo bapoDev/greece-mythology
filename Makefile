@@ -1,4 +1,4 @@
-all: doc exec
+all: doc test exec
 
 
 doc:
@@ -11,3 +11,7 @@ compile:
 exec: compile
 	@echo "execution of the program"
 	@java -classpath classes Launcher
+
+test: compile
+	@javac -classpath junit-console.jar:classes test/region/*.java
+	@java -jar junit-console.jar -classpath test:classes -scan-classpath
