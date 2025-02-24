@@ -1,5 +1,4 @@
 import java.util.Scanner;
-import region.Map;
 
 public class Launcher {
 
@@ -20,11 +19,11 @@ public class Launcher {
             } else {
                 scanner.next();
             }
-            if (choix != 1 && choix != 2){
+            if (choix != 1 && choix != 2 && choix != 88224646){
                 System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }
-        
+
         switch (choix) {
             case 1 :
                 lancerAres();
@@ -33,7 +32,7 @@ public class Launcher {
                 lancerDemeter();
                 break;
             case 88224646 : // special code to open a test menu
-                debugMenu();
+                new DebugMenu();
                 break;
         } 
 
@@ -46,13 +45,4 @@ public class Launcher {
     public static void lancerDemeter() {
         System.out.println("Mode Demeter lancé !");
     }
-
-    public static void debugMenu() throws Exception
-    {
-        System.out.println("Choose a debug mode :");
-        Map map = new Map(10);
-        map.generate();
-        map.printMap();
-    }
-
 }
