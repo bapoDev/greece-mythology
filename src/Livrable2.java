@@ -22,10 +22,21 @@ public class Livrable2 {
 
 
         map.placeBuilding(b1, 0, 0);
+        System.out.println("Placed building at 0, 0");
+        System.out.println(b1);
         map.placeBuilding(b2, 5, 3);
+        System.out.println("Placed building at 5, 3");
+        System.out.println(b2);
         map.placeBuilding(b3, 2, 1);
+        System.out.println("Placed building at 2, 1");
+        System.out.println(b3);
         map.placeBuilding(b4, 8, 5);
+        System.out.println("Placed building at 8, 5");
+        System.out.println(b4);
         map.placeBuilding(b5, 1, 1);
+        System.out.println("Placed building at 1, 1");
+        System.out.println(b5);
 
+        map.printMap();
     }
 }

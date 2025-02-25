@@ -51,6 +51,8 @@ public class Tile {
      */
     public String toString()
     {
-        return stringify(building.toMapIcon(), biome.color.bg);
+        if (this.building != null)
+            return stringify(building.toMapIcon(), biome.color.bg, 30);
+        return stringify(" ", biome.color.bg, 30);
     }
 }

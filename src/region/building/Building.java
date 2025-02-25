@@ -9,6 +9,7 @@ import assets.Resource;
 public abstract class Building {
     private String name;
     private HashMap<Resource, Integer> cost;
+    private int size;
 
     /**
      * Constructor for a building
@@ -64,11 +65,15 @@ public abstract class Building {
      */
     @Override
     public String toString() {
-        return "Building{name='" + name + "', cost=" + cost + "}";
+        return "Building " + name + " | cost => " + cost;
     }
 
     public String toMapIcon() {
         return " ";
+    }
+
+    public int getSize() {
+        return size;
     }
 }
 

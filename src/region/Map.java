@@ -89,12 +89,9 @@ public class Map {
     }
 
     public void placeBuilding(Building building, int posX, int posY) {
-        /* if (map[posX][posY].getBiome() == Biomes.OCEAN) {
+         if (map[posX][posY].getBiome() == Biomes.OCEAN) {
             return;
         }
-        else if (building.getClass().getSimpleName().equals("Port")) {
-            return;
-        } */
         this.buildingMap[posX][posY] = building;
         this.map[posX][posY].setBuilding(building);
     }
