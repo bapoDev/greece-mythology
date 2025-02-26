@@ -12,7 +12,7 @@ generateJar: compile
 
 doc:
 	@echo "generation of the docs"
-	@javadoc -sourcepath src -subpackages assets utils region -d docs
+	@javadoc -sourcepath src -subpackages assets utils region region.building -d docs
 
 compile:
 	@javac -sourcepath src src/*.java src/*/*.java -d classes
