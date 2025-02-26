@@ -1,9 +1,14 @@
 import region.Map;
 import region.building.*;
 
+import java.util.Scanner;
+
 
 public class Livrable2 {
     public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
         if (args.length != 1) {
             throw new IllegalArgumentException("Wrong number of arguments, expected 1. Usage : \n java -jar Livrable2.jar <size_of_map>");
         } else if (Integer.parseInt(args[0]) < 10) {
@@ -14,29 +19,45 @@ public class Livrable2 {
         map.generate();
         map.printMap();
 
+        int posX;
+        int posY;
+
+        System.out.println("Where do you want to place the Army ?");
+        posX = input.nextInt();
+        posY = input.nextInt();
+        System.out.printf("Placed building at %s, %s%n", posX, posY);
         Army b1 = new Army();
+        map.placeBuilding(b1, posX, posY);
+
+        System.out.println("Where do you want to place the Camp ?");
+        posX = input.nextInt();
+        posY = input.nextInt();
+        System.out.printf("Placed building at %s, %s%n", posX, posY);
         Camp b2 = new Camp();
-        Exploitation b3 = new Exploitation();
-        Farm b4 = new Farm();
+        map.placeBuilding(b2, posX, posY);
+
+        System.out.println("Where do you want to place the Farm ?");
+        posX = input.nextInt();
+        posY = input.nextInt();
+        System.out.printf("Placed building at %s, %s%n", posX, posY);
+        Farm b3 = new Farm();
+        map.placeBuilding(b3, posX, posY);
+
+        System.out.println("Where do you want to place the Exploitation ?");
+        posX = input.nextInt();
+        posY = input.nextInt();
+        System.out.printf("Placed building at %s, %s%n", posX, posY);
+        Exploitation b4 = new Exploitation();
+        map.placeBuilding(b4, posX, posY);
+
+        System.out.println("Where do you want to place the Port ?");
+        posX = input.nextInt();
+        posY = input.nextInt();
+        System.out.printf("Placed building at %s, %s%n", posX, posY);
         Port b5 = new Port();
-
-
-        map.placeBuilding(b1, 0, 0);
-        System.out.println("Placed building at 0, 0");
-        System.out.println(b1);
-        map.placeBuilding(b2, 5, 3);
-        System.out.println("Placed building at 5, 3");
-        System.out.println(b2);
-        map.placeBuilding(b3, 2, 1);
-        System.out.println("Placed building at 2, 1");
-        System.out.println(b3);
-        map.placeBuilding(b4, 8, 5);
-        System.out.println("Placed building at 8, 5");
-        System.out.println(b4);
-        map.placeBuilding(b5, 1, 1);
-        System.out.println("Placed building at 1, 1");
-        System.out.println(b5);
+        map.placeBuilding(b5, posX, posY);
 
         map.printMap();
+        map.checkProduction();
     }
 }

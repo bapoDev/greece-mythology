@@ -11,7 +11,6 @@ import static utils.StringStyling.stringify;
 public class Tile {
     private Biomes biome;
     private Building building;
-    // private Island island;
 
     /**
      * Constructor for a tile
@@ -54,5 +53,9 @@ public class Tile {
         if (this.building != null)
             return stringify(building.toMapIcon(), biome.color.bg, 30);
         return stringify(" ", biome.color.bg, 30);
+    }
+
+    public Building getBuilding() {
+        return this.building;
     }
 }

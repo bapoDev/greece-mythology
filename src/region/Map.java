@@ -91,9 +91,24 @@ public class Map {
     public void placeBuilding(Building building, int posX, int posY) {
          if (map[posX][posY].getBiome() == Biomes.OCEAN) {
             return;
+         }
+         if (building instanceof Port && isNextToOcean(posX, posY))
+         this.buildingMap[posX][posY] = building;
+         this.map[posX][posY].setBuilding(building);
+    }
+
+    private boolean isNextToOcean(int x, int y) {
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        for (int[] dir : directions) {
+            int newX = x + dir[0];
+            int newY = y + dir[1];
+            if (newX >= 0 && newX < size && newY >= 0 && newY < size) {
+                if (map[newX][newY].getBiome() == Biomes.OCEAN) {
+                    return true;
+                }
+            }
         }
-        this.buildingMap[posX][posY] = building;
-        this.map[posX][posY].setBuilding(building);
+        return false;
     }
 
     /**
@@ -108,6 +123,18 @@ public class Map {
                 System.out.print(this.map[i][j]);
             }
             System.out.print('\n');
+        }
+    }
+
+    /**
+     * temporary method before livrable 3
+     */
+    public void checkProduction() {
+        for (Building[] listBuil : buildingMap) {
+            for (Building buil : listBuil) {
+                if (buil != null)
+                    System.out.printf("This %s produces %s%n",buil.getName(),buil.produce());
+            }
         }
     }
 }

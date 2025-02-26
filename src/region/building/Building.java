@@ -9,7 +9,6 @@ import assets.Resource;
 public abstract class Building {
     private String name;
     private HashMap<Resource, Integer> cost;
-    private int size;
 
     /**
      * Constructor for a building
@@ -72,8 +71,5 @@ public abstract class Building {
         return " ";
     }
 
-    public int getSize() {
-        return size;
-    }
 }
 

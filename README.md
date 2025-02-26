@@ -36,10 +36,10 @@ We are missing the Biome and Building class and the class name doesn't match the
 
 ### Achievement of objectives
 We've decided that we would make an abstract class "Building" to represent the core functions of a building object.  
-And then create childs class that will implement the Building class  
+And then create children class that will implement the Building class.
 
 ### UML
-<img src="../images/Diagram_V0.2.png" alt="diagram V0.2">
+<img src="../images/Diagram_V0.3.png" alt="diagram V0.3">
 
 ### How to launch the game ?  
 To compile the source code, the docs and the test, you can type the command :  
@@ -53,6 +53,7 @@ The command should tell you how to launch the jar
 
 
 ### Remaining issues to be resolved
+
 
 ## Deliverable  3
 
