@@ -1,3 +1,5 @@
+image : maven:3-jdk-11
+
 stages:
   - build
   - test
@@ -8,10 +10,10 @@ variables:
 
 before_script:
   - java -version
+  - apt-get update && apt-get install -y make
 
 build:
   stage: build
-  image: openjdk:$JAVA_VERSION
   script:
     - echo "Compilation of the project"
     - make compile
@@ -21,18 +23,16 @@ build:
 
 test:
   stage: test
-  image: openjdk:$JAVA_VERSION
   script:
     - echo "Execution of the tests"
     - make test
   artifacts:
     when: always
     reports:
-      junit: TEST-junit-jupiter.xml
+      junit: test-results/TEST-junit-jupiter.xml
 
 package:
   stage: package
-  image: openjdk:$JAVA_VERSION
   script:
     - echo "JAR generation"
     - make livrable2
