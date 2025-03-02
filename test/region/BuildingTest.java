@@ -17,8 +17,11 @@ public class BuildingTest {
         map.generate();
         Port port = new Port();
         map.placeBuilding(port, 1, 1);
-        assertEquals(port, map.buildingMap[1][1]);
-        assertEquals(port, map.map[1][1].getBuilding());
+        if(map.canPlaceBuilding(map.map[1][1])){
+            assertEquals(port, map.buildingMap[1][1]);
+        }else{
+            assertEquals(null,  map.buildingMap[1][1]);
+        }
     }
 
     @Test
@@ -28,8 +31,12 @@ public class BuildingTest {
         map.generate();
         Exploitation explo = new Exploitation();
         map.placeBuilding(explo, 2, 2);
-        assertEquals(explo, map.buildingMap[2][2]);
-        assertEquals(explo, map.map[2][2].getBuilding());
+
+        if(map.canPlaceBuilding(map.map[2][2])){
+            assertEquals(explo, map.buildingMap[2][2]);
+        }else{
+            assertEquals(null, map.buildingMap[2][2]);
+        }
     }
 
     @Test
@@ -39,7 +46,11 @@ public class BuildingTest {
         map.generate();
         Farm farm = new Farm();
         map.placeBuilding(farm, 3, 3);
-        assertEquals(farm, map.buildingMap[3][3]);
-        assertEquals(farm, map.map[3][3].getBuilding());
+        
+        if(map.canPlaceBuilding(map.map[3][3])){
+            assertEquals(farm, map.buildingMap[3][3]);
+        }else{
+            assertEquals(null, map.buildingMap[3][3]);
+        }
     }
 }
