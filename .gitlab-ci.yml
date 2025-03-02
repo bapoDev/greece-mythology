@@ -1,0 +1,41 @@
+stages:
+  - build
+  - test
+  - package
+
+variables:
+  JAVA_VERSION: "11"
+
+before_script:
+  - java -version
+
+build:
+  stage: build
+  image: openjdk:$JAVA_VERSION
+  script:
+    - echo "Compilation of the project"
+    - make compile
+  artifacts:
+    paths:
+      - classes/
+
+test:
+  stage: test
+  image: openjdk:$JAVA_VERSION
+  script:
+    - echo "Execution of the tests"
+    - make test
+  artifacts:
+    when: always
+    reports:
+      junit: TEST-junit-jupiter.xml
+
+package:
+  stage: package
+  image: openjdk:$JAVA_VERSION
+  script:
+    - echo "JAR generation"
+    - make livrable2
+  artifacts:
+    paths:
+      - Livrable2.jar
