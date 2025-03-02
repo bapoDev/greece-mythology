@@ -15,6 +15,10 @@ public class Farm extends Building {
         }});
     }
 
+    /**
+     * @see Building#produce()
+     * @return the production of the building
+     */
     @Override
     public HashMap<Resource, Integer> produce() {
         HashMap<Resource, Integer> production = new HashMap<>();
@@ -22,6 +26,10 @@ public class Farm extends Building {
         return production;
     }
 
+    /**
+     * @see Building#toMapIcon()
+     * @return the map icon
+     */
     public String toMapIcon() {
         return "F";
     }

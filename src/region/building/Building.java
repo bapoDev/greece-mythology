@@ -67,6 +67,10 @@ public abstract class Building {
         return "Building " + name + " | cost => " + cost;
     }
 
+    /**
+     * returns the map icon of the building, usually a letter
+     * @return
+     */
     public String toMapIcon() {
         return " ";
     }

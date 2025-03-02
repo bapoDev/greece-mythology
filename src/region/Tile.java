@@ -55,6 +55,10 @@ public class Tile {
         return stringify(" ", biome.color.bg, 30);
     }
 
+    /**
+     * returns the building
+     * @return the building
+     */
     public Building getBuilding() {
         return this.building;
     }

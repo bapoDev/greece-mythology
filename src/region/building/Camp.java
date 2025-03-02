@@ -15,11 +15,19 @@ public class Camp extends Building {
         }});
     }
 
+    /**
+     * @see Building#produce()
+     * @return the production of the building
+     */
     @Override
     public HashMap<Resource, Integer> produce() {
         return new HashMap<>();
     }
 
+    /**
+     * @see Building#toMapIcon()
+     * @return the map icon
+     */
     public String toMapIcon() {
         return "C";
     }

@@ -88,6 +88,12 @@ public class Map {
         }
     }
 
+    /**
+     * places a given building at a given position
+     * @param building the building to place
+     * @param posX the X position
+     * @param posY the Y position
+     */
     public void placeBuilding(Building building, int posX, int posY) {
          if (map[posX][posY].getBiome() == Biomes.OCEAN) {
             return;
@@ -97,6 +103,12 @@ public class Map {
          this.map[posX][posY].setBuilding(building);
     }
 
+    /**
+     * checks if a given coordinate is next to an ocean
+     * @param x the X position
+     * @param y the Y position
+     * @return true if there is an Ocean in one or more of the four cardinal points
+     */
     private boolean isNextToOcean(int x, int y) {
         int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
         for (int[] dir : directions) {
