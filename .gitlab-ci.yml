@@ -1,0 +1,41 @@
+image : maven:3-jdk-11
+
+stages:
+  - build
+  - test
+  - package
+
+variables:
+  JAVA_VERSION: "11"
+
+before_script:
+  - java -version
+  - apt-get update && apt-get install -y make
+
+build:
+  stage: build
+  script:
+    - echo "Compilation of the project"
+    - make compile
+  artifacts:
+    paths:
+      - classes/
+
+test:
+  stage: test
+  script:
+    - echo "Execution of the tests"
+    - make test
+  artifacts:
+    when: always
+    reports:
+      junit: test-results/TEST-junit-jupiter.xml
+
+package:
+  stage: package
+  script:
+    - echo "JAR generation"
+    - make livrable2
+  artifacts:
+    paths:
+      - Livrable2.jar
