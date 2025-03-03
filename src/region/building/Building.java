@@ -69,7 +69,7 @@ public abstract class Building {
 
     /**
      * returns the map icon of the building, usually a letter
-     * @return
+     * @return the map icon of the building
      */
     public String toMapIcon() {
         return " ";

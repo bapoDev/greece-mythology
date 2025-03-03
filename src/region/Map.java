@@ -83,6 +83,7 @@ public class Map {
      * Return if a building can be place in a given tile
      * 
      * @param tile the tile where we want to place the building
+     * @return true if a building can be placed on the tile
      **/
     public boolean canPlaceBuilding(Tile tile) {
         return tile.getBiome() == Biomes.OCEAN;
