@@ -58,6 +58,5 @@ public class Livrable2 {
         map.placeBuilding(b5, posX, posY);
 
         map.printMap();
-        map.checkProduction();
     }
 }

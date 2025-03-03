@@ -18,9 +18,9 @@ public class BuildingTest {
         Port port = new Port();
         map.placeBuilding(port, 1, 1);
         if(map.canPlaceBuilding(map.map[1][1])){
-            assertEquals(port, map.buildingMap[1][1]);
+            assertEquals(port, map.map[1][1].getBuilding());
         }else{
-            assertEquals(null,  map.buildingMap[1][1]);
+            assertEquals(null,  map.map[1][1].getBuilding());
         }
     }
 
@@ -33,9 +33,9 @@ public class BuildingTest {
         map.placeBuilding(explo, 2, 2);
 
         if(map.canPlaceBuilding(map.map[2][2])){
-            assertEquals(explo, map.buildingMap[2][2]);
+            assertEquals(explo, map.map[2][2].getBuilding());
         }else{
-            assertEquals(null, map.buildingMap[2][2]);
+            assertEquals(null, map.map[2][2].getBuilding());
         }
     }
 
@@ -48,9 +48,9 @@ public class BuildingTest {
         map.placeBuilding(farm, 3, 3);
         
         if(map.canPlaceBuilding(map.map[3][3])){
-            assertEquals(farm, map.buildingMap[3][3]);
+            assertEquals(farm, map.map[3][3].getBuilding());
         }else{
-            assertEquals(null, map.buildingMap[3][3]);
+            assertEquals(null, map.map[3][3].getBuilding());
         }
     }
 }

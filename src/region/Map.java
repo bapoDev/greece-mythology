@@ -21,7 +21,6 @@ public class Map {
     public Map(int size) {
         this.rand = new Random();
         this.size = size;
-        this.buildingMap = new Building[size][size];
     }
 
     /**
@@ -102,8 +101,8 @@ public class Map {
         }
 
         if (building instanceof Port && isNextToOcean(posX, posY))
-            this.buildingMap[posX][posY] = building;
-        this.buildingMap[posX][posY] = building;
+            this.map[posX][posY].setBuilding(building);
+        this.map[posX][posY].setBuilding(building);
     }
 
     /**
@@ -136,18 +135,6 @@ public class Map {
                 System.out.print(this.map[i][j]);
             }
             System.out.print('\n');
-        }
-    }
-
-    /**
-     * temporary method before livrable 3
-     */
-    public void checkProduction() {
-        for (Building[] listBuil : buildingMap) {
-            for (Building buil : listBuil) {
-                if (buil != null)
-                    System.out.printf("This %s produces %s%n", buil.getName(), buil.produce());
-            }
         }
     }
 }
