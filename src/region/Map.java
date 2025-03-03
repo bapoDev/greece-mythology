@@ -11,7 +11,6 @@ public class Map {
     private final Random rand;
     public int size;
     public Tile[][] map;
-    public Building[][] buildingMap;
 
     /**
      * constructor for Map
@@ -85,7 +84,7 @@ public class Map {
      * @return true if a building can be placed on the tile
      **/
     public boolean canPlaceBuilding(Tile tile) {
-        return tile.getBiome() == Biomes.OCEAN;
+        return tile.getBiome() != Biomes.OCEAN;
     }
 
     /**
@@ -95,14 +94,15 @@ public class Map {
      * @param posX     the X position
      * @param posY     the Y position
      */
-    public void placeBuilding(Building building, int posX, int posY) {
+    public boolean placeBuilding(Building building, int posX, int posY) {
         if (!canPlaceBuilding(map[posX][posY])) {
-            return;
+            return false;
         }
-
-        if (building instanceof Port && isNextToOcean(posX, posY))
-            this.map[posX][posY].setBuilding(building);
+        System.out.println("isNextToOcean:" + isNextToOcean(posX, posY));
+        if (building instanceof Port && !isNextToOcean(posX, posY))
+            return false;
         this.map[posX][posY].setBuilding(building);
+        return true;
     }
 
     /**
@@ -118,6 +118,7 @@ public class Map {
             int newX = x + dir[0];
             int newY = y + dir[1];
             if (newX >= 0 && newX < size && newY >= 0 && newY < size) {
+                System.out.println("Coord: " + newX + ", " + newY + ".");
                 if (map[newX][newY].getBiome() == Biomes.OCEAN) {
                     return true;
                 }
