@@ -23,7 +23,7 @@ exec: compile
 
 test: compile
 	@javac -classpath junit-console.jar:classes test/region/*.java
-	@java -jar junit-console.jar -classpath test:classes -scan-classpath
+	@java -jar junit-console.jar -classpath test:classes -scan-classpath --reports-dir=test-results
 
 livrable2: compile
 	@jar cvfe Livrable2.jar Livrable2 -C classes .
