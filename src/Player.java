@@ -1,0 +1,118 @@
+import java.util.HashMap;
+
+/**
+ * Class representing a player in the game.
+ *
+ * Each player has an inventory of resources, buildings, and specific attributes based on the game mode (Ares or Demeter). 
+ * The player can perform actions such as gathering resources, exchanging them, and constructing buildings. 
+ * The class also handles victory conditions.
+ */
+public class Player {
+    private int playerId;
+    private String name;
+    private HashMap<String, Integer> resources;
+    private int secretWeapons;
+    private int thieves;
+    private int score;
+    private String objective;
+
+    /**
+     * Initializes a player with a unique ID and name.
+     *
+     * @param playerId Unique identifier for the player.
+     * @param name Name of the player.
+     */
+    public Player(int playerId, String name) {
+        this.playerId = playerId;
+        this.name = name;
+        this.resources = new HashMap<>();
+        this.resources.put("wood", 0);
+        this.resources.put("sheep", 0);
+        this.resources.put("wheat", 0);
+        this.resources.put("ore", 0);
+        this.secretWeapons = 0;
+        this.thieves = 0;
+        this.score = 0;
+        this.objective = null;
+    }
+
+    /**
+     * Returns the player's name.
+     *
+     * @return Player's name.
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the player's resource inventory.
+     *
+     * @return HashMap containing resource inventory.
+     */
+    public HashMap<String, Integer> getInventory() {
+        return resources;
+    }
+
+    /**
+     * Returns the player's score.
+     *
+     * @return Player's score.
+     */
+    public int getScore() {
+        return score;
+    }
+
+    /**
+     * Adds a given amount of resources to the player's inventory.
+     *
+     * @param resourceType Type of resource to add.
+     * @param amount Amount of resource to add.
+     * @throws IllegalArgumentException if the resource type is invalid.
+     */
+    public void addResources(String resourceType, int amount) {
+        if (resources.containsKey(resourceType)) {
+            resources.put(resourceType, resources.get(resourceType) + amount);
+        } else {
+            throw new IllegalArgumentException("Invalid resource type.");
+        }
+    }
+
+    /**
+     * Exchanges 3 of the same resource for another resource.
+     *
+     * @param givenResource Resource to give (must have at least 3).
+     * @param receivedResource Resource to receive.
+     * @throws IllegalArgumentException if the player does not have enough resources to exchange.
+     */
+    public void exchangeResources(String givenResource, String receivedResource) {
+        if (resources.getOrDefault(givenResource, 0) >= 3) {
+            resources.put(givenResource, resources.get(givenResource) - 3);
+            resources.put(receivedResource, resources.getOrDefault(receivedResource, 0) + 1);
+        } else {
+            throw new IllegalArgumentException("Not enough resources to exchange.");
+        }
+    }
+
+    /**
+     * Checks if the player has met their victory conditions.
+     *
+     * @return True if the player wins, False otherwise.
+     */
+    public boolean checkVictory() {
+        if (score >= 12) { // Victory condition for Demeter
+            return true;
+        }
+        return objective != null && meetsObjective(); // Victory condition for Ares
+    }
+
+    /**
+     * Checks if the player meets their specific objective.
+     *
+     * @return True if the objective is met, False otherwise.
+     */
+    private boolean meetsObjective() {
+        // Placeholder for actual objective-checking logic
+        return false;
+    }
+}
