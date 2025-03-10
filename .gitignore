@@ -7,6 +7,7 @@
 /classes/
 /docs/
 *.class
+*.jar
 
 # =-= =< VSCode >= =-= #
 .vscode/
