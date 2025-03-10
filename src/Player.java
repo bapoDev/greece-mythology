@@ -64,6 +64,17 @@ public class Player {
     }
 
     /**
+     * Adds points to the Player's score
+     * 
+     * @param points Number of points add
+     */
+    public void addScore(int points) {
+        if (points > 0) {
+            this.score += points;
+        }
+    }
+
+    /**
      * Adds a given amount of resources to the player's inventory.
      *
      * @param resourceType Type of resource to add.
