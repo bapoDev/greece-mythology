@@ -1,4 +1,8 @@
+package assets;
+import java.util.ArrayList;
 import java.util.HashMap;
+
+import  assets.action.*;;
 
 /**
  * Class representing a player in the game.
@@ -10,11 +14,12 @@ import java.util.HashMap;
 public class Player {
     private int playerId;
     private String name;
-    private HashMap<String, Integer> resources;
+    private HashMap<Resource, Integer> resources;
     private int secretWeapons;
     private int thieves;
     private int score;
     private String objective;
+    private ArrayList<Action> actionList;
 
     /**
      * Initializes a player with a unique ID and name.
@@ -26,14 +31,24 @@ public class Player {
         this.playerId = playerId;
         this.name = name;
         this.resources = new HashMap<>();
-        this.resources.put("wood", 0);
-        this.resources.put("sheep", 0);
-        this.resources.put("wheat", 0);
-        this.resources.put("ore", 0);
+        this.resources.put(Resource.WOOD, 0);
+        this.resources.put(Resource.SHEEP, 0);
+        this.resources.put(Resource.WHEAT, 0);
+        this.resources.put(Resource.ORES, 0);
         this.secretWeapons = 0;
         this.thieves = 0;
         this.score = 0;
         this.objective = null;
+        this.actionList = new ArrayList<Action>();
+    }
+
+
+    /**
+     * Add a action to the action list
+     * @param pAction the choosen action
+     */
+    public void addAction(Action pAction){
+        this.actionList.add(pAction);
     }
 
     /**
@@ -50,7 +65,7 @@ public class Player {
      *
      * @return HashMap containing resource inventory.
      */
-    public HashMap<String, Integer> getInventory() {
+    public HashMap<Resource, Integer> getInventory() {
         return resources;
     }
 
@@ -75,13 +90,27 @@ public class Player {
     }
 
     /**
+     * Remove a given amount of resources to the player's inventory.
+     *
+     * @param resourceType Type of resource to remove.
+     * @param amount Amount of resource to remove.
+     * @throws IllegalArgumentException if the resource type is invalid.
+     */
+    public void removeResources(Resource resourceType, int amount){
+        if (resources.containsKey(resourceType)) {
+            resources.put(resourceType, resources.get(resourceType) - amount);
+        } else {
+            throw new IllegalArgumentException("Invalid resource type.");
+        }
+    }
+    /**
      * Adds a given amount of resources to the player's inventory.
      *
      * @param resourceType Type of resource to add.
      * @param amount Amount of resource to add.
      * @throws IllegalArgumentException if the resource type is invalid.
      */
-    public void addResources(String resourceType, int amount) {
+    public void addResources(Resource resourceType, int amount) {
         if (resources.containsKey(resourceType)) {
             resources.put(resourceType, resources.get(resourceType) + amount);
         } else {
@@ -96,7 +125,7 @@ public class Player {
      * @param receivedResource Resource to receive.
      * @throws IllegalArgumentException if the player does not have enough resources to exchange.
      */
-    public void exchangeResources(String givenResource, String receivedResource) {
+    public void exchangeResources(Resource givenResource, Resource receivedResource) {
         if (resources.getOrDefault(givenResource, 0) >= 3) {
             resources.put(givenResource, resources.get(givenResource) - 3);
             resources.put(receivedResource, resources.getOrDefault(receivedResource, 0) + 1);
@@ -125,5 +154,9 @@ public class Player {
     private boolean meetsObjective() {
         // Placeholder for actual objective-checking logic
         return false;
+    }
+
+    public Action getAction(int index){
+        return this.actionList.get(index);
     }
 }

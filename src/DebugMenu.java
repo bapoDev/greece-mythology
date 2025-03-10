@@ -1,5 +1,7 @@
 import java.util.Scanner;
 import region.Map;
+import assets.Player;
+import assets.action.*;
 
 
 /** 
@@ -36,6 +38,9 @@ public class DebugMenu{
             case 2 :
             placeBuilding();
             break;
+            case 3 :
+            testActionList();
+            break;
         }
     }
 
@@ -51,7 +56,7 @@ public class DebugMenu{
         }else{
             sc.next();
         }
-        while(choice < 1 || choice > 2 ) {
+        while(choice < 1 || choice > 3 ) {
             System.out.println("The chosen number is invalid.");
             printMenu();
             if(sc.hasNextInt()){
@@ -70,6 +75,7 @@ public class DebugMenu{
         System.out.println("Choose a debug mode :");
         System.out.println("1 - Generate Map");
         System.out.println("2 - Place Building");
+        System.out.println("3 - ActionList test");
     }
 
     /**
@@ -87,5 +93,14 @@ public class DebugMenu{
     public void placeBuilding(){
         System.out.println("Place Building");
         //TODO
+    }
+
+    public void testActionList(){
+        System.out.println("action list");
+        Player player1 = new Player(1, "william");
+        player1.addAction(new BuyItem(player1, "osef"));
+        Action choosenAction = player1.getAction(0);
+        choosenAction.run();
+
     }
 }
