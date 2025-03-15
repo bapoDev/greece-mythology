@@ -2,7 +2,7 @@ import java.util.HashMap;
 
 /**
  * Class representing a player in the game.
- *
+ * <p>
  * Each player has an inventory of resources, buildings, and specific attributes based on the game mode (Ares or Demeter). 
  * The player can perform actions such as gathering resources, exchanging them, and constructing buildings. 
  * The class also handles victory conditions.
@@ -118,9 +118,9 @@ public class Player {
     }
 
     /**
-     * Checks if the player meets their specific objective.
+     * Checks if the player meets their specific goal.
      *
-     * @return True if the objective is met, False otherwise.
+     * @return True if the goal is met, False otherwise.
      */
     private boolean meetsObjective() {
         // Placeholder for actual objective-checking logic

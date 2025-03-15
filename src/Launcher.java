@@ -1,6 +1,13 @@
+import extension.Ares;
+import extension.Demeter;
+import extension.Extension;
+
 import java.util.Scanner;
 
 public class Launcher {
+
+    static Game game;
+
 
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
@@ -26,23 +33,35 @@ public class Launcher {
 
         switch (choix) {
             case 1 :
-                lancerAres();
+                launchGame(new Ares());
                 break;
             case 2 :
-                lancerDemeter();
+                launchGame(new Demeter());
                 break;
             case 88224646 : // special code to open a test menu
                 new DebugMenu();
                 break;
         } 
 
+        while (game.getIsPlaying()) {
+            continue;
+        }
         scanner.close();
     }
-    public static void lancerAres() {
-        System.out.println("Mode Ares lancé !");
-    }
+    public static void launchGame(Extension ext) {
+        Scanner input = new Scanner(System.in);
 
-    public static void lancerDemeter() {
-        System.out.println("Mode Demeter lancé !");
+        System.out.println("What map size ?");
+        int mapSize = input.nextInt();
+        System.out.println("How many players ?");
+        int numOfPlayers = input.nextInt();
+        Player[] playerList = new Player[numOfPlayers];
+
+        for (int i = 0; i < numOfPlayers; i++) {
+            System.out.println("Name of player " + i + " ?");
+            String name = input.nextLine();
+            playerList[i] = new Player(i, name);
+        }
+        game = new Game(mapSize, ext, playerList);
     }
 }
