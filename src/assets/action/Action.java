@@ -6,9 +6,8 @@ public abstract class Action {
     protected String message;
     protected Player player;
 
-    public Action(Player pPlayer,String pMessage){
+    public Action(Player pPlayer){
         this.player = pPlayer;
-        this.message = pMessage;
     }
 
     public void run(){

@@ -1,6 +1,7 @@
 import extension.Ares;
 import extension.Demeter;
 import extension.Extension;
+import assets.Player;
 
 import java.util.Scanner;
 
@@ -40,7 +41,7 @@ public class Launcher {
                 break;
             case 88224646 : // special code to open a test menu
                 new DebugMenu();
-                break;
+                System.exit(0);
         } 
 
         while (game.getIsPlaying()) {

@@ -1,5 +1,6 @@
 import extension.Extension;
 import region.Map;
+import assets.Player;
 
 public class Game {
 
