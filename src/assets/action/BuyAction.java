@@ -20,7 +20,6 @@ public class BuyItem extends Action {
 
     public void run(){
         System.out.println(confirmMessage);
-        System.out.println("Buy : 1 , Cancel : 0");
         Scanner scanner = new Scanner(System.in);
         int choice = inputControl(scanner);
         switch (choice) {
