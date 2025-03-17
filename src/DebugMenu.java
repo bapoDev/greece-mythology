@@ -101,8 +101,7 @@ public class DebugMenu{
     public void testActionList(){
         System.out.println("action list");
         Player player1 = new Player(1, "william");
-        Item thief = new Thief();
-        player1.addAction(new BuyAction(player1, thief));
+        player1.addAction(new BuyAction(player1));
         player1.addResources(Resource.ORES, 1);
         player1.addResources(Resource.SHEEP, 1);
         player1.addResources(Resource.WOOD, 1);
