@@ -1,9 +1,11 @@
+package assets.action;
+
+import assets.item.*;
+
 public class UseItem {
-    private String item;
-    private Hashmap<Resources,Integer> cost;
-    public UseItem(String pItem, Hasmap<Resources,Integer> pCost){
+    private Item item;
+    public UseItem(Item pItem){
         this.item = pItem;
-        this.cost = pCost;
     }
 
     

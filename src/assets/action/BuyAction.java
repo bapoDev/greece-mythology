@@ -6,14 +6,15 @@ import assets.*;
 import assets.item.*;
 import java.util.Scanner;
 
-public class BuyItem extends Action {
+public class BuyAction extends Action {
     private Item item;
 
     private String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
     private String errorMessage = "Not enough cash, stranger!";
+    private String buyMessage = "*laughs* Thank you! ";
     private String goodbyeMessage = "Come back anytime.";
 
-    public BuyItem(Player pPlayer,Item pItem) {
+    public BuyAction(Player pPlayer,Item pItem) {
         super(pPlayer);
         this.item = pItem;
     }
@@ -34,7 +35,7 @@ public class BuyItem extends Action {
 
     public void Buy(){
         if(!canBuyItem()) System.out.println(errorMessage);
-        
+        System.out.println(buyMessage);
         HashMap<Resource,Integer> cost = this.item.getCost();
         for (Resource element : cost.keySet()) {
             this.player.removeResources(element, cost.get(element));
@@ -62,7 +63,7 @@ public class BuyItem extends Action {
      */
     private int inputControl(Scanner scanner){
         int choice =0;
-        System.out.println("Buy : 1 , Cancel : 0");
+        System.out.println("Buy this "+ this.item.getName() + " ? : 1 , Cancel : 0");
         if(scanner.hasNextInt()){
             choice = scanner.nextInt();
         }else{
@@ -70,7 +71,7 @@ public class BuyItem extends Action {
         }
         while(choice < 0 || choice > 1 ) {
             System.out.println("The chosen number is invalid.");
-            System.out.println("Buy : 1 , Cancel : 0");
+            System.out.println("Buy this "+ this.item.getName() + " ? : 1 , Cancel : 0");
             if(scanner.hasNextInt()){
                 choice = scanner.nextInt();
             }else{

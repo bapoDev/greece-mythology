@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import region.Map;
 import assets.Player;
+import assets.Resource;
 import assets.action.*;
 import assets.item.Item;
 import assets.item.Thief;
@@ -101,7 +102,11 @@ public class DebugMenu{
         System.out.println("action list");
         Player player1 = new Player(1, "william");
         Item thief = new Thief();
-        player1.addAction(new BuyItem(player1, thief));
+        player1.addAction(new BuyAction(player1, thief));
+        player1.addResources(Resource.ORES, 1);
+        player1.addResources(Resource.SHEEP, 1);
+        player1.addResources(Resource.WOOD, 1);
+        player1.addResources(Resource.WHEAT, 1);
         Action choosenAction = player1.getAction(0);
         choosenAction.run();
 
