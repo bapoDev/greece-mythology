@@ -127,9 +127,9 @@ One absent.
 - Axelle VIANDIER
 
 ### What has been achieved
-We've remade the classes to made them better fit the diagram
+We've remade the classes to make them better fit the diagram
 ### Difficulties encountered
-We've had Java code that didn't fit the requirement anymore so we had to choose if we wanted to alter the exsiting code or remade it from the ground up 
+We've had Java code that didn't fit the requirement anymore, so we had to choose if we wanted to alter the exsiting code or remade it from the ground up 
 ### Objectives for the week
 
 
@@ -138,8 +138,8 @@ Two absents.
 - Antoine DIREZ
 - Axelle VIANDIER
 ### What has been achieved
-We've continued the rework of the filetree and of the classes
-Greenlight the UML for the second deliverable
+We've continued the rework of the file tree and of the classes
+Green-light the UML for the second deliverable
 We are currently working on a POC([Proof Of Concept](https://en.wikipedia.org/wiki/Proof_of_concept)) that would include a map generation.
 We organized the GitLab for a better collaboration.
 ### Difficulties encountered
@@ -148,25 +148,30 @@ Making the map squared for a nice display is harder than thought.
 Advance on the git issues.  
 
 
-## Week 7 (Deliverable  2): Monday, February 24th, 2025  
+## Week 7 (Deliverable 2): Monday, February 24th, 2025  
 ### What has been achieved  
-We've approuved the merge request for the debugMenu and then, fixed some issue linked to the ascii art  
+We've approved the merge request for the debugMenu and then, fixed some issue linked to the ascii art  
 We've updated the makefile to be able to generate a jar and also the unit tests  
-We've started to make the "Livrable2" class that fit the demand that we've recived via email  
+We've started to make the "Livrable2" class that fit the demand that we've received via email  
 ### Difficulties encountered
 Problem with the ascii art in the debugMenu  
 The unit test for the MapGeneration revealed an issue in the generation   
-Some small issue when we tried to implement the diffrents class in the Livrable2 class  
+Some small issue when we tried to implement the different class in the Livrable2 class  
 ### Objectives for the week
 
 ## Week 8: Monday, March 3rd, 2025
 ### What has been achieved
+Fixed a bit of the Deliverable 2 according to the critics that have been made on it.
+Modified the buildings' system.
 ### Difficulties encountered
+None...?
 ### Objectives for the week
+Make the Player class to prepare for Deliverable 3 and start a GUI testing branch.
 
 ## Week 9: Monday, March 10th, 2025
 ### What has been achieved
-Started a GUI alternative to display the game.
+We started a GUI alternative to display the game.
+We made a Player class and started thinking about the actions for Deliverable 3.
 ### Difficulties encountered
 Learning the Swing library in 2 hours...
 ### Objectives for the week
@@ -180,7 +185,7 @@ None...?
 ### Objectives for the week
 Finish the terminal display of the map with coordinates, continue the Actions and Game classes to launch the game properly.
 
-## Week 11 (Deliverable  3): Monday, March 24th, 2025
+## Week 11 (Deliverable 3): Monday, March 24th, 2025
 ### What has been achieved
 ### Difficulties encountered
 ### Objectives for the week
