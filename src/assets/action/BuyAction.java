@@ -8,7 +8,7 @@ import assets.*;
 import assets.item.*;
 
 public class BuyAction extends Action {
-    private Item[] itemList = { new Thief()};
+    private Item[] itemList = { new Thief(), new PhantomDagger()};
 
     private String wellcomeMessage = "Got a selection of good things on sale, stranger!";
     private String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
