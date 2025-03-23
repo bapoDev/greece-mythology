@@ -16,5 +16,6 @@ public class Thief extends Item {
 
     public Thief(){
         super(name,cost);
+        this.description = "Chose a ressource and steal it from the other player's inventory.";
     }
 }
