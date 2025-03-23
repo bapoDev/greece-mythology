@@ -2,12 +2,10 @@ package assets.action;
 
 import utils.*;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import assets.*;
 import assets.item.*;
-import java.util.Scanner;
 
 public class BuyAction extends Action {
     private Item[] itemList = { new Thief()};
@@ -17,7 +15,6 @@ public class BuyAction extends Action {
     private String errorMessage = "Not enough cash, stranger!";
     private String buyMessage = "*laughs* Thank you! ";
     private String goodbyeMessage = "Come back anytime.";
-    private Scanner scanner = new Scanner(System.in);
 
     public BuyAction(Player pPlayer) {
         super(pPlayer);
@@ -26,7 +23,7 @@ public class BuyAction extends Action {
     public void run(){
         System.out.println(wellcomeMessage);
         printItems();
-        Item choosenItem = chooseItem(scanner);
+        Item choosenItem = chooseItem();
         System.out.println(confirmMessage);
         int choice = ChoiceControl.inputControl(0,1,"Buy this "+ choosenItem.getName() + " ? : 1 , Cancel : 0");
         switch (choice) {
@@ -49,7 +46,7 @@ public class BuyAction extends Action {
         return result;
     }
 
-    public Item chooseItem(Scanner scanner){
+    public Item chooseItem(){
         int output = ChoiceControl.inputControl( 0, this.itemList.length-1,  printItems());
         return this.itemList[output];
     }
