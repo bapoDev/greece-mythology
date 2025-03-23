@@ -2,7 +2,6 @@ import core.Game;
 import core.Player;
 import extension.ares.Ares;
 import extension.Demeter;
-import extension.Extension;
 
 import java.util.Scanner;
 
@@ -35,10 +34,12 @@ public class Launcher {
 
         switch (choix) {
             case 1 :
-                launchGame(new Ares(game));
+                launchGame();
+                game.setExt(new Ares(game));
                 break;
             case 2 :
-                launchGame(new Demeter());
+                launchGame();
+                game.setExt(new Demeter(game));
                 break;
             case 88224646 : // special code to open a test menu
                 new DebugMenu();
@@ -50,7 +51,8 @@ public class Launcher {
         }
         scanner.close();
     }
-    public static void launchGame(Extension ext) {
+
+    public static void launchGame() {
         Scanner input = new Scanner(System.in);
 
         System.out.println("What map size ?");
@@ -64,6 +66,6 @@ public class Launcher {
             String name = input.nextLine();
             playerList[i] = new Player(i, name);
         }
-        game = new Game(mapSize, ext, playerList);
+        game = new Game(mapSize, playerList);
     }
 }

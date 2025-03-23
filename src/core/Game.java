@@ -5,15 +5,14 @@ import region.Map;
 
 public class Game {
 
-    public final Extension ext;
+    private Extension ext;
     public final Map map;
     public final Player[] playerList;
     int currentTurn; // index of the playerList?
-    boolean isPlaying = true;
+    private boolean isPlaying = true;
 
-    public Game(int mapSize, Extension ext, Player[] playerList) {
+    public Game(int mapSize, Player[] playerList) {
         this.map = new Map(mapSize);
-        this.ext = ext;
         this.playerList = playerList;
         this.map.generate();
     }
@@ -22,7 +21,7 @@ public class Game {
      * plays the turn in its entirety
      * TODO : the whole turn logic with score management, resources etc...
      */
-    void gameLoop() {
+    private void gameLoop() {
         this.ext.playTurn();
         this.map.printMap();
         if (this.currentTurn == this.playerList.length)
@@ -31,21 +30,28 @@ public class Game {
             this.currentTurn++;
     }
 
-    /**
-     * TODO : after merge, make this act function for the player to act ?? or put it in player and change this
-     * @return the action to play
-     */
-//    Action playerAct() {
-//        System.out.println("Which way, western gamer ?");
-//        return (Action)"aaa";
-//    }
-
-    void endGame(Player winner) {
+    public void endGame(Player winner) {
         System.out.println("HEIR OF FIRE DESTROYED");
         this.isPlaying = false;
     }
 
     public boolean getIsPlaying() {
         return this.isPlaying;
+    }
+
+    public void setCurrentTurn(int newValue) {
+        this.currentTurn = newValue;
+    }
+
+    public int getCurrentTurn() {
+        return this.currentTurn;
+    }
+
+    public void setExt(Extension ext) {
+        if (this.ext == null) {
+            this.ext = ext;
+        } else {
+            throw new IllegalStateException("The game has been changed after initialization, this is either really bad luck or you tried to break the game, either way, restart.");
+        }
     }
 }
