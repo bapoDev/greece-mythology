@@ -166,13 +166,19 @@ Some small issue when we tried to implement the diffrents class in the Livrable2
 
 ## Week 9: Monday, March 10th, 2025
 ### What has been achieved
+Started a GUI alternative to display the game.
 ### Difficulties encountered
+Learning the Swing library in 2 hours...
 ### Objectives for the week
+Make the Game class.
 
 ## Week 10: Monday, March 17th, 2025
 ### What has been achieved
+We made a new input class for handling inputs everywhere. We advanced on the Player, Game, Actions and GUI.
 ### Difficulties encountered
+None...?
 ### Objectives for the week
+Finish the terminal display of the map with coordinates, continue the Actions and Game classes to launch the game properly.
 
 ## Week 11 (Deliverable  3): Monday, March 24th, 2025
 ### What has been achieved

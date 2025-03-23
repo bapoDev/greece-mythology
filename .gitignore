@@ -9,5 +9,8 @@
 *.class
 *.jar
 
+# =-= =< XML >= =-= #
+test-results/
+
 # =-= =< VSCode >= =-= #
 .vscode/
