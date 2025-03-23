@@ -58,6 +58,7 @@ public class BuyAction extends Action {
         for (Resource element : cost.keySet()) {
             this.player.removeResources(element, cost.get(element));
         }
+        this.player.addItem(item);
     }
 
     /**
@@ -66,11 +67,11 @@ public class BuyAction extends Action {
      * @return if the player can buy the item
      */
     public boolean canBuyItem(Item item){
-        HashMap<Resource,Integer> inventory = this.player.getInventory();
+        HashMap<Resource,Integer> playerResources = this.player.getResources();
         HashMap<Resource,Integer> cost = item.getCost();
         for (Resource element : cost.keySet()) {
-            if(!inventory.containsKey(element)) return false;  //Missing resource
-            if(inventory.get(element) < cost.get(element)) return false; //Not enough ressource
+            if(!playerResources.containsKey(element)) return false;  //Missing resource
+            if(playerResources.get(element) < cost.get(element)) return false; //Not enough ressource
         }
         return true;
     }

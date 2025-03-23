@@ -2,7 +2,8 @@ package assets;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import  assets.action.*;;
+import  assets.action.*;
+import assets.item.Item;;
 
 /**
  * Class representing a player in the game.
@@ -15,6 +16,7 @@ public class Player {
     private int playerId;
     private String name;
     private HashMap<Resource, Integer> resources;
+    private ArrayList<Item> inventory;
     private int secretWeapons;
     private int thieves;
     private int score;
@@ -35,6 +37,7 @@ public class Player {
         this.resources.put(Resource.SHEEP, 0);
         this.resources.put(Resource.WHEAT, 0);
         this.resources.put(Resource.ORES, 0);
+        this.inventory = new ArrayList<Item>();
         this.secretWeapons = 0;
         this.thieves = 0;
         this.score = 0;
@@ -61,12 +64,30 @@ public class Player {
     }
 
     /**
-     * Returns the player's resource inventory.
+     * Returns the player's resources.
      *
-     * @return HashMap containing resource inventory.
+     * @return HashMap containing player's resources.
      */
-    public HashMap<Resource, Integer> getInventory() {
+    public HashMap<Resource, Integer> getResources() {
         return resources;
+    }
+
+    /**
+     * Returns the player's items.
+     *
+     * @return ArrayList containing player's items.
+     */
+    public ArrayList<Item> getInventory() {
+        return this.inventory;
+    }
+
+    /**
+     * Add a item to the player's inventory.
+     *
+     * @param item the item to add
+     */
+    public void addItem(Item item) {
+        this.inventory.add(item);
     }
 
     /**
