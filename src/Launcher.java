@@ -1,4 +1,6 @@
-import extension.Ares;
+import core.Game;
+import core.Player;
+import extension.ares.Ares;
 import extension.Demeter;
 import extension.Extension;
 
@@ -33,7 +35,7 @@ public class Launcher {
 
         switch (choix) {
             case 1 :
-                launchGame(new Ares());
+                launchGame(new Ares(game));
                 break;
             case 2 :
                 launchGame(new Demeter());

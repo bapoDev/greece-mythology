@@ -1,3 +1,5 @@
+package core;
+
 import java.util.HashMap;
 
 /**
@@ -39,7 +41,7 @@ public class Player {
     /**
      * Returns the player's name.
      *
-     * @return Player's name.
+     * @return core.Player's name.
      */
     public String getName() {
         return name;
@@ -57,14 +59,14 @@ public class Player {
     /**
      * Returns the player's score.
      *
-     * @return Player's score.
+     * @return core.Player's score.
      */
     public int getScore() {
         return score;
     }
 
     /**
-     * Adds points to the Player's score
+     * Adds points to the core.Player's score
      * 
      * @param points Number of points add
      */

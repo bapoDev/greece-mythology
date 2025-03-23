@@ -1,11 +1,13 @@
+package core;
+
 import extension.Extension;
 import region.Map;
 
 public class Game {
 
-    Extension ext;
-    Map map;
-    Player[] playerList;
+    public final Extension ext;
+    public final Map map;
+    public final Player[] playerList;
     int currentTurn; // index of the playerList?
     boolean isPlaying = true;
 
