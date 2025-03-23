@@ -5,7 +5,7 @@ import assets.Resource;
 
 public abstract class Item {
 	private String name;
-	protected String description = "";
+	protected String description = "Dev text, Placeholder";
 	protected HashMap<Resource, Integer> cost;
 
 	public Item(String pName,HashMap<Resource, Integer>pCost){
