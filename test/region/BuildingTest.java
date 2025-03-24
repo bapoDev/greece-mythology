@@ -3,7 +3,6 @@ package region;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import region.building.Building;
 import region.building.Port;
 import region.building.Exploitation;
 import region.building.Farm;
