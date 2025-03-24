@@ -1,6 +1,6 @@
 package assets.action;
 
-import assets.Player;
+import core.Player;
 
 public abstract class Action {
     protected String message;

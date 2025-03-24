@@ -1,11 +1,8 @@
 import java.util.Scanner;
 import region.Map;
-import assets.Player;
+import core.Player;
 import assets.Resource;
 import assets.action.*;
-import assets.item.Item;
-import assets.item.Thief;
-
 
 /** 
  * A menu to test certain features of the game

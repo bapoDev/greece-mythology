@@ -1,8 +1,9 @@
-package assets;
+
+package core;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-
+import assets.Resource;
 import  assets.action.*;
 import assets.item.Item;;
 
@@ -18,8 +19,6 @@ public class Player {
     private String name;
     private HashMap<Resource, Integer> resources;
     private ArrayList<Item> inventory;
-    private int secretWeapons;
-    private int thieves;
     private int score;
     private String objective;
     private ArrayList<Action> actionList;
@@ -39,8 +38,6 @@ public class Player {
         this.resources.put(Resource.WHEAT, 0);
         this.resources.put(Resource.ORES, 0);
         this.inventory = new ArrayList<Item>();
-        this.secretWeapons = 0;
-        this.thieves = 0;
         this.score = 0;
         this.objective = null;
         this.actionList = new ArrayList<Action>();

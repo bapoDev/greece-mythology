@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 import region.Map;
 import region.Tile;
-import assets.Player;
+import core.Player;
 import assets.Resource;
 import region.building.*;
 import utils.ChoiceControl;
