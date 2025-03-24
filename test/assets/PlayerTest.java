@@ -1,4 +1,5 @@
-import core.Player;
+package assets;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,35 +20,30 @@ public class PlayerTest {
 
     @Test
     void testGetInventory() {
-        HashMap<String, Integer> inventory = player.getInventory();
-        assertEquals(0, inventory.get("wood"));
-        assertEquals(0, inventory.get("sheep"));
-        assertEquals(0, inventory.get("wheat"));
-        assertEquals(0, inventory.get("ore"));
+        HashMap<Resource, Integer> resources = player.getResources();
+        assertEquals(0, resources.get(Resource.WOOD));
+        assertEquals(0, resources.get(Resource.SHEEP));
+        assertEquals(0, resources.get(Resource.WHEAT));
+        assertEquals(0, resources.get(Resource.ORES));
     }
 
     @Test
     void testAddResourcesValid() {
-        player.addResources("wood", 5);
-        assertEquals(5, player.getInventory().get("wood"));
-    }
-
-    @Test
-    void testAddResourcesInvalid() {
-        assertThrows(IllegalArgumentException.class, () -> player.addResources("gold", 3));
+        player.addResources(Resource.WOOD, 5);
+        assertEquals(5, player.getResources().get(Resource.WOOD));
     }
 
     @Test
     void testExchangeResourcesValid() {
-        player.addResources("wood", 3);
-        player.exchangeResources("wood", "sheep");
-        assertEquals(0, player.getInventory().get("wood"));
-        assertEquals(1, player.getInventory().get("sheep"));
+        player.addResources(Resource.WOOD, 3);
+        player.exchangeResources(Resource.WOOD, Resource.SHEEP);
+        assertEquals(0, player.getResources().get(Resource.WOOD));
+        assertEquals(1, player.getResources().get(Resource.SHEEP));
     }
 
     @Test
     void testExchangeResourcesInvalid() {
-        assertThrows(IllegalArgumentException.class, () -> player.exchangeResources("wood", "sheep"));
+        assertThrows(IllegalArgumentException.class, () -> player.exchangeResources(Resource.WOOD, Resource.SHEEP));
     }
 
     @Test

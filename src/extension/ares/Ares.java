@@ -49,7 +49,7 @@ public class Ares extends Extension {
      * checks if the given player has completed their objective
      * @param playerId the player id (the index in the playerList)
      */
-    private void objectiveDone(int playerId) {
+    public void objectiveDone(int playerId) {
         if (objList[playerId].isDone()) {
             game.endGame(game.playerList[playerId]);
         }

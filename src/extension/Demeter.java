@@ -47,11 +47,8 @@ public class Demeter extends Extension {
      * checks if the score of the current player is 12 or more
      * @param playerId the player id (the index of the playerList)
      */
-    private void checkScore(int playerId) {
-        if (game.playerList[playerId].getScore() >= 12) {
-            game.endGame(game.playerList[playerId]);
-        }
+    public boolean checkScore(int playerId) {
+        return game.playerList[playerId].getScore() >= 12;
     }
-
 }
 
