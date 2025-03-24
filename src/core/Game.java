@@ -1,5 +1,6 @@
 package core;
 
+import assets.Player;
 import extension.Extension;
 import region.Map;
 
@@ -53,5 +54,12 @@ public class Game {
         } else {
             throw new IllegalStateException("The game has been changed after initialization, this is either really bad luck or you tried to break the game, either way, restart.");
         }
+    }
+
+    /**
+     * switches the turn, will get some more logic, for deliverable 4
+     */
+    private void nextTurn() {
+        this.setCurrentTurn(this.getCurrentTurn() + 1);
     }
 }

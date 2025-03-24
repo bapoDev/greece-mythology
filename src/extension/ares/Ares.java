@@ -1,20 +1,32 @@
 package extension.ares;
 
 import core.Game;
+import assets.action.Action;
 import extension.Extension;
 import extension.ares.objectives.Objective;
 
-// TODO : Remove comments after Action is merged
+/**
+ * class for the Ares Extension
+ */
 public class Ares extends Extension {
 
     Objective[] objList;
-    // Action[] actionList;
 
+    // TODO : Changer le type pour être accordé avec les classes Action
+    Action[] actionList;
+
+    /**
+     * Initializes Ares
+     * @param game the game to attach the extension to
+     */
     public Ares (Game game) {
         super(game);
         this.objList = new Objective[game.playerList.length];
     }
 
+    /**
+     * @see Extension#playTurn()
+     */
     @Override
     public void playTurn() {
         System.out.println("Choose an action:");
@@ -29,10 +41,7 @@ public class Ares extends Extension {
         if (action.isPossible()) {
             a.run();
         }
-
          */
-
-
     }
 
     /**
@@ -45,13 +54,6 @@ public class Ares extends Extension {
             game.endGame(game.playerList[playerId]);
         }
     }
-
-    /**
-     * switches the turn, will get some more logic, for deliverable 4
-     */
-    private void nextTurn() {
-        game.setCurrentTurn(game.getCurrentTurn()+1);
-    }
-
-
 }
+
+

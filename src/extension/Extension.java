@@ -6,10 +6,16 @@ public abstract class Extension {
 
     protected Game game;
 
-    // TODO : Ares, Demeter + this class
+    /**
+     * constructor for Extension
+     * @param game the game to attach the extension to
+     */
     public Extension(Game game) {
         this.game = game;
     }
 
+    /**
+     * plays the turn and applies all the logic
+     */
     public abstract void playTurn();
 }

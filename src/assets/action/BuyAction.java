@@ -10,7 +10,7 @@ import assets.item.*;
 public class BuyAction extends Action {
     private Item[] itemList = { new Thief(), new PhantomDagger()};
 
-    private String wellcomeMessage = "Got a selection of good things on sale, stranger!";
+    private String welcomeMessage = "Got a selection of good things on sale, stranger!";
     private String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
     private String errorMessage = "Not enough cash, stranger!";
     private String buyMessage = "*laughs* Thank you! ";
@@ -21,7 +21,7 @@ public class BuyAction extends Action {
     }
 
     public void run(){
-        System.out.println(wellcomeMessage);
+        System.out.println(welcomeMessage);
         printItems();
         Item choosenItem = chooseItem();
         System.out.println(confirmMessage);

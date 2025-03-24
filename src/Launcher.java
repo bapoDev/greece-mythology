@@ -1,8 +1,7 @@
 import core.Game;
-import core.Player;
+import assets.Player;
 import extension.ares.Ares;
 import extension.Demeter;
-import assets.Player;
 
 import java.util.Scanner;
 

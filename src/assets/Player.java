@@ -1,10 +1,6 @@
-<<<<<<<< HEAD:src/core/Player.java
-package core;
-
-========
 package assets;
+
 import java.util.ArrayList;
->>>>>>>> origin/dev/actionClass:src/assets/Player.java
 import java.util.HashMap;
 
 import  assets.action.*;
