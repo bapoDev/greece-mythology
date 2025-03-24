@@ -187,8 +187,12 @@ Finish the terminal display of the map with coordinates, continue the Actions an
 
 ## Week 11 (Deliverable 3): Monday, March 24th, 2025
 ### What has been achieved
+We put in common the Actions and Extension classes to be able to use the actions in-game.
+We started doing some tests on each extension.
 ### Difficulties encountered
+The merge was difficult due to the work on extensions being done by several people at home. The code wasn't compatible and we didn't have the same ideas.
 ### Objectives for the week
+Finish Deliverable 3.
 
 ## Week 12: Monday, March 31st, 2025
 ### What has been achieved
