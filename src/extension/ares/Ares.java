@@ -1,59 +1,86 @@
 package extension.ares;
 
-import core.Game;
+import assets.Player;
 import assets.action.Action;
+import assets.action.BuyAction;
+import core.Game;
 import extension.Extension;
 import extension.ares.objectives.Objective;
+import utils.ChoiceControl;
 
-/**
- * class for the Ares Extension
- */
+import java.util.ArrayList;
+
+// TODO : Remove comments after Action is merged
 public class Ares extends Extension {
 
-    Objective[] objList;
+	Objective[] objList;
+	Action[] actionList;
 
-    // TODO : Changer le type pour être accordé avec les classes Action
-    Action[] actionList;
+	public Ares (Game game) {
+		super(game);
+		this.objList = new Objective[game.playerList.length];
+	}
 
-    /**
-     * Initializes Ares
-     * @param game the game to attach the extension to
-     */
-    public Ares (Game game) {
-        super(game);
-        this.objList = new Objective[game.playerList.length];
-    }
+	@Override
+	public void playTurn() {
+		System.out.println("Choose an action:");
 
-    /**
-     * @see Extension#playTurn()
-     */
-    @Override
-    public void playTurn() {
-        System.out.println("Choose an action:");
+		int currentPlayer = game.getCurrentTurn();
 
-        /*
-        for (Action a : actionList) {
-            System.out.println(a.toString());
-        }
+		System.out.println("\n==== Player turn : " + game.playerList[currentPlayer].getName() + " ====\n");
 
-        action = actionList[inputControl(0, actionList.length, "")];
+		// getting available actions for the player
+		ArrayList<Action> availableActions = getAvailableActionsForPlayer(currentPlayer);
 
-        if (action.isPossible()) {
-            a.run();
-        }
-         */
-    }
+		// show menu
+		for (int i = 0; i < availableActions.size(); i++) {
+			System.out.println(i + " - " + availableActions.get(i).getClass().getSimpleName());
+		}
 
-    /**
-     * Unique to Ares
-     * checks if the given player has completed their objective
-     * @param playerId the player id (the index in the playerList)
-     */
-    public void objectiveDone(int playerId) {
-        if (objList[playerId].isDone()) {
-            game.endGame(game.playerList[playerId]);
-        }
-    }
+		// user's choice
+		int choice = ChoiceControl.inputControl(0, actionList.length - 1, "Choose your action : ");
+		actionList[choice].run();
+
+		// checking the objective
+		objectiveDone(game.getCurrentTurn());
+
+		// next round
+		nextTurn();
+	}
+
+	/**
+	 * return possible actions for the current player
+	 */
+	private ArrayList<Action> getAvailableActionsForPlayer(int playerId) {
+		Player player = game.playerList[playerId];
+		ArrayList<Action> actions = new ArrayList<>();
+
+		actions.add(new BuyAction(player));
+		// actions.add(new BuildArmyAction(player));
+		// actions.add(new AttackAction(player));
+		// actions.add(new ReplaceWithCampAction(player));
+		// etc.
+
+		return actions;
+	}
+
+	/**
+	 * Unique to Ares
+	 * checks if the given player has completed their objective
+	 * @param playerId the player id (the index in the playerList)
+	 */
+	private void objectiveDone(int playerId) {
+		if (objList[playerId].isDone()) {
+			game.endGame(game.playerList[playerId]);
+		}
+	}
+
+	/**
+	 * switches the turn, will get some more logic, for deliverable 4
+	 */
+	private void nextTurn() {
+		game.setCurrentTurn(game.getCurrentTurn()+1);
+	}
+
+
 }
-
-
