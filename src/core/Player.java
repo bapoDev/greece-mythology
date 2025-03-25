@@ -89,6 +89,15 @@ public class Player {
     }
 
     /**
+     * remove a item to the player's inventory.
+     *
+     * @param item the item to remove
+     */
+    public void removeItem(Item item) {
+        this.inventory.remove(item);
+    }
+
+    /**
      * Returns the player's score.
      *
      * @return core.Player's score.
