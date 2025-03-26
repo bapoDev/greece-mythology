@@ -9,6 +9,8 @@ import assets.Resource;
 public abstract class Building {
     private String name;
     private HashMap<Resource, Integer> cost;
+    //*the id of the owner */
+    protected int owner;
 
     /**
      * Constructor for a building

@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import assets.Resource;
 import  assets.action.*;
-import assets.item.Item;;
+import assets.item.Item;
+import region.building.Building;;
 
 /**
  * Class representing a player in the game.
@@ -19,6 +20,7 @@ public class Player {
     private String name;
     private HashMap<Resource, Integer> resources;
     private ArrayList<Item> inventory;
+    private ArrayList<Building> buildingsList;
     private int score;
     private String objective;
     private ArrayList<Action> actionList;
@@ -186,5 +188,21 @@ public class Player {
 
     public Action getAction(int index){
         return this.actionList.get(index);
+    }
+
+    /**
+     * Add a buiding to the list of building
+     * @param building the building to add to the list
+     */
+    public void addBuilding(Building building){
+        this.buildingsList.add(building);
+    }
+
+    /**
+     * remove a buiding in the list of building
+     * @param building the building to remove of the list
+     */
+    public void removeBuilding(Building building){
+        this.buildingsList.remove(building);
     }
 }
