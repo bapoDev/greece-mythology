@@ -47,6 +47,7 @@ public class UseItem extends Action{
         return this.playerInventory.get(output);
     }
 
+    //TODO : how do we use the item ?
     public void Use(Item item){
         
         this.player.removeItem(item);
