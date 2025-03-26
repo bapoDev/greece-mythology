@@ -37,6 +37,23 @@ public abstract class Building {
     }
 
     /**
+     * Return if the building can be upgraded
+     * @return if the building can be upgraded
+     */
+    public boolean canBeUpgraded() {
+        return false; //Set to false by default
+    }
+
+    /**
+     * Upgrade the building.
+     * @return the Upgraded building
+     */
+    public Building upgrade(){
+        return null;
+    }
+
+
+    /**
      * Gets the cost of the building
      * @return a HashMap representing the resource cost
      */

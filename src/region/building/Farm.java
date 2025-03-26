@@ -27,6 +27,22 @@ public class Farm extends Building {
     }
 
     /**
+     * @see Building#canBeUpgraded()
+     */
+    @Override
+    public boolean canBeUpgraded() {
+        return true;
+    }
+
+    /**
+     * Upgrade the building.
+     * @return the Upgraded building
+     */
+    public Building upgrade(){
+        return new Exploitation();
+    }
+
+    /**
      * @see Building#toMapIcon()
      * @return the map icon
      */
