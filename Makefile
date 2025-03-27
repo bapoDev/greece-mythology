@@ -29,3 +29,9 @@ test: compile
 
 livrable2: compile
 	@jar cvfe Livrable2.jar Livrable2 -C classes .
+
+livrable3ares: compile
+	@jar cvfe Livrable3Ares.jar Livrable3Ares -C classes .
+
+livrable3demeter: compile
+	@jar cvfe Livrable3Demeter.jar Livrable3Demeter -C classes .

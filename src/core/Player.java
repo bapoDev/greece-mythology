@@ -48,7 +48,7 @@ public class Player {
 
 
     /**
-     * Add a action to the action list
+     * Add an action to the action list
      * @param pAction the choosen action
      */
     public void addAction(Action pAction){
@@ -172,6 +172,10 @@ public class Player {
         } else {
             throw new IllegalArgumentException("Not enough resources to exchange.");
         }
+    }
+
+    public void printRes() {
+        System.out.println(this.getName() + this.resources.toString());
     }
 
     /**

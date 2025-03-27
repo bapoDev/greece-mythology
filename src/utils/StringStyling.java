@@ -11,9 +11,12 @@ public class StringStyling {
     public StringStyling() {}
 
     /**
-     * makes a string fancy looking by adding ANSI escape codes in order to color/change the styling
+     * makes a string fancy looking by adding ANSI escape codes to color/change the styling
      * @param str the string to make fancier
-     * @param code the ANSI codes separated by commas
+     * @param pos fg for foreground or bg for background
+     * @param r the red value
+     * @param g the green value
+     * @param b the blue value
      * @return a nice looking string
      */
     public static String stringify (String str, int... code) {

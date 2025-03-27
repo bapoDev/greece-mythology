@@ -8,7 +8,7 @@ import assets.*;
 import assets.item.*;
 
 public class BuyAction extends Action {
-    private Item[] itemList = { new Thief(), new PhantomDagger()};
+    private Item[] itemList = { new Thief(), new PhantomDagger(), new Warrior()};
 
     private String welcomeMessage = "Got a selection of good things on sale, stranger!";
     private String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
@@ -53,7 +53,7 @@ public class BuyAction extends Action {
     public Item chooseItem(){
         int output = ChoiceControl.inputControl( 0, this.itemList.length,  printItems());
         if(output == 0) return null;
-        return this.itemList[output];
+        return this.itemList[output-1];
     }
 
     public void Buy(Item item){

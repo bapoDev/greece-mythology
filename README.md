@@ -57,9 +57,39 @@ The command should tell you how to launch the jar
 
 ## Deliverable  3
 
+### UML
+<img src="../greece-mythology/images/uml3.drawio.png" alt="diagram v0.4">
+
+### Choices and Modelisation
+We chose to make the actions in an abstract class that is inherited by all the possible actions in every game
+to be able to choose only a few of them on a per-game basis.
+For example, we will be able to block the player from using "TradeWithPort" in Ares if we want to.
+At first, we tried making game classes (extension) 
+but it would've taken too much time, and it actually caused a lot of trouble for the end of the deliverable.
+We moved the main game and Player classes in a core package to ease the development with a better structure.
+We chose to start a GUI for the Deliverable 4 because it makes the interaction with the player easier, it is now in a
+separate branch but will be moved if we have enough time to finish it.
+It is entirely made with native JDK libraries to ensure compatibility.
+We made a new utility for handling choices (ChoiceControl) which handles choices in the terminal with a min and max value,
+we will therefore not need the ListChooser that was provided by email.
+
 ### Achievement of objectives
+The actions are mostly done, the map is now fixed to show the coordinates and the owner of each tile.
 
 ### Remaining issues to be resolved
+The tests are not all done, there are some bit of workarounds for now to achieve some required behavior for this deliverable.
+The docs are incomplete and will be worked on (will delete when done)
+
+### How to launch the game ?
+To compile the source code, the docs and the test, you can type the command :
+
+``` 
+make all 
+make livrable3ares
+make livrable3demeter
+```
+
+The command should tell you how to launch the jar-
 
 ## Deliverable  4
 

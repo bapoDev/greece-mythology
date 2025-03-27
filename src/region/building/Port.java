@@ -1,5 +1,6 @@
 package region.building;
 
+import core.Player;
 import assets.Resource;
 
 import java.util.HashMap;
@@ -8,11 +9,16 @@ import java.util.HashMap;
  * Class representing a Port in Ares and Demeter
  */
 public class Port extends Building {
-    public Port() {
+    public Port(Player owner) {
         super("Port", new HashMap<>() {{
             put(Resource.WOOD, 1);
             put(Resource.SHEEP, 2);
-        }});
+        }}, owner);
+    }
+
+    @Override
+    public HashMap<Resource, Integer> getUpgradeCost() {
+        return null;
     }
 
     /**

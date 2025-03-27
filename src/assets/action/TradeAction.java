@@ -9,58 +9,63 @@ import region.Tile;
 import region.building.Building;
 import utils.ChoiceControl;
 
-class TradeAction extends Action {
+public class TradeAction extends Action {
 
-    private Resource[] playerResources;
-    protected int nbResourcesToTrade = 3;
-    protected int nbResourcesToGive = 1;
+	private Resource[] playerResources;
+	protected int nbResourcesToTrade = 3;
+	protected int nbResourcesToGive = 1;
 
-    public TradeAction(Player pPlayer){
-        super(pPlayer);
-        this.playerResources = (Resource[])pPlayer.getResources().keySet().toArray();
-    }
+	public TradeAction(Player pPlayer){
+		super(pPlayer);
+		// was genius, but threw an exception :p
+		Object[] resources = pPlayer.getResources().keySet().toArray();
+		this.playerResources = new Resource[resources.length];
+		for (int i = 0; i < resources.length; i++) {
+			this.playerResources[i] = (Resource) resources[i];
+		}
+	}
 
-    public void run(){
-        Resource resource = resourceToTrade();
-        if (!canTrade(resource)) {
-            System.out.println("Not enough resources");
-            return;
-        }
-        if (resource == null) {
-            System.out.println("The Action was cancelled");
-            return;
-        }
-        Resource newResource = resourceToTrade();
-        if (newResource == null) {
-            System.out.println("The Action was cancelled");
-            return;
-        }
-        
-        trade(resource,newResource);
-    }
+	public void run(){
+		Resource resource = resourceToTrade();
+		if (!canTrade(resource)) {
+			System.out.println("Not enough resources");
+			return;
+		}
+		if (resource == null) {
+			System.out.println("The Action was cancelled");
+			return;
+		}
+		Resource newResource = resourceToTrade();
+		if (newResource == null) {
+			System.out.println("The Action was cancelled");
+			return;
+		}
 
-    private String printResource(){
-        String result = "";
-        result +="=====Your Resources=====\n";
-        for (int index = 1; index<=this.playerResources.length;index++) {
-            result += (index +" : "+ this.playerResources[index] +"\n");
-        }
-        result +="===============\n 0 : Cancel";
-        return result; 
-    }
+		trade(resource,newResource);
+	}
 
-    private Resource resourceToTrade(){
-        int output = ChoiceControl.inputControl(0, this.playerResources.length, printResource());
-        if(output == 0) return null;
-        return this.playerResources[output];
-    }
+	private String printResource(){
+		String result = "";
+		result +="=====Your Resources=====\n";
+		for (int index = 1; index<=this.playerResources.length-1;index++) {
+			result += (index +" : "+ this.playerResources[index] +"\n");
+		}
+		result +="===============\n 0 : Cancel";
+		return result;
+	}
 
-    private void trade(Resource resource, Resource newResource){
-        this.player.removeResources(resource, nbResourcesToTrade);
-        this.player.addResources(newResource, nbResourcesToGive);
-    }
+	private Resource resourceToTrade(){
+		int output = ChoiceControl.inputControl(0, this.playerResources.length, printResource());
+		if(output == 0) return null;
+		return this.playerResources[output];
+	}
 
-    private boolean canTrade(Resource resource){
-        return this.player.getResources().get(resource) >= nbResourcesToTrade;
-    }
+	private void trade(Resource resource, Resource newResource){
+		this.player.removeResources(resource, nbResourcesToTrade);
+		this.player.addResources(newResource, nbResourcesToGive);
+	}
+
+	private boolean canTrade(Resource resource){
+		return this.player.getResources().get(resource) >= nbResourcesToTrade;
+	}
 }

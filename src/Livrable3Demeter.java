@@ -1,0 +1,48 @@
+import assets.Resource;
+import assets.action.*;
+import core.Player;
+import region.Map;
+
+public class Livrable3Demeter {
+	public static void main(String[] args) {
+		if (args.length != 1) {
+			throw new IllegalArgumentException("Wrong number of arguments, expected 1. Usage : \n java -jar Livrable2.jar <size_of_map>");
+		} else if (Integer.parseInt(args[0]) < 10) {
+			throw new IllegalArgumentException("The map should be equal or bigger than 10.");
+		}
+
+		Player p1 = new Player(0, "Flying Whale");
+		p1.addResources(Resource.WOOD, 10);
+		p1.addResources(Resource.ORES, 10);
+		p1.addResources(Resource.SHEEP, 10);
+		p1.addResources(Resource.WHEAT, 10);
+
+		Map map = new Map(Integer.parseInt(args[0]));
+
+		p1.addAction(new BuildAction(p1, map));
+		p1.addAction(new UpgradeAction(p1, map));
+		p1.addAction(new TradeAction(p1));
+		p1.addAction(new TradeWithPort(p1));
+		p1.addAction(new BuyAction(p1));
+
+		map.generate();
+		map.printMap();
+
+		p1.printRes();
+		p1.getAction(0).run();
+		p1.printRes();
+		p1.getAction(1).run();
+		p1.printRes();
+		p1.getAction(0).run();
+		p1.printRes();
+		p1.getAction(2).run();
+		p1.printRes();
+		p1.getAction(3).run();
+		p1.printRes();
+		p1.getAction(4).run();
+		p1.printRes();
+
+		map.printMap();
+
+	}
+}

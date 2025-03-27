@@ -1,5 +1,6 @@
 package region.building;
 
+import core.Player;
 import assets.Resource;
 
 import java.util.HashMap;
@@ -8,11 +9,16 @@ import java.util.HashMap;
  * Class representing a Camp in Ares
  */
 public class Camp extends Building {
-    public Camp() {
+    public Camp(Player owner) {
         super("Camp", new HashMap<>() {{
             put(Resource.WOOD, 2);
             put(Resource.ORES, 3);
-        }});
+        }}, owner);
+    }
+
+    @Override
+    public HashMap<Resource, Integer> getUpgradeCost() {
+        return null;
     }
 
     /**
