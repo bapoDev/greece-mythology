@@ -1,6 +1,6 @@
 package extension.ares;
 
-import assets.Player;
+import core.Player;
 import assets.action.Action;
 import assets.action.BuyAction;
 import core.Game;

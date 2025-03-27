@@ -1,11 +1,8 @@
 import java.util.Scanner;
 import region.Map;
-import assets.Player;
+import core.Player;
 import assets.Resource;
 import assets.action.*;
-import assets.item.Item;
-import assets.item.Thief;
-
 
 /** 
  * A menu to test certain features of the game
@@ -100,14 +97,18 @@ public class DebugMenu{
 
     public void testActionList(){
         System.out.println("action list");
+        Map map = new Map(10);
+        map.generate();
         Player player1 = new Player(1, "william");
-        player1.addAction(new BuyAction(player1));
-        player1.addResources(Resource.ORES, 1);
-        player1.addResources(Resource.SHEEP, 1);
-        player1.addResources(Resource.WOOD, 1);
-        player1.addResources(Resource.WHEAT, 1);
+        player1.addAction(new BuildAction(player1,map));
+        player1.addResources(Resource.ORES, 20);
+        player1.addResources(Resource.SHEEP, 20);
+        player1.addResources(Resource.WOOD, 20);
+        player1.addResources(Resource.WHEAT, 20);
         Action choosenAction = player1.getAction(0);
         choosenAction.run();
+        System.out.println(player1.getBuildingList().get(0).toString());
+        System.out.println(player1.getBuildingList().get(0).getOwner());
 
     }
 }

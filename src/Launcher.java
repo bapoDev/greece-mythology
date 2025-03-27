@@ -1,5 +1,5 @@
 import core.Game;
-import assets.Player;
+import core.Player;
 import extension.ares.Ares;
 import extension.Demeter;
 
@@ -39,7 +39,7 @@ public class Launcher {
                 break;
             case 2 :
                 launchGame();
-                game.setExt(new Demeter(game));
+                //game.setExt(new Demeter(game));
                 break;
             case 88224646 : // special code to open a test menu
                 new DebugMenu();

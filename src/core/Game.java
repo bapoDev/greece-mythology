@@ -1,6 +1,6 @@
 package core;
 
-import assets.Player;
+import core.Player;
 import extension.Extension;
 import region.Map;
 

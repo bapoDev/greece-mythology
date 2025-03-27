@@ -127,6 +127,10 @@ public class Map {
         return false;
     }
 
+    public Tile getTile(int x, int y) {
+        return this.map[x][y];
+    }
+
     /**
      * prints the map...
      */

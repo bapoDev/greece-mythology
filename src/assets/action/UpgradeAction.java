@@ -1,0 +1,77 @@
+package assets.action;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+
+import core.Player;
+import assets.Resource;
+import region.building.*;
+import utils.ChoiceControl;
+
+public abstract class UpgradeAction extends Action{
+    private ArrayList<Building> buildingList;
+    private String upgradeMessage = "the building was upgraded";
+    private String errorMessage = "you can't upgrade the building";
+
+    public UpgradeAction(Player pPlayer){
+        super(pPlayer);
+        this.buildingList = pPlayer.getBuildingList();
+    }
+
+    public void run(){
+        Building building = chooseBuilding();
+        if(building == null){
+            System.out.println("The action was cancelled");
+            return;
+        }
+        if(!canUpgrade(building)) return;
+        upgrade(building);
+    }
+
+    
+    public String printBuilding(){
+        String result = "";
+        result +="=====Building=====\n";
+        for (int index = 1; index<buildingList.size();index++) {
+            result += (index +" : "+ buildingList.get(index-1).getName() +"\n");
+        }
+        result +="===============\n 0 : Cancel";
+        return result;
+    }
+
+    public Building chooseBuilding(){
+        int output = ChoiceControl.inputControl( 0, this.buildingList.size()-1,  printBuilding());
+        if(output == 0) return null;
+        return this.buildingList.get(output);
+    }
+
+
+    public void upgrade(Building building){
+        if(!canUpgrade(building)) System.out.println(errorMessage);
+        System.out.println(upgradeMessage);
+        HashMap<Resource,Integer> cost = building.getCost();
+        for (Resource element : cost.keySet()) {
+            this.player.removeResources(element, cost.get(element));
+        }
+        building = building.upgrade();
+    }
+
+    /**
+     * check if there's a missing ressource or a missing quantity
+     * @param building the choosen building
+     * @return if the player can Upgrade the building
+     */
+    public boolean canUpgrade(Building building){
+        if(!building.canBeUpgraded()) return false;
+
+        HashMap<Resource,Integer> playerResources = this.player.getResources();
+        HashMap<Resource,Integer> cost = building.upgrade().getCost();
+        for (Resource element : cost.keySet()) {
+            if(!playerResources.containsKey(element)) return false;  //Missing resource
+            if(playerResources.get(element) < cost.get(element)) return false; //Not enough ressource
+        }
+        return true;
+    }
+
+}

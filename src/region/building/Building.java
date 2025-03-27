@@ -9,6 +9,8 @@ import assets.Resource;
 public abstract class Building {
     private String name;
     private HashMap<Resource, Integer> cost;
+    //*the id of the owner */
+    private int owner;
 
     /**
      * Constructor for a building
@@ -35,6 +37,40 @@ public abstract class Building {
     public void setName(String name) {
         this.name = name;
     }
+
+    /**
+     * Gets the owner of the building
+     * @return the owner of the building
+     */
+    public int getOwner() {
+        return this.owner;
+    }
+
+    /**
+     * Sets the owner of the building
+     * @param owner the new owner of the building
+     */
+    public void setOwner(int owner) {
+        this.owner = owner;
+    }
+
+    /**
+     * Return if the building can be upgraded
+     * @return if the building can be upgraded
+     */
+    public boolean canBeUpgraded() {
+        return false; //Set to false by default
+    }
+
+    /**
+     * Upgrade the building.
+     * @return the Upgraded building
+     */
+    public Building upgrade(){
+        System.out.println("test");
+        return null;
+    }
+
 
     /**
      * Gets the cost of the building
