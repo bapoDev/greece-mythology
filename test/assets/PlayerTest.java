@@ -2,6 +2,9 @@ package assets;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import assets.Resource;
+
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.HashMap;
 
@@ -19,12 +22,12 @@ public class PlayerTest {
     }
 
     @Test
-    void testGetInventory() {
-        HashMap<Resource, Integer> resources = player.getResources();
-        assertEquals(0, resources.get(Resource.WOOD));
-        assertEquals(0, resources.get(Resource.SHEEP));
-        assertEquals(0, resources.get(Resource.WHEAT));
-        assertEquals(0, resources.get(Resource.ORES));
+    void testGetRessources() {
+        HashMap<Resource, Integer> ressources = player.getResources();
+        assertEquals(0, ressources.get(Resource.WOOD));
+        assertEquals(0, ressources.get(Resource.SHEEP));
+        assertEquals(0, ressources.get(Resource.WHEAT));
+        assertEquals(0, ressources.get(Resource.ORES));
     }
 
     @Test
@@ -32,6 +35,7 @@ public class PlayerTest {
         player.addResources(Resource.WOOD, 5);
         assertEquals(5, player.getResources().get(Resource.WOOD));
     }
+
 
     @Test
     void testExchangeResourcesValid() {
