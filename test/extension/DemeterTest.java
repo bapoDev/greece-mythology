@@ -1,6 +1,6 @@
 package extension;
 
-import assets.Player;
+import core.Player;
 import core.Game;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
