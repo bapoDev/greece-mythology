@@ -10,4 +10,15 @@ public class AttackAction extends Action{
         super(player);
         this.player2 = player2;
     }
+
+    public void run(){
+
+    }
+
+    //TODO : How de we count the number of dice to roll and when to use the phantom dagger ?
+    public void battle(){
+
+    }
+
+    
 }
