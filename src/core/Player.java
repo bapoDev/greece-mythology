@@ -40,6 +40,7 @@ public class Player {
         this.resources.put(Resource.WHEAT, 0);
         this.resources.put(Resource.ORES, 0);
         this.inventory = new ArrayList<Item>();
+        this.buildingsList = new ArrayList<Building>();
         this.score = 0;
         this.objective = null;
         this.actionList = new ArrayList<Action>();
@@ -97,6 +98,15 @@ public class Player {
      */
     public void removeItem(Item item) {
         this.inventory.remove(item);
+    }
+
+    /**
+     * Returns the player's id.
+     *
+     * @return core.Player's id.
+     */
+    public int getPlayerId() {
+        return this.playerId;
     }
 
     /**
@@ -188,6 +198,14 @@ public class Player {
 
     public Action getAction(int index){
         return this.actionList.get(index);
+    }
+
+    /**
+     * Get the buildingList of the player
+     * @return the buildingList of the player
+     */
+    public ArrayList<Building> getBuildingList(){
+        return this.buildingsList;
     }
 
     /**

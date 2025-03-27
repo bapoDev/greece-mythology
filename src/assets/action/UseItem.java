@@ -4,9 +4,6 @@ import core.Player;
 import utils.ChoiceControl;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-
-import assets.Resource;
 import assets.item.*;
 
 public class UseItem extends Action{

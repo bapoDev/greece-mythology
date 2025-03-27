@@ -24,6 +24,10 @@ public class BuyAction extends Action {
         System.out.println(welcomeMessage);
         printItems();
         Item choosenItem = chooseItem();
+        if (choosenItem == null) {
+            System.out.println("Your valuables won't do you much good in the grave.");
+            return;
+        }
         System.out.println(confirmMessage);
         int choice = ChoiceControl.inputControl(0,1,"Buy this "+ choosenItem.getName() + " ? : 1 , Cancel : 0");
         switch (choice) {
@@ -39,15 +43,16 @@ public class BuyAction extends Action {
     public String printItems(){
         String result = "";
         result +="=====Items=====\n";
-        for (int index = 0; index<itemList.length;index++) {
-            result += (index +" : "+ itemList[index].getName() +"\n");
+        for (int index = 1; index<=itemList.length;index++) {
+            result += (index +" : "+ itemList[index-1].getName() +"\n");
         }
-        result +="===============\n";
+        result +="===============\n 0 : Cancel";
         return result;
     }
 
     public Item chooseItem(){
-        int output = ChoiceControl.inputControl( 0, this.itemList.length-1,  printItems());
+        int output = ChoiceControl.inputControl( 0, this.itemList.length,  printItems());
+        if(output == 0) return null;
         return this.itemList[output];
     }
 

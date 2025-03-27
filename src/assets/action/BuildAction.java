@@ -9,7 +9,7 @@ import assets.Resource;
 import region.building.*;
 import utils.ChoiceControl;
 
-public abstract class BuildAction extends Action{
+public class BuildAction extends Action{
     private Map map;
     private Building[] buildingList ={new Army(), new Camp(), new Exploitation(), new Farm(), new Port()};
     private String placedMessage = "the building was placed";
@@ -24,38 +24,45 @@ public abstract class BuildAction extends Action{
         Tile tile = chooseTile();
         if (!this.map.canPlaceBuilding(tile)) return;
         Building building = chooseBuilding();
-        Build(building,tile);
+        if (building == null) {
+            System.out.println("The Action was cancelled");
+            return;
+        }
+        build(building,tile);
     }
 
     
-    public String printBuilding(){
+    private String printBuilding(){
         String result = "";
         result +="=====Building=====\n";
-        for (int index = 0; index<buildingList.length;index++) {
-            result += (index +" : "+ buildingList[index].getName() +"\n");
+        for (int index = 1; index<=buildingList.length;index++) {
+            result += (index +" : "+ buildingList[index-1].getName() +"\n");
         }
-        result +="===============\n";
+        result +="===============\n 0 : Cancel";
         return result;
     }
 
-    public Building chooseBuilding(){
-        int output = ChoiceControl.inputControl( 0, this.buildingList.length-1,  printBuilding());
+    private Building chooseBuilding(){
+        int output = ChoiceControl.inputControl( 0, this.buildingList.length,  printBuilding());
+        if(output == 0) return null;
         return this.buildingList[output];
     }
 
-    public Tile chooseTile(){
+    private Tile chooseTile(){
         int xPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? x : ");
         int yPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? y : ");
         return this.map.getTile(xPos,yPos);
     }
 
-    public void Build(Building building, Tile tile){
+    private void build(Building building, Tile tile){
         if(!canBuild(building)) System.out.println(errorMessage);
         System.out.println(placedMessage);
         HashMap<Resource,Integer> cost = building.getCost();
         for (Resource element : cost.keySet()) {
             this.player.removeResources(element, cost.get(element));
         }
+        building.setOwner(this.player.getPlayerId());
+        this.player.addBuilding(building);
         tile.setBuilding(building);
     }
 
@@ -64,7 +71,7 @@ public abstract class BuildAction extends Action{
      * @param building the choosen building
      * @return if the player can buy the item
      */
-    public boolean canBuild(Building building){
+    private boolean canBuild(Building building){
         HashMap<Resource,Integer> playerResources = this.player.getResources();
         HashMap<Resource,Integer> cost = building.getCost();
         for (Resource element : cost.keySet()) {

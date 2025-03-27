@@ -10,7 +10,7 @@ public abstract class Building {
     private String name;
     private HashMap<Resource, Integer> cost;
     //*the id of the owner */
-    protected int owner;
+    private int owner;
 
     /**
      * Constructor for a building
@@ -39,6 +39,22 @@ public abstract class Building {
     }
 
     /**
+     * Gets the owner of the building
+     * @return the owner of the building
+     */
+    public int getOwner() {
+        return this.owner;
+    }
+
+    /**
+     * Sets the owner of the building
+     * @param owner the new owner of the building
+     */
+    public void setOwner(int owner) {
+        this.owner = owner;
+    }
+
+    /**
      * Return if the building can be upgraded
      * @return if the building can be upgraded
      */
@@ -51,6 +67,7 @@ public abstract class Building {
      * @return the Upgraded building
      */
     public Building upgrade(){
+        System.out.println("test");
         return null;
     }
 

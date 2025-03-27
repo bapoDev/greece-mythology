@@ -39,7 +39,9 @@ public class Farm extends Building {
      * @return the Upgraded building
      */
     public Building upgrade(){
-        return new Exploitation();
+        Exploitation explo = new Exploitation();
+        explo.setOwner(this.getOwner());
+        return explo;
     }
 
     /**

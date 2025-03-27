@@ -97,14 +97,18 @@ public class DebugMenu{
 
     public void testActionList(){
         System.out.println("action list");
+        Map map = new Map(10);
+        map.generate();
         Player player1 = new Player(1, "william");
-        player1.addAction(new BuyAction(player1));
-        player1.addResources(Resource.ORES, 1);
-        player1.addResources(Resource.SHEEP, 1);
-        player1.addResources(Resource.WOOD, 1);
-        player1.addResources(Resource.WHEAT, 1);
+        player1.addAction(new BuildAction(player1,map));
+        player1.addResources(Resource.ORES, 20);
+        player1.addResources(Resource.SHEEP, 20);
+        player1.addResources(Resource.WOOD, 20);
+        player1.addResources(Resource.WHEAT, 20);
         Action choosenAction = player1.getAction(0);
         choosenAction.run();
+        System.out.println(player1.getBuildingList().getFirst().toString());
+        System.out.println(player1.getBuildingList().getFirst().getOwner());
 
     }
 }
