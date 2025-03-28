@@ -21,6 +21,7 @@ public class BuildAction extends Action{
 		buildingList = new Building[]{new Army(this.player), new Camp(this.player), new Exploitation(this.player), new Farm(this.player), new Port(this.player)};
 	}
 
+	
 	public void run(){
 		Tile tile = chooseTile();
 		if (!this.map.canPlaceBuilding(tile)) return;
@@ -33,6 +34,10 @@ public class BuildAction extends Action{
 	}
 
 
+	/**
+	 * Display the List of available building
+	 * @return the List of available building in string format
+	 */
 	private String printBuilding(){
 		String result = "";
 		result +="=====Building=====\n";
@@ -43,18 +48,31 @@ public class BuildAction extends Action{
 		return result;
 	}
 
+	/**
+	 * manage the choice of building of the player
+	 * @return the building choosen
+	 */
 	private Building chooseBuilding(){
 		int output = ChoiceControl.inputControl( 0, this.buildingList.length,  printBuilding());
 		if(output == 0) return null;
 		return this.buildingList[output-1];
 	}
 
+	/**
+	 * manage the choice of tile of the player
+	 * @return the tile choosen
+	 */
 	private Tile chooseTile(){
 		int xPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? x : ");
 		int yPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? y : ");
 		return this.map.getTile(xPos,yPos);
 	}
 
+	/**
+	 * Add the building to the game with the player's ownership
+	 * @param building the building choosen
+	 * @param tile the tile choosen
+	 */
 	private void build(Building building, Tile tile){
 		if(!canBuild(building)) System.out.println(errorMessage);
 		System.out.println(placedMessage);
