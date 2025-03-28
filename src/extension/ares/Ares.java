@@ -16,11 +16,18 @@ public class Ares extends Extension {
 	Objective[] objList;
 	Action[] actionList;
 
+	/**
+	 * constructor for Ares
+	 * @param game the game to attach
+	 */
 	public Ares (Game game) {
 		super(game);
 		this.objList = new Objective[game.playerList.length];
 	}
 
+	/**
+	 * @see Extension#playTurn()
+	 */
 	@Override
 	public void playTurn() {
 		System.out.println("Choose an action:");

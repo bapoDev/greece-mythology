@@ -9,6 +9,11 @@ import java.util.HashMap;
  * Class representing a Camp in Ares
  */
 public class Camp extends Building {
+
+    /**
+     * constructor for Camp
+     * @param owner the owner of the building
+     */
     public Camp(Player owner) {
         super("Camp", new HashMap<>() {{
             put(Resource.WOOD, 2);
@@ -16,6 +21,10 @@ public class Camp extends Building {
         }}, owner);
     }
 
+    /**
+     * @see Building#getUpgradeCost()
+     * @return the upgrade cost
+     */
     @Override
     public HashMap<Resource, Integer> getUpgradeCost() {
         return null;

@@ -9,6 +9,11 @@ import java.util.HashMap;
  * Class representing a Port in Ares and Demeter
  */
 public class Port extends Building {
+
+    /**
+     * constructor for Port
+     * @param owner the owner of the building
+     */
     public Port(Player owner) {
         super("Port", new HashMap<>() {{
             put(Resource.WOOD, 1);
@@ -16,6 +21,10 @@ public class Port extends Building {
         }}, owner);
     }
 
+    /**
+     * @see Building#getUpgradeCost()
+     * @return the upgrade cost
+     */
     @Override
     public HashMap<Resource, Integer> getUpgradeCost() {
         return null;

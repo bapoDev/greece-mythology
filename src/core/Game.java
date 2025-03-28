@@ -12,6 +12,11 @@ public class Game {
     int currentTurn; // index of the playerList?
     private boolean isPlaying = true;
 
+    /**
+     * constructor for Game
+     * @param mapSize the size of the map to generate
+     * @param playerList the list of players (taken from Launcher)
+     */
     public Game(int mapSize, Player[] playerList) {
         this.map = new Map(mapSize);
         this.playerList = playerList;
@@ -31,23 +36,43 @@ public class Game {
             this.currentTurn++;
     }
 
+    /**
+     * ends the game and announces the winner
+     * @param winner the winner of the game
+     */
     public void endGame(Player winner) {
         System.out.println("HEIR OF FIRE DESTROYED");
         this.isPlaying = false;
     }
 
+    /**
+     * returns true if the game is ongoing
+     * @return true if the game is ongoing
+     */
     public boolean getIsPlaying() {
         return this.isPlaying;
     }
 
+    /**
+     * sets the turn to a playerId
+     * @param newValue the playerId
+     */
     public void setCurrentTurn(int newValue) {
         this.currentTurn = newValue;
     }
 
+    /**
+     * returns the playerId who's playing currently
+     * @return the playerId who's playing currently
+     */
     public int getCurrentTurn() {
         return this.currentTurn;
     }
 
+    /**
+     * set the extension to play
+     * @param ext the extension (Ares or Demeter for now)
+     */
     public void setExt(Extension ext) {
         if (this.ext == null) {
             this.ext = ext;

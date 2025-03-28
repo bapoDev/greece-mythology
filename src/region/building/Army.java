@@ -12,6 +12,10 @@ import java.util.Map;
 public class Army extends Building {
 	int warriors;
 
+	/**
+	 * constructor for Army
+	 * @param owner the owner of the building
+	 */
 	public Army(Player owner) {
 		super("Army", new HashMap<>() {{
 			put(Resource.WOOD, 1);
@@ -21,6 +25,10 @@ public class Army extends Building {
 		this.warriors = 1;
 	}
 
+	/**
+	 * @see Building#getUpgradeCost()
+	 * @return the upgrade cost
+	 */
 	@Override
 	public HashMap<Resource, Integer> getUpgradeCost() {
 		HashMap<Resource, Integer> res = new HashMap<>();
@@ -46,10 +54,18 @@ public class Army extends Building {
 		return "A";
 	}
 
+	/**
+	 * add warriors to the Army
+	 * @param amount the number of warriors to add
+	 */
 	public void addWarriors(int amount) {
 		warriors += amount;
 	}
 
+	/**
+	 * removes warriors from the army
+	 * @param amount the number of warriors to remove
+	 */
 	public void removeWarriors(int amount) {
 		warriors -= amount;
 	}

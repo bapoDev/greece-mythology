@@ -89,6 +89,10 @@ public abstract class Building {
 		return " ";
 	}
 
+	/**
+	 * returns the owner of the building
+	 * @return the owner of the building
+	 */
 	public Player getOwner() {
 		return this.owner;
 	}

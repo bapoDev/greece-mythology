@@ -15,7 +15,7 @@ public abstract class Extension {
     }
 
     /**
-     * plays the turn and applies all the logic
+     * plays the turn and applies all the game logic
      */
     public abstract void playTurn();
 }

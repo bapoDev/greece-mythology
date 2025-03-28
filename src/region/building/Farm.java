@@ -10,6 +10,11 @@ import java.util.Map;
  * Class representing a Farm in Demeter
  */
 public class Farm extends Building {
+
+	/**
+	 * constructor for Farm
+	 * @param owner the owner of the building
+	 */
 	public Farm(Player owner) {
 		super("Farm", new HashMap<>() {{
 			put(Resource.WOOD, 1);
@@ -53,6 +58,10 @@ public class Farm extends Building {
 		return "F";
 	}
 
+	/**
+	 * @see Building#getUpgradeCost()
+	 * @return the upgrade cost
+	 */
 	@Override
 	public HashMap<Resource, Integer> getUpgradeCost() {
 		HashMap<Resource, Integer> res = new HashMap<>();

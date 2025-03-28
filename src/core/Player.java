@@ -174,6 +174,9 @@ public class Player {
         }
     }
 
+    /**
+     * prints the player's resources
+     */
     public void printRes() {
         System.out.println(this.getName() + this.resources.toString());
     }
@@ -200,6 +203,11 @@ public class Player {
         return false;
     }
 
+    /**
+     * returns the action from the actionList
+     * @param index the index of the actionList
+     * @return the action at the given index
+     */
     public Action getAction(int index){
         return this.actionList.get(index);
     }

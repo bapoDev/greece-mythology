@@ -132,6 +132,12 @@ public class Map {
 		return false;
 	}
 
+	/**
+	 * returns the tile from the given coordinates
+	 * @param x the x coordinate
+	 * @param y the y coordinate
+	 * @return the tile
+	 */
 	public Tile getTile(int x, int y) {
 		return this.map[x][y];
 	}
@@ -162,6 +168,10 @@ public class Map {
 		}
 	}
 
+	/**
+	 * upgrades a building (used in UpgradeAction)
+	 * @param building the building to upgrade
+	 */
 	public void upgrade(Building building) {
 		for (int i = 0; i < this.size; i++) {
 			for (int j = 0; j < this.size; j++) {

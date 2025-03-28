@@ -9,8 +9,12 @@ public enum Biomes {
     CROP(Color.YELLOW),
     FOREST(Color.MAGENTA);
 
-    public Color color;
+    public final Color color;
 
+    /**
+     * constructor for Biomes enum
+     * @param color the color of the Biome
+     */
     Biomes(Color color)
     {
         this.color = color;
