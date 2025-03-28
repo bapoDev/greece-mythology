@@ -29,6 +29,7 @@ public class BuyAction extends Action {
             return;
         }
         System.out.println(confirmMessage);
+        System.out.println("Cost : "+ choosenItem.getCost());
         int choice = ChoiceControl.inputControl(0,1,"Buy this "+ choosenItem.getName() + " ? : 1 , Cancel : 0");
         switch (choice) {
             case 0 :
