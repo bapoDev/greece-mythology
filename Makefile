@@ -25,6 +25,7 @@ test: compile
 	@javac -classpath junit-console.jar:classes test/region/*.java
 	@javac -classpath junit-console.jar:classes test/extension/*.java
 	@javac -classpath junit-console.jar:classes test/assets/*.java
+	@javac -classpath junit-console.jar:classes test/assets/action/*.java
 	@java -jar junit-console.jar -classpath test:classes -scan-classpath --reports-dir=test-results
 
 livrable2: compile
