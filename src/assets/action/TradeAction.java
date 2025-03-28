@@ -22,6 +22,7 @@ public class TradeAction extends Action {
 	}
 
 	public void run(){
+		System.out.println("Trade Menu\nSelect a resource to trade\n");
 		Resource resource = resourceToTrade();
 		if (!canTrade(resource)) {
 			System.out.println("Not enough resources");
@@ -31,6 +32,7 @@ public class TradeAction extends Action {
 			System.out.println("The Action was cancelled");
 			return;
 		}
+		System.out.println("\nSelect a resource to recive\n");
 		Resource newResource = resourceToTrade();
 		if (newResource == null) {
 			System.out.println("The Action was cancelled");
@@ -42,7 +44,7 @@ public class TradeAction extends Action {
 
 	private String printResource(){
 		String result = "";
-		result +="=====Your Resources=====\n";
+		result +="=====Resources=====\n";
 		for (int index = 1; index<=this.playerResources.length-1;index++) {
 			result += (index +" : "+ this.playerResources[index] +"\n");
 		}
