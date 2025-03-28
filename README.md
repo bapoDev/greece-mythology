@@ -58,7 +58,7 @@ The command should tell you how to launch the jar
 ## Deliverable  3
 
 ### UML
-<img src="../greece-mythology/images/uml3.drawio.png" alt="diagram v0.4">
+<img src="../images/uml3.drawio.png" alt="diagram v0.4">
 
 ### Choices and Modelisation
 We chose to make the actions in an abstract class that is inherited by all the possible actions in every game
