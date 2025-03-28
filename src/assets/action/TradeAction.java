@@ -1,12 +1,8 @@
 package assets.action;
 
-import java.util.HashMap;
-import java.util.Iterator;
 
 import assets.Resource;
 import core.Player;
-import region.Tile;
-import region.building.Building;
 import utils.ChoiceControl;
 
 public class TradeAction extends Action {
@@ -65,7 +61,7 @@ public class TradeAction extends Action {
 		this.player.addResources(newResource, nbResourcesToGive);
 	}
 
-	private boolean canTrade(Resource resource){
+	public boolean canTrade(Resource resource){
 		return this.player.getResources().get(resource) >= nbResourcesToTrade;
 	}
 }

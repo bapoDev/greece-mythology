@@ -71,7 +71,7 @@ public class BuildAction extends Action{
 	 * @param building the choosen building
 	 * @return if the player can buy the item
 	 */
-	private boolean canBuild(Building building){
+	public boolean canBuild(Building building){
 		HashMap<Resource,Integer> playerResources = this.player.getResources();
 		HashMap<Resource,Integer> cost = building.getCost();
 		for (Resource element : cost.keySet()) {
