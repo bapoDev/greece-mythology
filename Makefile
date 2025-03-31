@@ -1,6 +1,8 @@
 all: doc test livrable2
 	@#@echo "All done, to launch the program either use \"make exec\" or \"make jar\""
 	@echo "All done, to launch the jar livrable2 use \"java -jar Livrable2.jar <sizeOfMap>\""
+	@echo "All done, to launch the jar livrable3Ares use \"java -jar Livrable3Ares.jar <sizeOfMap>\""
+	@echo "All done, to launch the jar livrable3Demeter use \"java -jar Livrable3Demeter.jar <sizeOfMap>\""
 
 jar: generateJar
 	@echo "execute jar"
