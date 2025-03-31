@@ -17,6 +17,7 @@ public abstract class Building {
 	 * Constructor for a building
 	 * @param name the name of the building
 	 * @param cost the cost in resources to build this building
+	 * @param owner the player that own the building
 	 */
 	public Building(String name, HashMap<Resource, Integer> cost, Player owner) {
 		this.name = name;

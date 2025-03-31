@@ -12,14 +12,17 @@ before_script:
   - java -version
   - apt-get update && apt-get install -y make
 
-build:
+Compilation:
   stage: build
   script:
     - echo "Compilation of the project"
     - make compile
-  artifacts:
-    paths:
-      - classes/
+
+Doc:
+  stage: build
+  script:
+    - echo "JavaDoc generation"
+    - make doc
 
 test:
   stage: test
@@ -31,11 +34,15 @@ test:
     reports:
       junit: test-results/TEST-junit-jupiter.xml
 
-package:
+livrable 2:
   stage: package
   script:
     - echo "JAR generation"
     - make livrable2
-  artifacts:
-    paths:
-      - Livrable2.jar
+
+livrable 3:
+  stage: package
+  script:
+    - echo "JAR generation"
+    - make livrable3ares
+    - make livrable3demeter

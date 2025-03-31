@@ -21,7 +21,9 @@ public class BuildAction extends Action{
 		buildingList = new Building[]{new Army(this.player), new Camp(this.player), new Exploitation(this.player), new Farm(this.player), new Port(this.player)};
 	}
 
-	
+	/**
+	 * @see Action#run()
+	 */
 	public void run(){
 		Tile tile = chooseTile();
 		if (!this.map.canPlaceBuilding(tile)) return;

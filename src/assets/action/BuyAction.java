@@ -16,10 +16,17 @@ public class BuyAction extends Action {
     private String buyMessage = "*laughs* Thank you! ";
     private String goodbyeMessage = "Come back anytime.";
 
+    /**
+	 * Build a object "BuyAction"
+	 * @param pPlayer The player that perform the action
+	 */
     public BuyAction(Player pPlayer) {
         super(pPlayer);
     }
 
+    /**
+     * @see Action#run()
+     */
     public void run(){
         System.out.println(welcomeMessage);
         printItems();
@@ -41,6 +48,10 @@ public class BuyAction extends Action {
         System.out.println(goodbyeMessage);
     }
 
+    /**
+	 * Display the available Item in String format
+	 * @return the available Item in String format
+	 */
     public String printItems(){
         String result = "";
         result +="=====Items=====\n";
@@ -51,12 +62,21 @@ public class BuyAction extends Action {
         return result;
     }
 
+    /**
+     * Get a Item that the player will chose
+     * @return the choosen Item
+     */
     public Item chooseItem(){
         int output = ChoiceControl.inputControl( 0, this.itemList.length,  printItems());
         if(output == 0) return null;
         return this.itemList[output-1];
     }
 
+    
+	/**
+	 * Remove the Player's Resource and add the item to his inventory
+	 * @param item the item to buy
+	 */
     public void Buy(Item item){
         if(!canBuyItem(item)) System.out.println(errorMessage);
         System.out.println(buyMessage);
