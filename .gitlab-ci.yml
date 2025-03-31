@@ -41,7 +41,7 @@ package:
       - Livrable2.jar
 
 Doc:
-  stage: doc
+  stage: build
   script:
     - echo "JavaDoc generation"
     - make doc
