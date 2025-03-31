@@ -12,14 +12,17 @@ before_script:
   - java -version
   - apt-get update && apt-get install -y make
 
-build:
+Compilation:
   stage: build
   script:
     - echo "Compilation of the project"
     - make compile
-  artifacts:
-    paths:
-      - classes/
+
+Doc:
+  stage: build
+  script:
+    - echo "JavaDoc generation"
+    - make doc
 
 test:
   stage: test
@@ -43,11 +46,3 @@ livrable 3:
     - echo "JAR generation"
     - make livrable3ares
     - make livrable3demeter
-
-
-
-Doc:
-  stage: build
-  script:
-    - echo "JavaDoc generation"
-    - make doc
