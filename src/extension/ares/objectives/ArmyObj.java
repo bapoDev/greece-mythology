@@ -3,7 +3,7 @@ package extension.ares.objectives;
 /**
  * TODO : for Livrable 4
  */
-public class Army {
+public class ArmyObj {
 
     boolean isDone() {
         return false;

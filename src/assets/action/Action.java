@@ -25,8 +25,7 @@ public abstract class Action {
     /**
      * a method to execute the action
      */
-    public void run(){
-        //TODO
-    }
+    public abstract void run();
+
 
 }

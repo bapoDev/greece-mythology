@@ -226,8 +226,11 @@ Finish Deliverable 3.
 
 ## Week 12: Monday, March 31st, 2025
 ### What has been achieved
+Repaired the Makefile, continued Demeter and made some missing tests.
 ### Difficulties encountered
+None.
 ### Objectives to finalize the project
+Finish the game classes and fix whatever.
 
 ## Week 13 (Educational interruption): Monday, April 7th, 2025
 ### What has been achieved
