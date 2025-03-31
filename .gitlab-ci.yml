@@ -31,14 +31,20 @@ test:
     reports:
       junit: test-results/TEST-junit-jupiter.xml
 
-package:
+livrable 2:
   stage: package
   script:
     - echo "JAR generation"
     - make livrable2
-  artifacts:
-    paths:
-      - Livrable2.jar
+
+livrable 3:
+  stage: package
+  script:
+    - echo "JAR generation"
+    - make livrable3ares
+    - make livrable3demeter
+
+
 
 Doc:
   stage: build
