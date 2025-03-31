@@ -1,6 +1,7 @@
 package assets.action;
 
 import core.Player;
+import region.building.Building;
 import region.building.*;
 import assets.item.*;
 import assets.*;
