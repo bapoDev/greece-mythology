@@ -39,3 +39,9 @@ package:
   artifacts:
     paths:
       - Livrable2.jar
+
+Doc:
+  stage: doc
+  script:
+    - echo "JavaDoc generation"
+    - make doc
