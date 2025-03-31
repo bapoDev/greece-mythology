@@ -1,54 +1,66 @@
 package extension;
 
 import core.Game;
-import assets.action.Action;
+import core.Player;
+import utils.ChoiceControl;
+import assets.action.*;
+import assets.action.demeter.*;
 
 /**
- * class for the Demeter Extension
+
  */
 public class Demeter extends Extension {
 
-    // TODO : Changer le type pour être accordé avec les classes Action
-    Action[] actionList;
-
-    /**
-     * Initializes Demeter
-     *
-     * @param game the game to attach the extension to
-     */
     public Demeter(Game game) {
         super(game);
+        
+        // adding specific Demeter's actions for each player 
+
+        for (Player player : game.playerList) {
+            player.addAction(new BuildFarmAction(player, game.map));    
+            player.addAction(new BuildPortAction(player, game.map));        
+            player.addAction(new UpgradeFarmAction(player, game.map));      
+            player.addAction(new TradeWithPort(player));                   
+            player.addAction(new TradeAction(player));                     
+            player.addAction(new BuyThiefAction(player));                    
+            player.addAction(new UseThiefAction(player, game));               
+        }
     }
 
-
-    /**
-     * @see Extension#playTurn()
-     */
     @Override
     public void playTurn() {
-        System.out.println("Choose an action:");
+        Player currentPlayer = game.playerList[game.currentPlayerId];
 
-        /*
-        for (Action a : actionList) {
-            System.out.println(a.toString());
+        System.out.println("\n--- Tour de " + currentPlayer.getName() + " ---");
+        currentPlayer.printRes();
+
+        System.out.println("Actions disponibles :");
+        for (int i = 0; i < currentPlayer.getActions().size(); i++) {
+            System.out.println(i + " - " + currentPlayer.getAction(i));
         }
 
-        action = actionList[inputControl(0, actionList.length, "")];
+        int choix = ChoiceControl.askChoice(0, currentPlayer.getActions().size() - 1, "Choisissez une action :");
+        Action action = currentPlayer.getAction(choix);
 
         if (action.isPossible()) {
-            a.run();
+            action.run();
+        } else {
+            System.out.println("Action impossible.");
         }
 
-         */
+        // win check
+        if (checkVictory(currentPlayer)) {
+            System.out.println("🎉 " + currentPlayer.getName() + " a gagné avec " + currentPlayer.getScore() + " points ! 🎉");
+            game.setIsPlaying(false);
+        }
+
+        game.nextPlayer();
     }
 
     /**
-     * Unique to Demeter
-     * checks if the score of the current player is 12 or more
-     * @param playerId the player id (the index of the playerList)
+     * Win condition : 12 points or more
      */
-    public boolean checkScore(int playerId) {
-        return game.playerList[playerId].getScore() >= 12;
+    public boolean checkVictory(Player player) {
+        return player.getScore() >= 12;
     }
 }
-

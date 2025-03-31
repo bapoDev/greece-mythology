@@ -63,10 +63,13 @@ public class Ares extends Extension {
 		ArrayList<Action> actions = new ArrayList<>();
 
 		actions.add(new BuyAction(player));
-		// actions.add(new BuildArmyAction(player));
-		// actions.add(new AttackAction(player));
-		// actions.add(new ReplaceWithCampAction(player));
-		// etc.
+		actions.add(new BuildArmyAction(player));
+		actions.add(new AttackAction(player));
+		actions.add(new ReplaceWithCampAction(player));
+		actions.add(new TradeWithPort(player));
+		actions.add(new UpgradeAction(player));
+		actions.add(new TradeAction(player));
+		actions.add(new UseItem(player));
 
 		return actions;
 	}
