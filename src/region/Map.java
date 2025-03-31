@@ -94,6 +94,7 @@ public class Map {
 	 * @param building the building to place
 	 * @param posX     the X position
 	 * @param posY     the Y position
+	 * @return if the building can be placed
 	 */
 	public boolean placeBuilding(Building building, int posX, int posY) {
 		if (!canPlaceBuilding(map[posX][posY])) {

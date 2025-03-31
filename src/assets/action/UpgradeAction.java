@@ -11,17 +11,29 @@ import region.building.*;
 import utils.ChoiceControl;
 
 public class UpgradeAction extends Action{
+	/** the list of the player's building */
 	private ArrayList<Building> buildingList;
+	/** The message if the action was performed corectly */
 	private String upgradeMessage = "the building was upgraded";
+	/** The message if the action can't be perform */
 	private String errorMessage = "you can't upgrade the building";
+	/** THe map of the game */
 	private Map map;
 
+	/**
+     * Build a object "UpgradeAction" 
+     * @param pPlayer The player that perform the action
+	 * @param map the map of the game
+     */
 	public UpgradeAction(Player pPlayer, Map map){
 		super(pPlayer);
 		this.buildingList = pPlayer.getBuildingList();
 		this.map = map;
 	}
 
+	/**
+	 * @see Action#run()
+	 */
 	public void run(){
 		Building building = chooseBuilding();
 		if(building == null){
@@ -33,6 +45,10 @@ public class UpgradeAction extends Action{
 	}
 
 
+	/**
+     * Display the Player's building in a String format
+     * @return the Player's building in a String format
+     */
 	public String printBuilding(){
 		String result = "";
 		result +="=====Building=====\n";
@@ -43,6 +59,10 @@ public class UpgradeAction extends Action{
 		return result;
 	}
 
+	/**
+     * Get a building that the player will chose
+     * @return the choosen building
+     */
 	public Building chooseBuilding(){
 		int output = ChoiceControl.inputControl( 0, this.buildingList.size(),  printBuilding());
 		if(output == 0) return null;
@@ -50,6 +70,10 @@ public class UpgradeAction extends Action{
 	}
 
 
+	/**
+	 * Remove the Player's Resource and place the building on the map
+	 * @param building the choosen building
+	 */
 	public void upgrade(Building building){
 		if(!canUpgrade(building)) System.out.println(errorMessage);
 		System.out.println(upgradeMessage);
