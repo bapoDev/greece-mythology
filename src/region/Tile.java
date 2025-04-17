@@ -19,7 +19,6 @@ public class Tile {
 	 */
 	public Tile(Biomes biome) {
 		this.biome = biome;
-		// this.island = island;
 	}
 
 	/**

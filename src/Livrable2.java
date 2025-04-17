@@ -16,7 +16,7 @@ public class Livrable2 {
             throw new IllegalArgumentException("The map should be equal or bigger than 10.");
         }
         Player p1 = new Player(0, "Flying Whale");
-        Map map = new Map(Integer.parseInt(args[0]));
+        Map map = new Map(Integer.parseInt(args[0]), Integer.parseInt(args[1]));
         map.generate();
         map.printMap();
 

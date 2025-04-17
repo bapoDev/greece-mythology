@@ -5,7 +5,7 @@ import region.Map;
 
 public class Livrable3Demeter {
 	public static void main(String[] args) {
-		if (args.length != 1) {
+		if (args.length != 2) {
 			throw new IllegalArgumentException("Wrong number of arguments, expected 1. Usage : \n java -jar Livrable2.jar <size_of_map>");
 		} else if (Integer.parseInt(args[0]) < 10) {
 			throw new IllegalArgumentException("The map should be equal or bigger than 10.");
@@ -17,7 +17,7 @@ public class Livrable3Demeter {
 		p1.addResources(Resource.SHEEP, 10);
 		p1.addResources(Resource.WHEAT, 10);
 
-		Map map = new Map(Integer.parseInt(args[0]));
+		Map map = new Map(Integer.parseInt(args[0]), Integer.parseInt(args[1]));
 
 		p1.addAction(new BuildAction(p1, map));
 		p1.addAction(new UpgradeAction(p1, map));

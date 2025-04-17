@@ -35,7 +35,7 @@ public class Launcher {
         switch (choix) {
             case 1 :
                 launchGame();
-                game.setExt(new Ares(game));
+                game.setExt(new Ares(game, game.map));
                 break;
             case 2 :
                 launchGame();
@@ -55,8 +55,9 @@ public class Launcher {
     public static void launchGame() {
         Scanner input = new Scanner(System.in);
 
-        System.out.println("What map size ?");
-        int mapSize = input.nextInt();
+        System.out.println("What map size ? x/y");
+        int mapLength = input.nextInt();
+        int mapWidth = input.nextInt();
         System.out.println("How many players ?");
         int numOfPlayers = input.nextInt();
         Player[] playerList = new Player[numOfPlayers];
@@ -66,6 +67,6 @@ public class Launcher {
             String name = input.nextLine();
             playerList[i] = new Player(i, name);
         }
-        game = new Game(mapSize, playerList);
+        game = new Game(mapLength, mapWidth, playerList);
     }
 }

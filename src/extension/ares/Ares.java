@@ -2,10 +2,11 @@ package extension.ares;
 
 import core.Player;
 import assets.action.Action;
-import assets.action.BuyAction;
+import assets.action.*;
 import core.Game;
 import extension.Extension;
 import extension.ares.objectives.Objective;
+import region.Map;
 import utils.ChoiceControl;
 
 import java.util.ArrayList;
@@ -15,14 +16,16 @@ public class Ares extends Extension {
 
 	Objective[] objList;
 	Action[] actionList;
+	private Map map;
 
 	/**
 	 * constructor for Ares
 	 * @param game the game to attach
 	 */
-	public Ares (Game game) {
+	public Ares (Game game, Map map) {
 		super(game);
 		this.objList = new Objective[game.playerList.length];
+		this.map = map;
 	}
 
 	/**
@@ -63,11 +66,10 @@ public class Ares extends Extension {
 		ArrayList<Action> actions = new ArrayList<>();
 
 		actions.add(new BuyAction(player));
-		actions.add(new BuildArmyAction(player));
-		actions.add(new AttackAction(player));
-		actions.add(new ReplaceWithCampAction(player));
+		actions.add(new BuildAction(player, map));
+		actions.add(new AttackAction(player, player));
+		actions.add(new UpgradeAction(player, map));
 		actions.add(new TradeWithPort(player));
-		actions.add(new UpgradeAction(player));
 		actions.add(new TradeAction(player));
 		actions.add(new UseItem(player));
 

@@ -1,6 +1,5 @@
 package core;
 
-import core.Player;
 import extension.Extension;
 import region.Map;
 
@@ -14,11 +13,12 @@ public class Game {
 
     /**
      * constructor for Game
-     * @param mapSize the size of the map to generate
+     * @param mapLength the length of the map to generate
+     * @param mapWidth the width of the map to generate
      * @param playerList the list of players (taken from Launcher)
      */
-    public Game(int mapSize, Player[] playerList) {
-        this.map = new Map(mapSize);
+    public Game(int mapLength, int mapWidth,Player[] playerList) {
+        this.map = new Map(mapLength, mapWidth);
         this.playerList = playerList;
         this.map.generate();
     }

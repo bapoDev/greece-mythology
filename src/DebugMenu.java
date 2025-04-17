@@ -82,7 +82,7 @@ public class DebugMenu{
      * The generate map option...
      */
     public void generateMap(){
-        Map map = new Map(10);
+        Map map = new Map(10, 15);
         map.generate();
         map.printMap();
     }
@@ -97,7 +97,7 @@ public class DebugMenu{
 
     public void testActionList(){
         System.out.println("action list");
-        Map map = new Map(10);
+        Map map = new Map(10, 15);
         map.generate();
         Player player1 = new Player(1, "william");
         player1.addAction(new BuildAction(player1,map));

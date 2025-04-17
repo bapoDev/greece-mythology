@@ -65,8 +65,8 @@ public class BuildAction extends Action{
 	 * @return the tile choosen
 	 */
 	private Tile chooseTile(){
-		int xPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? x : ");
-		int yPos = ChoiceControl.inputControl( 0, this.map.size-1,  "witch tile to choose ? y : ");
+		int xPos = ChoiceControl.inputControl( 0, this.map.length-1,  "witch tile to choose ? x : ");
+		int yPos = ChoiceControl.inputControl( 0, this.map.width-1,  "witch tile to choose ? y : ");
 		return this.map.getTile(xPos,yPos);
 	}
 

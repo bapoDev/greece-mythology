@@ -10,17 +10,23 @@ import static utils.StringStyling.stringify;
 public class Map {
 
 	private final Random rand;
-	public int size;
+	public int length;
+	public int width;
 	public Tile[][] map;
+	public int[][] islandMap;
+	IslandDetector id;
 
 	/**
 	 * constructor for Map
 	 *
-	 * @param size the size of the map, it is a square
+	 * @param length the length of the map
+	 * @param width the width of the map
 	 */
-	public Map(int size) {
+	public Map(int length, int width) {
 		this.rand = new Random();
-		this.size = size;
+		this.length = length;
+		this.width = width;
+		id = new IslandDetector(this);
 	}
 
 	/**
@@ -28,16 +34,16 @@ public class Map {
 	 */
 	public void generate() {
 		int waterTiles = 0;
-		int totalTiles = size * size;
+		int totalTiles = this.length * this.width;
 		int minWaterTiles = (int) (totalTiles * 2 / 3.0);
 		int attempts = 0;
 		int maxAttempts = 100;
 
-		this.map = new Tile[size][size];
+		this.map = new Tile[length][width];
 
 		// filling with water
-		for (int i = 0; i < this.size; i++) {
-			for (int j = 0; j < this.size; j++) {
+		for (int i = 0; i < this.length; i++) {
+			for (int j = 0; j < this.width; j++) {
 				this.map[i][j] = new Tile(Biomes.OCEAN);
 				waterTiles++;
 			}
@@ -45,17 +51,17 @@ public class Map {
 
 		while (waterTiles > minWaterTiles && attempts < maxAttempts) {
 			int islandSize = rand.nextInt(3) + 2;
-			int startX = rand.nextInt(size);
-			int startY = rand.nextInt(size);
+			int startX = rand.nextInt(length);
+			int startY = rand.nextInt(width);
 
-			if (startX + islandSize < size && startY + islandSize < size) {
+			if (startX + islandSize < length && startY + islandSize < width) {
 				boolean canPlaceIsland = true;
 				for (int i = startX; i < startX + islandSize; i++) {
 					for (int j = startY; j < startY + islandSize; j++) {
 						if ((i > 0 && map[i - 1][j].getBiome() != Biomes.OCEAN) ||
-								(i < size - 1 && map[i + 1][j].getBiome() != Biomes.OCEAN) ||
+								(i < length - 1 && map[i + 1][j].getBiome() != Biomes.OCEAN) ||
 								(j > 0 && map[i][j - 1].getBiome() != Biomes.OCEAN) ||
-								(j < size - 1 && map[i][j + 1].getBiome() != Biomes.OCEAN)) {
+								(j < width - 1 && map[i][j + 1].getBiome() != Biomes.OCEAN)) {
 							canPlaceIsland = false;
 							break;
 						}
@@ -76,6 +82,7 @@ public class Map {
 			}
 			attempts++;
 		}
+		this.islandMap = id.detectIslands(this);
 	}
 
 	/**
@@ -123,7 +130,7 @@ public class Map {
 		for (int[] dir : directions) {
 			int newX = x + dir[0];
 			int newY = y + dir[1];
-			if (newX >= 0 && newX < size && newY >= 0 && newY < size) {
+			if (newX >= 0 && newX < length && newY >= 0 && newY < width) {
 				System.out.println("Coord: " + newX + ", " + newY + ".");
 				if (map[newX][newY].getBiome() == Biomes.OCEAN) {
 					return true;
@@ -148,7 +155,7 @@ public class Map {
 	 */
 	public void printMap() {
 		System.out.print("   ");
-		for (int x = 0; x < this.size; x++) {
+		for (int x = 0; x < this.length; x++) {
 			if (x % 2 == 0) {
 				System.out.printf("\u001B[34m%2d\u001B[0m", x);
 			} else {
@@ -156,13 +163,13 @@ public class Map {
 			}
 		}
 		System.out.print('\n');
-		for (int i = 0; i < this.size; i++) {
+		for (int i = 0; i < this.length; i++) {
 			if (i % 2 == 0) {
 				System.out.printf("\u001B[34m%2d\u001B[0m ", i);
 			} else {
 				System.out.printf("%2d ", i);
 			}
-			for (int j = 0; j < this.size; j++) {
+			for (int j = 0; j < this.width; j++) {
 				System.out.print(this.map[i][j]);
 			}
 			System.out.print('\n');
@@ -174,8 +181,8 @@ public class Map {
 	 * @param building the building to upgrade
 	 */
 	public void upgrade(Building building) {
-		for (int i = 0; i < this.size; i++) {
-			for (int j = 0; j < this.size; j++) {
+		for (int i = 0; i < this.length; i++) {
+			for (int j = 0; j < this.width; j++) {
 				if (map[i][j].getBuilding() == building) {
 					if (building instanceof Farm)
 						this.map[i][j].setBuilding(new Exploitation(building.getOwner()));

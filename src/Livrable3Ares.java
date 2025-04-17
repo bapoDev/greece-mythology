@@ -20,7 +20,7 @@ public class Livrable3Ares {
 		p1.addResources(Resource.WHEAT, 10);
 
 
-		Map map = new Map(Integer.parseInt(args[0]));
+		Map map = new Map(Integer.parseInt(args[0]), Integer.parseInt(args[1]));
 		map.generate();
 		map.printMap();
 
