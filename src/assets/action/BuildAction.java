@@ -13,7 +13,7 @@ public class BuildAction extends Action{
 	private Map map;
 	private Building[] buildingList;
 	private String placedMessage = "the building was placed";
-	private String errorMessage = "you can't building the building";
+	private String errorMessage = "you can't build the building";
 
 	public BuildAction(Player pPlayer, Map map){
 		super(pPlayer);

@@ -3,9 +3,9 @@ package extension.ares.objectives;
 /**
  * TODO : for Livrable 4
  */
-public class Conquer {
+public class Conquer implements Objective{
 
-    boolean isDone() {
+    public boolean isDone() {
         return false;
     }
 }

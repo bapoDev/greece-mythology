@@ -47,7 +47,7 @@ public class Launcher {
         } 
 
         while (game.getIsPlaying()) {
-            continue;
+            game.gameLoop();
         }
         scanner.close();
     }
@@ -58,8 +58,12 @@ public class Launcher {
         System.out.println("What map size ? x/y");
         int mapLength = input.nextInt();
         int mapWidth = input.nextInt();
+        input.nextLine();
+
         System.out.println("How many players ?");
         int numOfPlayers = input.nextInt();
+        input.nextLine();
+
         Player[] playerList = new Player[numOfPlayers];
 
         for (int i = 0; i < numOfPlayers; i++) {

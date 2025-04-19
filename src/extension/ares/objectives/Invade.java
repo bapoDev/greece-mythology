@@ -3,9 +3,9 @@ package extension.ares.objectives;
 /**
  * TODO : for Livrable 4
  */
-public class Invade {
+public class Invade implements Objective{
 
-    boolean isDone() {
+    public boolean isDone() {
         return false;
     }
 }

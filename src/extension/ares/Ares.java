@@ -5,17 +5,18 @@ import assets.action.Action;
 import assets.action.*;
 import core.Game;
 import extension.Extension;
+import extension.ares.objectives.ArmyObj;
+import extension.ares.objectives.Conquer;
+import extension.ares.objectives.Invade;
 import extension.ares.objectives.Objective;
 import region.Map;
 import utils.ChoiceControl;
 
 import java.util.ArrayList;
 
-// TODO : Remove comments after Action is merged
 public class Ares extends Extension {
 
 	Objective[] objList;
-	Action[] actionList;
 	private Map map;
 
 	/**
@@ -24,8 +25,14 @@ public class Ares extends Extension {
 	 */
 	public Ares (Game game, Map map) {
 		super(game);
-		this.objList = new Objective[game.playerList.length];
+		this.objList = new Objective[3];
+		this.objList[0] = new ArmyObj();
+		this.objList[1] = new Conquer();
+		this.objList[2] = new Invade();
+
 		this.map = map;
+
+		game.setIsPlaying(true);
 	}
 
 	/**
@@ -48,14 +55,12 @@ public class Ares extends Extension {
 		}
 
 		// user's choice
-		int choice = ChoiceControl.inputControl(0, actionList.length - 1, "Choose your action : ");
-		actionList[choice].run();
+		int choice = ChoiceControl.inputControl(0, availableActions.size() - 1, "Choose your action : ");
+		availableActions.get(choice).run();
 
 		// checking the objective
 		objectiveDone(game.getCurrentTurn());
 
-		// next round
-		nextTurn();
 	}
 
 	/**
@@ -69,7 +74,6 @@ public class Ares extends Extension {
 		actions.add(new BuildAction(player, map));
 		actions.add(new AttackAction(player, player));
 		actions.add(new UpgradeAction(player, map));
-		actions.add(new TradeWithPort(player));
 		actions.add(new TradeAction(player));
 		actions.add(new UseItem(player));
 

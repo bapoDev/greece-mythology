@@ -8,7 +8,7 @@ public class Game {
     private Extension ext;
     public final Map map;
     public final Player[] playerList;
-    int currentTurn; // index of the playerList?
+    int currentTurn = 0; // index of the playerList?
     private boolean isPlaying = true;
 
     /**
@@ -21,16 +21,17 @@ public class Game {
         this.map = new Map(mapLength, mapWidth);
         this.playerList = playerList;
         this.map.generate();
+        this.map.printMap();
     }
 
     /**
      * plays the turn in its entirety
      * TODO : the whole turn logic with score management, resources etc...
      */
-    private void gameLoop() {
+    public void gameLoop() {
         this.ext.playTurn();
         this.map.printMap();
-        if (this.currentTurn == this.playerList.length)
+        if (this.currentTurn+1 == this.playerList.length)
             this.currentTurn = 0;
         else
             this.currentTurn++;
@@ -51,6 +52,13 @@ public class Game {
      */
     public boolean getIsPlaying() {
         return this.isPlaying;
+    }
+
+    /**
+     * sets the playing state of the game
+     */
+    public void setIsPlaying(boolean isPLaying) {
+        this.isPlaying = isPLaying;
     }
 
     /**
