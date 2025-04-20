@@ -10,7 +10,7 @@ import java.util.Queue;
  */
 public class IslandDetector
 {
-	private int[][] islandMap;
+	private final int[][] islandMap;
 	private final Map map;
 
 	public IslandDetector(Map map) {

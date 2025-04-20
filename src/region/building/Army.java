@@ -10,6 +10,8 @@ import java.util.Map;
  * Class representing an Army in Ares
  */
 public class Army extends Building {
+
+	public final int points = 0;
 	int warriors;
 
 	/**

@@ -22,7 +22,7 @@ public class BuildingTest {
     @Test
     public void testPlacePortBuilding() {
         int size = 10;
-        Map map = new Map(size);
+        Map map = new Map(size, size);
         map.generate();
         Port port = new Port(p1);
         map.placeBuilding(port, 1, 1);
@@ -36,7 +36,7 @@ public class BuildingTest {
     @Test
     public void testPlaceHouseBuilding() {
         int size = 10;
-        Map map = new Map(size);
+        Map map = new Map(size, size);
         map.generate();
         Exploitation explo = new Exploitation(p1);
         map.placeBuilding(explo, 2, 2);
@@ -51,7 +51,7 @@ public class BuildingTest {
     @Test
     public void testPlaceFarmBuilding() {
         int size = 10;
-        Map map = new Map(size);
+        Map map = new Map(size, size);
         map.generate();
         Farm farm = new Farm(p1);
         map.placeBuilding(farm, 3, 3);

@@ -28,19 +28,19 @@ public class Livrable3Demeter {
 		map.generate();
 		map.printMap();
 
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(0).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(1).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(0).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(2).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(3).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(4).run();
-		p1.printRes();
+		p1.getRes();
 
 		map.printMap();
 

@@ -45,6 +45,7 @@ public class Ares extends Extension {
 		int currentPlayer = game.getCurrentTurn();
 
 		System.out.println("\n==== Player turn : " + game.playerList[currentPlayer].getName() + " ====\n");
+		System.out.println("\n==== Available Resources : " + game.playerList[currentPlayer].getRes() + " ====\n");
 
 		// getting available actions for the player
 		ArrayList<Action> availableActions = getAvailableActionsForPlayer(currentPlayer);

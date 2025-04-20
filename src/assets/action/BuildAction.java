@@ -76,7 +76,10 @@ public class BuildAction extends Action{
 	 * @param tile the tile choosen
 	 */
 	private void build(Building building, Tile tile){
-		if(!canBuild(building)) System.out.println(errorMessage);
+		if(!canBuild(building)) {
+			System.out.println(errorMessage);
+			return;
+		}
 		System.out.println(placedMessage);
 		HashMap<Resource,Integer> cost = building.getCost();
 		for (Resource element : cost.keySet()) {

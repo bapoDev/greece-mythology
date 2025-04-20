@@ -11,6 +11,8 @@ import java.util.Map;
  */
 public class Farm extends Building {
 
+	public final int points = 1;
+
 	/**
 	 * constructor for Farm
 	 * @param owner the owner of the building

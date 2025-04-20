@@ -8,6 +8,7 @@ import assets.Resource;
  * Class representing a building in the game
  */
 public abstract class Building {
+	public int points;
 	private String name;
 	private HashMap<Resource, Integer> cost;
     //*the id of the owner */

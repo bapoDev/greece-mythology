@@ -1,65 +1,103 @@
 package extension;
 
+import assets.Resource;
 import core.Game;
 import core.Player;
+import region.Map;
+import region.building.Building;
 import utils.ChoiceControl;
 import assets.action.*;
+
+import java.util.ArrayList;
 
 /**
 
  */
 public class Demeter extends Extension {
 
-    public Demeter(Game game) {
-        super(game);
+	private final Map map;
 
-        // adding specific Demeter's actions for each player
+	public Demeter(Game game, Map map) {
+		super(game);
+		this.map = map;
+	}
 
-//        for (Player player : game.playerList) {
-//            player.addAction(new BuildFarmAction(player, game.map));
-//            player.addAction(new BuildPortAction(player, game.map));
-//            player.addAction(new UpgradeFarmAction(player, game.map));
-//            player.addAction(new TradeWithPort(player));
-//            player.addAction(new TradeAction(player));
-//            player.addAction(new BuyThiefAction(player));
-//            player.addAction(new UseThiefAction(player, game));
-//        }
-    }
+	/**
+	 * @see Extension#playTurn()
+	 */
+	@Override
+	public void playTurn() {
+		System.out.println("Choose an action:");
 
-    @Override
-    public void playTurn() {
-//        Player currentPlayer = game.playerList[game.currentPlayerId];
-//
-//        System.out.println("\n--- Tour de " + currentPlayer.getName() + " ---");
-//        currentPlayer.printRes();
-//
-//        System.out.println("Actions disponibles :");
-//        for (int i = 0; i < currentPlayer.getActions().size(); i++) {
-//            System.out.println(i + " - " + currentPlayer.getAction(i));
-//        }
-//
-//        int choix = ChoiceControl.askChoice(0, currentPlayer.getActions().size() - 1, "Choisissez une action :");
-//        Action action = currentPlayer.getAction(choix);
-//
-//        if (action.isPossible()) {
-//            action.run();
-//        } else {
-//            System.out.println("Action impossible.");
-//        }
-//
-//        // win check
-//        if (checkVictory(currentPlayer)) {
-//            System.out.println("🎉 " + currentPlayer.getName() + " a gagné avec " + currentPlayer.getScore() + " points ! 🎉");
-//            game.setIsPlaying(false);
-//        }
-//
-//        game.nextPlayer();
-    }
+		int currentPlayer = game.getCurrentTurn();
 
-    /**
-     * Win condition : 12 points or more
-     */
-    public boolean checkVictory(Player player) {
-        return player.getScore() >= 12;
-    }
+		System.out.println("\n==== Player turn : " + game.playerList[currentPlayer].getName() + " ====\n");
+		System.out.println("\n==== Available Resources : " + game.playerList[currentPlayer].getRes() + " ====\n");
+
+		// getting available actions for the player
+		ArrayList<Action> availableActions = getAvailableActionsForPlayer(currentPlayer);
+
+		// show menu
+		for (int i = 0; i < availableActions.size(); i++) {
+			System.out.println(i + " - " + availableActions.get(i).getClass().getSimpleName());
+		}
+
+		// user's choice
+		int choice = ChoiceControl.inputControl(0, availableActions.size() - 1, "Choose your action : ");
+		availableActions.get(choice).run();
+		countPoints(game.getCurrentTurn());
+
+
+		// checking the objective
+		if(checkVictory(game.getCurrentTurn()))
+			game.endGame(game.playerList[currentPlayer]);
+	}
+
+	/**
+	 * return possible actions for the current player
+	 */
+	private ArrayList<Action> getAvailableActionsForPlayer(int playerId) {
+		Player player = game.playerList[playerId];
+		ArrayList<Action> actions = new ArrayList<>();
+
+		if (game.getTotalTurn() >= 2*game.playerList.length ) {
+			actions.add(new BuyAction(player));
+			actions.add(new BuildAction(player, map));
+			actions.add(new AttackAction(player, player));
+			actions.add(new UpgradeAction(player, map));
+			actions.add(new TradeAction(player));
+			actions.add(new TradeWithPort(player));
+			actions.add(new UseItem(player));
+		} else {
+			actions.add(new DemeterBaseAction(player, map));
+		}
+
+		return actions;
+	}
+
+	private void countPoints(int pID) {
+		int conqueredIslands = 0;
+		int buildingPoints = 0;
+		for (int x = 0; x < game.map.length; x++) {
+			for (int y = 0; y < game.map.width; y++) {
+				Building thisBuilding = game.map.getTile(x, y).getBuilding();
+				if (thisBuilding != null && thisBuilding.getOwner() == game.playerList[pID]) {
+					buildingPoints += thisBuilding.points;
+					for (Resource res : thisBuilding.produce().keySet()) {
+						thisBuilding.getOwner().addResources(res, thisBuilding.produce().get(res));
+					}
+				}
+			}
+		}
+		game.playerList[pID].setScore(conqueredIslands+buildingPoints);
+	}
+
+	/**
+	 * Win condition: 12 points or more
+	 */
+	public boolean checkVictory(int pID) {
+		if (game.playerList[pID].getScore() >= 12)
+			return true;
+		return false;
+	}
 }

@@ -13,14 +13,15 @@ public class MapTest {
 	@Test
 	public void testMapInitialization() {
 		int size = 10;
-		Map map = new Map(size);
-		assertEquals(size, map.size);
+		Map map = new Map(size, size);
+		assertEquals(size, map.length);
+		assertEquals(size, map.width);
 	}
 
 	@Test
 	public void testMapGeneration() {
 		int size = 10;
-		Map map = new Map(size);
+		Map map = new Map(size, size);
 		map.generate();
 		Tile[][] generatedMap = map.map;
 		assertNotNull(generatedMap);
@@ -31,7 +32,7 @@ public class MapTest {
 	@Test
 	public void testWaterTilesAfterGeneration() {
 		int size = 10;
-		Map map = new Map(size);
+		Map map = new Map(size, size);
 		map.generate();
 		Tile[][] generatedMap = map.map;
 		int waterTiles = 0;
@@ -51,7 +52,7 @@ public class MapTest {
 	public void testPlaceBuilding() {
 		Player p1 = new Player(0,"Leroy Jenkins");
 		int size = 10;
-		Map map = new Map(size);
+		Map map = new Map(size, size);
 		map.generate();
 		Tile[][] generatedMap = map.map;
 		int x = 0, y = 0;

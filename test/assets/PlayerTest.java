@@ -56,13 +56,13 @@ public class PlayerTest {
 
 	@Test
 	void testAddScore() {
-		player.addScore(10);
+		player.setScore(10);
 		assertEquals(10, player.getScore());
 	}
 
 	@Test
 	void testCheckVictory() {
-		player.addScore(12);
+		player.setScore(12);
 		assertTrue(player.checkVictory());
 	}
 

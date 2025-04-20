@@ -30,9 +30,9 @@ public class Livrable3Ares {
 		p1.addAction(new TradeWithPort(p1));
 		p1.addAction(new BuyAction(p1));
 
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(0).run();
-		p1.printRes();
+		p1.getRes();
 		/*
 		 * lack of time to do it properly
 		 */
@@ -43,15 +43,15 @@ public class Livrable3Ares {
 				break;
 			}
 		}
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(4).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(0).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(2).run();
-		p1.printRes();
+		p1.getRes();
 		p1.getAction(4).run();
-		p1.printRes();
+		p1.getRes();
 
 		map.printMap();
 

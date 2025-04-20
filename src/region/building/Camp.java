@@ -10,6 +10,8 @@ import java.util.HashMap;
  */
 public class Camp extends Building {
 
+    public final int points = 0;
+
     /**
      * constructor for Camp
      * @param owner the owner of the building

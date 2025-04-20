@@ -23,10 +23,10 @@ public class ActionTest {
     void setUp() {
         player = new Player(1, "Jeff");
         buyAction = new BuyAction(player);
-        buildAction = new BuildAction(player, new Map(5));
+        buildAction = new BuildAction(player, new Map(5, 5));
         tradeAction = new TradeAction(player);
         portTradeAction = new TradeWithPort(player);
-        upgradeAction = new UpgradeAction(player, new Map(5));
+        upgradeAction = new UpgradeAction(player, new Map(5, 5));
     }
 
     @Test

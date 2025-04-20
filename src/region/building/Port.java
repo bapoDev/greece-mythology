@@ -10,6 +10,8 @@ import java.util.HashMap;
  */
 public class Port extends Building {
 
+    public final int points = 0;
+
     /**
      * constructor for Port
      * @param owner the owner of the building
