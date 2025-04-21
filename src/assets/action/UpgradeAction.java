@@ -95,8 +95,14 @@ public class UpgradeAction extends Action{
 		HashMap<Resource,Integer> playerResources = this.player.getResources();
 		HashMap<Resource,Integer> cost = building.getUpgradeCost();
 		for (Resource element : cost.keySet()) {
-			if(!playerResources.containsKey(element)) return false;  //Missing resource
-			if(playerResources.get(element) < cost.get(element)) return false; //Not enough ressource
+			if(!playerResources.containsKey(element)) { //Missing resource
+				System.out.println("You don't even have " + element);
+				return false;
+			}
+			if(playerResources.get(element) < cost.get(element)) { //Not enough ressource
+				System.out.println("You don't have enough of " + element);
+				return false;
+			}
 		}
 		return true;
 	}

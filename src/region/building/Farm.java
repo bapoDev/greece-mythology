@@ -11,8 +11,6 @@ import java.util.Map;
  */
 public class Farm extends Building {
 
-	public final int points = 1;
-
 	/**
 	 * constructor for Farm
 	 * @param owner the owner of the building
@@ -21,7 +19,7 @@ public class Farm extends Building {
 		super("Farm", new HashMap<>() {{
 			put(Resource.WOOD, 1);
 			put(Resource.ORES, 1);
-		}}, owner);
+		}}, owner, 1);
 	}
 
 	/**

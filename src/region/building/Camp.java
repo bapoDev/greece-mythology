@@ -10,8 +10,6 @@ import java.util.HashMap;
  */
 public class Camp extends Building {
 
-    public final int points = 0;
-
     /**
      * constructor for Camp
      * @param owner the owner of the building
@@ -20,7 +18,7 @@ public class Camp extends Building {
         super("Camp", new HashMap<>() {{
             put(Resource.WOOD, 2);
             put(Resource.ORES, 3);
-        }}, owner);
+        }}, owner, 0);
     }
 
     /**

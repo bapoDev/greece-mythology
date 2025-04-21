@@ -11,12 +11,17 @@ import assets.action.*;
 import java.util.ArrayList;
 
 /**
-
+ * class for Demeter
  */
 public class Demeter extends Extension {
 
 	private final Map map;
 
+	/**
+	 * the constructor for Demeter
+	 * @param game the game object
+	 * @param map the map
+	 */
 	public Demeter(Game game, Map map) {
 		super(game);
 		this.map = map;
@@ -29,13 +34,13 @@ public class Demeter extends Extension {
 	public void playTurn() {
 		System.out.println("Choose an action:");
 
-		int currentPlayer = game.getCurrentTurn();
+		Player currentPlayer = game.playerList[game.getCurrentTurn()];
 
-		System.out.println("\n==== Player turn : " + game.playerList[currentPlayer].getName() + " ====\n");
-		System.out.println("\n==== Available Resources : " + game.playerList[currentPlayer].getRes() + " ====\n");
+		System.out.println("\n==== Player turn : " + currentPlayer.getName() + "(score: " +currentPlayer.getScore() +") ====\n");
+		System.out.println("\n==== Available Resources : " + currentPlayer.getRes() + " ====\n");
 
 		// getting available actions for the player
-		ArrayList<Action> availableActions = getAvailableActionsForPlayer(currentPlayer);
+		ArrayList<Action> availableActions = getAvailableActionsForPlayer(game.getCurrentTurn());
 
 		// show menu
 		for (int i = 0; i < availableActions.size(); i++) {
@@ -50,7 +55,7 @@ public class Demeter extends Extension {
 
 		// checking the objective
 		if(checkVictory(game.getCurrentTurn()))
-			game.endGame(game.playerList[currentPlayer]);
+			game.endGame(currentPlayer);
 	}
 
 	/**
@@ -75,6 +80,10 @@ public class Demeter extends Extension {
 		return actions;
 	}
 
+	/**
+	 * counts the points for the current player
+	 * @param pID the ID of the player
+	 */
 	private void countPoints(int pID) {
 		int conqueredIslands = 0;
 		int buildingPoints = 0;
@@ -96,8 +105,6 @@ public class Demeter extends Extension {
 	 * Win condition: 12 points or more
 	 */
 	public boolean checkVictory(int pID) {
-		if (game.playerList[pID].getScore() >= 12)
-			return true;
-		return false;
+		return game.playerList[pID].getScore() >= 12;
 	}
 }

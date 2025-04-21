@@ -24,6 +24,7 @@ public class Player {
 	private int score;
 	private String objective;
 	private ArrayList<Action> actionList;
+	private boolean hasPort = false;
 
 	/**
 	 * Initializes a player with a unique ID and name.
@@ -232,5 +233,13 @@ public class Player {
 
 	public void setScore(int score) {
 		this.score = score;
+	}
+
+	public boolean getHasPort() {
+		return this.hasPort;
+	}
+
+	public void setHasPort(boolean b) {
+		this.hasPort = b;
 	}
 }

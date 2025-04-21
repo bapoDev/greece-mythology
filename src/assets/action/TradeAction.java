@@ -67,13 +67,13 @@ public class TradeAction extends Action {
 	 * Get the resource choosen by the player
 	 * @return the resource choosen
 	 */
-	private Resource resourceToTrade(){
+	protected Resource resourceToTrade(){
 		int output = ChoiceControl.inputControl(0, this.playerResources.length, printResource());
 		if(output == 0) return null;
 		return this.playerResources[output];
 	}
 
-	private void trade(Resource resource, Resource newResource){
+	protected void trade(Resource resource, Resource newResource){
 		this.player.removeResources(resource, nbResourcesToTrade);
 		this.player.addResources(newResource, nbResourcesToGive);
 	}

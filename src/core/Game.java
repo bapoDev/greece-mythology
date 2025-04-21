@@ -2,6 +2,7 @@ package core;
 
 import extension.Extension;
 import region.Map;
+import region.building.Building;
 
 public class Game {
 
@@ -30,6 +31,7 @@ public class Game {
 	 * TODO : the whole turn logic with score management, resources etc...
 	 */
 	public void gameLoop() {
+		mapCheck();
 		this.ext.playTurn();
 		this.map.printMap();
 		if (this.currentTurn+1 == this.playerList.length) {
@@ -96,5 +98,17 @@ public class Game {
 
 	public int getTotalTurn() {
 		return this.totalTurn;
+	}
+
+	public void mapCheck() {
+		Player currentPlayer = playerList[currentTurn];
+		for (int x = 0; x < map.length; x++) {
+			for (int y = 0; y < map.width; y++) {
+				Building currentBuilding = map.getTile(x,y).getBuilding();
+				if (currentBuilding != null) {
+					if (currentBuilding.getName() == "Port" && currentBuilding.getOwner() == currentPlayer) currentPlayer.setHasPort(true);
+				}
+			}
+		}
 	}
 }

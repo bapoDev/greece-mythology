@@ -11,7 +11,6 @@ import java.util.Map;
  */
 public class Army extends Building {
 
-	public final int points = 0;
 	int warriors;
 
 	/**
@@ -23,7 +22,7 @@ public class Army extends Building {
 			put(Resource.WOOD, 1);
 			put(Resource.SHEEP, 1);
 			put(Resource.WHEAT, 1);
-		}}, owner);
+		}}, owner, 0);
 		this.warriors = 1;
 	}
 

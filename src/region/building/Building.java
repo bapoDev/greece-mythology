@@ -20,10 +20,11 @@ public abstract class Building {
 	 * @param cost the cost in resources to build this building
 	 * @param owner the player that own the building
 	 */
-	public Building(String name, HashMap<Resource, Integer> cost, Player owner) {
+	public Building(String name, HashMap<Resource, Integer> cost, Player owner, int points) {
 		this.name = name;
 		this.cost = cost;
 		this.owner = owner;
+		this.points = points;
 	}
 
 	/**
