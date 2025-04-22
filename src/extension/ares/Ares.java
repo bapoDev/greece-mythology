@@ -71,9 +71,9 @@ public class Ares extends Extension {
 		Player player = game.playerList[playerId];
 		ArrayList<Action> actions = new ArrayList<>();
 
-		actions.add(new BuyAction(player));
-		actions.add(new BuildAction(player, map));
-		actions.add(new AttackAction(player, player));
+		actions.add(new BuyAction(player, game));
+		actions.add(new BuildAction(player, map, game));
+		actions.add(new AttackAction(player, game));
 		actions.add(new UpgradeAction(player, map));
 		actions.add(new TradeAction(player));
 		actions.add(new UseItem(player));

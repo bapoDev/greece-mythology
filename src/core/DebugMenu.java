@@ -1,6 +1,7 @@
+package core;
+
 import java.util.Scanner;
 import region.Map;
-import core.Player;
 import assets.Resource;
 import assets.action.*;
 
@@ -12,7 +13,7 @@ public class DebugMenu{
     public Scanner sc = new Scanner(System.in);
 
     /**
-     * Create a DebugMenu and launch the chooseOption function.
+     * Create a core.DebugMenu and launch the chooseOption function.
      */
     public DebugMenu(){
         System.out.println(" _____       _                   __  __                  ");
@@ -97,10 +98,11 @@ public class DebugMenu{
 
     public void testActionList(){
         System.out.println("action list");
+        Game game = new Game(10,11,new Player[]{new Player(0, "william")});
         Map map = new Map(10, 15);
         map.generate();
         Player player1 = new Player(1, "william");
-        player1.addAction(new BuildAction(player1,map));
+        player1.addAction(new BuildAction(player1,map, game));
         player1.addResources(Resource.ORES, 20);
         player1.addResources(Resource.SHEEP, 20);
         player1.addResources(Resource.WOOD, 20);

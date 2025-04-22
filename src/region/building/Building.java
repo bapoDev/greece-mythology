@@ -3,6 +3,7 @@ import java.util.HashMap;
 
 import core.Player;
 import assets.Resource;
+import region.Tile;
 
 /**
  * Class representing a building in the game
@@ -11,6 +12,7 @@ public abstract class Building {
 	public int points;
 	private String name;
 	private HashMap<Resource, Integer> cost;
+	protected Tile tile;
     //*the id of the owner */
     protected Player owner;
 
@@ -98,6 +100,10 @@ public abstract class Building {
 	 */
 	public Player getOwner() {
 		return this.owner;
+	}
+
+	public void setTile(Tile tile) {
+		this.tile = tile;
 	}
 }
 

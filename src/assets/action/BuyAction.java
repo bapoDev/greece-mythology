@@ -2,26 +2,28 @@ package assets.action;
 
 import utils.*;
 import core.Player;
+import core.Game;
 import java.util.HashMap;
 
 import assets.*;
 import assets.item.*;
 
 public class BuyAction extends Action {
-    private Item[] itemList = { new Thief(), new PhantomDagger(), new Warrior()};
+    private Item[] itemList;
 
-    private String welcomeMessage = "Got a selection of good things on sale, stranger!";
-    private String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
-    private String errorMessage = "Not enough cash, stranger!";
-    private String buyMessage = "*laughs* Thank you! ";
-    private String goodbyeMessage = "Come back anytime.";
+    private final String welcomeMessage = "Got a selection of good things on sale, stranger!";
+    private final String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
+    private final String errorMessage = "Not enough cash, stranger!";
+    private final String buyMessage = "*laughs* Thank you! ";
+    private final String goodbyeMessage = "Come back anytime.";
 
     /**
 	 * Build a object "BuyAction"
 	 * @param pPlayer The player that perform the action
 	 */
-    public BuyAction(Player pPlayer) {
+    public BuyAction(Player pPlayer, Game game) {
         super(pPlayer);
+        itemList = new Item[]{new Thief(), new PhantomDagger(pPlayer, game), new Warrior()};
     }
 
     /**

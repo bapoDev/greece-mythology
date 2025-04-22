@@ -16,15 +16,16 @@ import region.building.Building;;
  * The class also handles victory conditions.
  */
 public class Player {
-	private int playerId;
-	private String name;
-	private HashMap<Resource, Integer> resources;
-	private ArrayList<Item> inventory;
-	private ArrayList<Building> buildingsList;
+	private final int playerId;
+	private final String name;
+	private final HashMap<Resource, Integer> resources;
+	private final ArrayList<Item> inventory;
+	private final ArrayList<Building> buildingsList;
+	private final String objective;
+	private final ArrayList<Action> actionList;
 	private int score;
-	private String objective;
-	private ArrayList<Action> actionList;
 	private boolean hasPort = false;
+	private int baseIsland;
 
 	/**
 	 * Initializes a player with a unique ID and name.
@@ -216,7 +217,7 @@ public class Player {
 	}
 
 	/**
-	 * Add a buiding to the list of building
+	 * Add a building to the list of building
 	 * @param building the building to add to the list
 	 */
 	public void addBuilding(Building building){
@@ -224,7 +225,7 @@ public class Player {
 	}
 
 	/**
-	 * remove a buiding in the list of building
+	 * remove a building in the list of building
 	 * @param building the building to remove of the list
 	 */
 	public void removeBuilding(Building building){
@@ -241,5 +242,13 @@ public class Player {
 
 	public void setHasPort(boolean b) {
 		this.hasPort = b;
+	}
+
+	public int getBaseIsland() {
+		return baseIsland;
+	}
+
+	public void setBaseIsland(int baseIsland) {
+		this.baseIsland = baseIsland;
 	}
 }

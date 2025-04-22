@@ -20,4 +20,9 @@ public class Thief extends Item {
         super(name,cost);
         this.description = "Chose a ressource and steal it from the other player's inventory.";
     }
+
+    @Override
+	public void use() {
+
+    }
 }

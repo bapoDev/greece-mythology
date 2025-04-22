@@ -19,4 +19,12 @@ public class Warrior extends Item {
 	public Warrior() {
 		super(name, cost);
 	}
+
+	/**
+	 * do nothing (used in action)
+	 */
+	@Override
+	public void use() {
+		return;
+	}
 }

@@ -56,8 +56,8 @@ public class TradeAction extends Action {
 	private String printResource(){
 		String result = "";
 		result +="=====Resources=====\n";
-		for (int index = 1; index<=this.playerResources.length-1;index++) {
-			result += (index +" : "+ this.playerResources[index] +"\n");
+		for (int index = 0; index<=this.playerResources.length-1;index++) {
+			result += (index+1 +" : "+ this.playerResources[index] +"\n");
 		}
 		result +="===============\n 0 : Cancel";
 		return result;
@@ -68,9 +68,9 @@ public class TradeAction extends Action {
 	 * @return the resource choosen
 	 */
 	protected Resource resourceToTrade(){
-		int output = ChoiceControl.inputControl(0, this.playerResources.length, printResource());
+		int output = ChoiceControl.inputControl(0, this.playerResources.length+1, printResource());
 		if(output == 0) return null;
-		return this.playerResources[output];
+		return this.playerResources[output-1];
 	}
 
 	protected void trade(Resource resource, Resource newResource){

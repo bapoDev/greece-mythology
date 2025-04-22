@@ -1,15 +1,18 @@
 package region.building;
 
+import core.Game;
 import core.Player;
 import assets.Resource;
+import region.Tile;
 
 import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Class representing a Farm in Demeter
  */
 public class Farm extends Building {
+	private Game game;
+	private Tile tile;
 
 	/**
 	 * constructor for Farm
@@ -29,7 +32,7 @@ public class Farm extends Building {
 	@Override
 	public HashMap<Resource, Integer> produce() {
 		HashMap<Resource, Integer> production = new HashMap<>();
-		production.put(Resource.WHEAT, 1);
+		production.put(tile.getBiome().resource, 1);
 		return production;
 	}
 
@@ -69,5 +72,9 @@ public class Farm extends Building {
 		res.put(Resource.WHEAT, 1);
 		res.put(Resource.SHEEP, 1);
 		return res;
+	}
+
+	public void setTile(Tile tile) {
+		this.tile = tile;
 	}
 }

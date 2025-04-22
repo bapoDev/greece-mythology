@@ -4,6 +4,8 @@ import extension.Extension;
 import region.Map;
 import region.building.Building;
 
+import static utils.ChoiceControl.inputControl;
+
 public class Game {
 
 	private Extension ext;
@@ -17,7 +19,7 @@ public class Game {
 	 * constructor for Game
 	 * @param mapLength the length of the map to generate
 	 * @param mapWidth the width of the map to generate
-	 * @param playerList the list of players (taken from Launcher)
+	 * @param playerList the list of players (taken from core.Launcher)
 	 */
 	public Game(int mapLength, int mapWidth,Player[] playerList) {
 		this.map = new Map(mapLength, mapWidth);
@@ -36,12 +38,11 @@ public class Game {
 		this.map.printMap();
 		if (this.currentTurn+1 == this.playerList.length) {
 			this.currentTurn = 0;
-			this.totalTurn++;
 		}
 		else {
 			this.currentTurn++;
-			this.totalTurn++;
 		}
+		this.totalTurn++;
 	}
 
 	/**
@@ -49,7 +50,11 @@ public class Game {
 	 * @param winner the winner of the game
 	 */
 	public void endGame(Player winner) {
-		System.out.println("HEIR OF FIRE DESTROYED");
+		System.out.println(winner.getName() + " won the game !");
+		int result = inputControl(0,1,"Do you want to replay ?");
+		if (result == 0) {
+			core.Launcher.replay = false;
+		}
 		this.isPlaying = false;
 	}
 
@@ -82,6 +87,14 @@ public class Game {
 	 */
 	public int getCurrentTurn() {
 		return this.currentTurn;
+	}
+
+	/**
+	 * returns the extension
+	 * @return the extension
+	 */
+	public Extension getExt() {
+		return this.ext;
 	}
 
 	/**

@@ -5,8 +5,6 @@ import region.building.*;
 
 import java.util.Random;
 
-import static utils.StringStyling.stringify;
-
 public class Map {
 
 	private final Random rand;
@@ -92,6 +90,7 @@ public class Map {
 	 * @return true if a building can be placed on the tile
 	 **/
 	public boolean canPlaceBuilding(Tile tile) {
+		if (tile == null) return false;
 		return tile.getBiome() != Biomes.OCEAN;
 	}
 

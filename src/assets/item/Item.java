@@ -33,4 +33,6 @@ public abstract class Item {
 	public HashMap<Resource, Integer> getCost() {
 		return this.cost;
 	}
+
+	public abstract void use();
 }

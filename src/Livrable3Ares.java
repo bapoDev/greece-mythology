@@ -1,5 +1,6 @@
 import assets.Resource;
 import assets.action.*;
+import core.Game;
 import core.Player;
 import region.Map;
 import region.building.Army;
@@ -7,6 +8,7 @@ import region.building.Building;
 
 public class Livrable3Ares {
 	public static void main(String[] args) {
+		Game game = new Game(10,10, new Player[]{new Player(1, "Flying Whale")});
 		if (args.length != 1) {
 			throw new IllegalArgumentException("Wrong number of arguments, expected 1. Usage : \n java -jar Livrable2.jar <size_of_map>");
 		} else if (Integer.parseInt(args[0]) < 10) {
@@ -24,11 +26,11 @@ public class Livrable3Ares {
 		map.generate();
 		map.printMap();
 
-		p1.addAction(new BuildAction(p1, map));
+		p1.addAction(new BuildAction(p1, map, game));
 		p1.addAction(new UpgradeAction(p1, map));
 		p1.addAction(new TradeAction(p1));
 		p1.addAction(new TradeWithPort(p1));
-		p1.addAction(new BuyAction(p1));
+		p1.addAction(new BuyAction(p1, game));
 
 		p1.getRes();
 		p1.getAction(0).run();
