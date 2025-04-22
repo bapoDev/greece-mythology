@@ -1,4 +1,3 @@
-
 package core;
 
 import java.util.ArrayList;
@@ -26,6 +25,7 @@ public class Player {
 	private int score;
 	private boolean hasPort = false;
 	private int baseIsland;
+	private int warriors;
 
 	/**
 	 * Initializes a player with a unique ID and name.
@@ -178,28 +178,6 @@ public class Player {
 	}
 
 	/**
-	 * Checks if the player has met their victory conditions.
-	 *
-	 * @return True if the player wins, False otherwise.
-	 */
-	public boolean checkVictory() {
-		if (score >= 12) { // Victory condition for Demeter
-			return true;
-		}
-		return objective != null && meetsObjective(); // Victory condition for Ares
-	}
-
-	/**
-	 * Checks if the player meets their specific goal.
-	 *
-	 * @return True if the goal is met, False otherwise.
-	 */
-	private boolean meetsObjective() {
-		// Placeholder for actual objective-checking logic
-		return false;
-	}
-
-	/**
 	 * returns the action from the actionList
 	 * @param index the index of the actionList
 	 * @return the action at the given index
@@ -250,5 +228,9 @@ public class Player {
 
 	public void setBaseIsland(int baseIsland) {
 		this.baseIsland = baseIsland;
+	}
+
+	public int getWarriors() {
+		return this.warriors;
 	}
 }

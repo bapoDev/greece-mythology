@@ -15,12 +15,13 @@ public abstract class Building {
 	protected Tile tile;
     //*the id of the owner */
     protected Player owner;
+	protected int warriors = 0;
 
 	/**
 	 * Constructor for a building
 	 * @param name the name of the building
 	 * @param cost the cost in resources to build this building
-	 * @param owner the player that own the building
+	 * @param owner the player that owns the building
 	 */
 	public Building(String name, HashMap<Resource, Integer> cost, Player owner, int points) {
 		this.name = name;
@@ -38,14 +39,6 @@ public abstract class Building {
 	}
 
 	/**
-	 * Sets the name of the building
-	 * @param name the new name of the building
-	 */
-	public void setName(String name) {
-		this.name = name;
-	}
-
-    /**
      * Return if the building can be upgraded
      * @return if the building can be upgraded
      */
@@ -104,6 +97,10 @@ public abstract class Building {
 
 	public void setTile(Tile tile) {
 		this.tile = tile;
+	}
+
+	public int getWarriors() {
+		return this.warriors;
 	}
 }
 

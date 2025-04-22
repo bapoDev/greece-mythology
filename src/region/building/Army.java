@@ -4,7 +4,6 @@ import core.Player;
 import assets.Resource;
 
 import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Class representing an Army in Ares

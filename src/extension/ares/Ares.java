@@ -58,6 +58,7 @@ public class Ares extends Extension {
 		// user's choice
 		int choice = ChoiceControl.inputControl(0, availableActions.size() - 1, "Choose your action : ");
 		availableActions.get(choice).run();
+		checkMap();
 
 		// checking the objective
 		objectiveDone(game.getCurrentTurn());
@@ -92,12 +93,8 @@ public class Ares extends Extension {
 		}
 	}
 
-	/**
-	 * switches the turn, will get some more logic, for deliverable 4
-	 */
-	private void nextTurn() {
-		game.setCurrentTurn(game.getCurrentTurn()+1);
+	private void checkMap() {
+		return;
 	}
-
 
 }

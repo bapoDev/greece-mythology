@@ -11,14 +11,18 @@ import static utils.StringStyling.stringify;
 public class Tile {
 	private Biomes biome;
 	private Building building;
+	public final int posX;
+	public final int posY;
 
 	/**
 	 * Constructor for a tile
 	 *
 	 * @param biome the biome of the tile
 	 */
-	public Tile(Biomes biome) {
+	public Tile(Biomes biome, int posX, int posY) {
 		this.biome = biome;
+		this.posX = posX;
+		this.posY = posY;
 	}
 
 	/**

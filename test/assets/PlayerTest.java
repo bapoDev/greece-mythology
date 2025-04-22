@@ -3,6 +3,7 @@ package assets;
 import assets.item.PhantomDagger;
 import assets.item.Thief;
 import assets.item.Warrior;
+import core.Game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -71,7 +72,7 @@ public class PlayerTest {
 		assertEquals(1, player.getPlayerId());
 
 		player.addItem(new Warrior());
-		player.addItem(new PhantomDagger());
+		player.addItem(new PhantomDagger(player, new Game(10,10,new Player[]{player})));
 		player.addItem(new Thief());
 		assertEquals(3, player.getInventory().size());
 

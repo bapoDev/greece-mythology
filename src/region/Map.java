@@ -42,7 +42,7 @@ public class Map {
 		// filling with water
 		for (int i = 0; i < this.length; i++) {
 			for (int j = 0; j < this.width; j++) {
-				this.map[i][j] = new Tile(Biomes.OCEAN);
+				this.map[i][j] = new Tile(Biomes.OCEAN, i, j);
 				waterTiles++;
 			}
 		}
@@ -154,7 +154,7 @@ public class Map {
 	 */
 	public void printMap() {
 		System.out.print("   ");
-		for (int x = 0; x < this.length; x++) {
+		for (int x = 0; x < this.width; x++) {
 			if (x % 2 == 0) {
 				System.out.printf("\u001B[34m%2d\u001B[0m", x);
 			} else {

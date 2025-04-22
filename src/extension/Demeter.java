@@ -68,7 +68,6 @@ public class Demeter extends Extension {
 		if (game.getTotalTurn() >= 2*game.playerList.length ) {
 			actions.add(new BuyAction(player, game));
 			actions.add(new BuildAction(player, map, game));
-			actions.add(new AttackAction(player, game));
 			actions.add(new UpgradeAction(player, map));
 			actions.add(new TradeAction(player));
 			actions.add(new TradeWithPort(player));
