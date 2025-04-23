@@ -10,40 +10,41 @@ import java.util.HashMap;
  */
 public class Camp extends Building {
 
-    /**
-     * constructor for Camp
-     * @param owner the owner of the building
-     */
-    public Camp(Player owner) {
-        super("Camp", new HashMap<>() {{
-            put(Resource.WOOD, 2);
-            put(Resource.ORES, 3);
-        }}, owner, 0);
-    }
+	/**
+	 * constructor for Camp
+	 * @param owner the owner of the building
+	 */
+	public Camp(Player owner) {
+		super("Camp", new HashMap<>() {{
+			put(Resource.WOOD, 2);
+			put(Resource.ORES, 3);
+		}}, owner, 0);
+		this.warriors = 15;
+	}
 
-    /**
-     * @see Building#getUpgradeCost()
-     * @return the upgrade cost
-     */
-    @Override
-    public HashMap<Resource, Integer> getUpgradeCost() {
-        return null;
-    }
+	/**
+	 * @see Building#getUpgradeCost()
+	 * @return the upgrade cost
+	 */
+	@Override
+	public HashMap<Resource, Integer> getUpgradeCost() {
+		return null;
+	}
 
-    /**
-     * @see Building#produce()
-     * @return the production of the building
-     */
-    @Override
-    public HashMap<Resource, Integer> produce() {
-        return new HashMap<>();
-    }
+	/**
+	 * @see Building#produce()
+	 * @return the production of the building
+	 */
+	@Override
+	public HashMap<Resource, Integer> produce() {
+		return new HashMap<>();
+	}
 
-    /**
-     * @see Building#toMapIcon()
-     * @return the map icon
-     */
-    public String toMapIcon() {
-        return "C";
-    }
+	/**
+	 * @see Building#toMapIcon()
+	 * @return the map icon
+	 */
+	public String toMapIcon() {
+		return "C";
+	}
 }

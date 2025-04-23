@@ -1,5 +1,6 @@
 package extension.ares;
 
+import assets.Resource;
 import core.Player;
 import assets.action.Action;
 import assets.action.*;
@@ -10,13 +11,16 @@ import extension.ares.objectives.Conquer;
 import extension.ares.objectives.Invade;
 import extension.ares.objectives.Objective;
 import region.Map;
+import region.building.Army;
+import region.building.Building;
+import region.building.Camp;
 import utils.ChoiceControl;
 
 import java.util.ArrayList;
 
 public class Ares extends Extension {
 
-	Objective[] objList;
+	private Objective[] objList;
 	private Map map;
 
 	/**
@@ -26,11 +30,14 @@ public class Ares extends Extension {
 	public Ares (Game game, Map map) {
 		super(game);
 		this.objList = new Objective[3];
-		this.objList[0] = new ArmyObj();
-		this.objList[1] = new Conquer();
-		this.objList[2] = new Invade();
+		this.objList[0] = new ArmyObj(game);
+		this.objList[1] = new Conquer(game);
+		this.objList[2] = new Invade(game);
 
 		this.map = map;
+		for (Player p : game.playerList) {
+			p.addWarriors(30);
+		}
 
 		game.setIsPlaying(true);
 	}
@@ -42,13 +49,14 @@ public class Ares extends Extension {
 	public void playTurn() {
 		System.out.println("Choose an action:");
 
-		int currentPlayer = game.getCurrentTurn();
+		Player currentPlayer = game.playerList[game.getCurrentTurn()];
 
-		System.out.println("\n==== Player turn : " + game.playerList[currentPlayer].getName() + " ====\n");
-		System.out.println("\n==== Available Resources : " + game.playerList[currentPlayer].getRes() + " ====\n");
+		System.out.println("==== Player turn : " + currentPlayer.getName() + " ====");
+		System.out.println("==== Number of warriors : " + currentPlayer.getWarriors() + " ====");
+		System.out.println("==== Available Resources : " + currentPlayer.getRes() + " ====");
 
 		// getting available actions for the player
-		ArrayList<Action> availableActions = getAvailableActionsForPlayer(currentPlayer);
+		ArrayList<Action> availableActions = getAvailableActionsForPlayer(game.getCurrentTurn());
 
 		// show menu
 		for (int i = 0; i < availableActions.size(); i++) {
@@ -58,7 +66,7 @@ public class Ares extends Extension {
 		// user's choice
 		int choice = ChoiceControl.inputControl(0, availableActions.size() - 1, "Choose your action : ");
 		availableActions.get(choice).run();
-		checkMap();
+		checkMap(game.getCurrentTurn());
 
 		// checking the objective
 		objectiveDone(game.getCurrentTurn());
@@ -72,12 +80,18 @@ public class Ares extends Extension {
 		Player player = game.playerList[playerId];
 		ArrayList<Action> actions = new ArrayList<>();
 
-		actions.add(new BuyAction(player, game));
-		actions.add(new BuildAction(player, map, game));
-		actions.add(new AttackAction(player, game));
-		actions.add(new UpgradeAction(player, map));
-		actions.add(new TradeAction(player));
-		actions.add(new UseItem(player));
+		if (game.getTotalTurn() >= 2*game.playerList.length) {
+			actions.add(new BuyAction(player, game));
+			actions.add(new BuildAction(player, map, game));
+			actions.add(new AttackAction(player, game));
+			actions.add(new UpgradeAction(player, map));
+			actions.add(new TradeAction(player));
+			actions.add(new UseItem(player));
+			actions.add(new TrainWarriorAction(player, map));
+			actions.add(new SkipTurn(player));
+		} else {
+			actions.add(new AresBaseAction(player, map, game));
+		}
 
 		return actions;
 	}
@@ -88,13 +102,28 @@ public class Ares extends Extension {
 	 * @param playerId the player id (the index in the playerList)
 	 */
 	private void objectiveDone(int playerId) {
-		if (objList[playerId].isDone()) {
-			game.endGame(game.playerList[playerId]);
+		Player player = game.playerList[playerId];
+		if (objList[playerId].isDone(player)) {
+			game.endGame(player);
 		}
 	}
 
-	private void checkMap() {
-		return;
+	private void checkMap(int pID) {
+		for (int x = 0; x < map.length; x++) {
+			for (int y = 0; y < map.width; y++) {
+				Building buil = map.getTile(x, y).getBuilding();
+				if (buil instanceof Army || buil instanceof Camp) {
+					if (buil.getWarriors() <= 0) {
+						map.getTile(x, y).setBuilding(null);
+						game.playerList[game.getCurrentTurn()].removeBuilding(buil);
+					}
+				}
+				if (buil != null && buil.getOwner() == game.playerList[pID]) {
+					for (Resource res : buil.produce().keySet()) {
+						buil.getOwner().addResources(res, buil.produce().get(res));
+					}
+				}
+			}
+		}
 	}
-
 }

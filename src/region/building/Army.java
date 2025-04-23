@@ -10,8 +10,6 @@ import java.util.HashMap;
  */
 public class Army extends Building {
 
-	int warriors;
-
 	/**
 	 * constructor for Army
 	 * @param owner the owner of the building
@@ -22,7 +20,7 @@ public class Army extends Building {
 			put(Resource.SHEEP, 1);
 			put(Resource.WHEAT, 1);
 		}}, owner, 0);
-		this.warriors = 1;
+		this.warriors = 10;
 	}
 
 	/**

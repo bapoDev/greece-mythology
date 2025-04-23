@@ -72,6 +72,7 @@ public class Demeter extends Extension {
 			actions.add(new TradeAction(player));
 			actions.add(new TradeWithPort(player));
 			actions.add(new UseItem(player));
+			actions.add(new SkipTurn(player));
 		} else {
 			actions.add(new DemeterBaseAction(player, map, game));
 		}

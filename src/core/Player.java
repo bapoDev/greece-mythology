@@ -210,6 +210,10 @@ public class Player {
 		this.buildingsList.remove(building);
 	}
 
+	/**
+	 * sets the score of the player
+	 * @param score the score to set
+	 */
 	public void setScore(int score) {
 		this.score = score;
 	}
@@ -232,5 +236,13 @@ public class Player {
 
 	public int getWarriors() {
 		return this.warriors;
+	}
+
+	public void addWarriors(int numberOfWarriors) {
+		this.warriors += numberOfWarriors;
+	}
+
+	public void removeWarriors(int i) {
+		this.warriors -= i;
 	}
 }

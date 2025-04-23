@@ -15,7 +15,7 @@ public abstract class Building {
 	protected Tile tile;
     //*the id of the owner */
     protected Player owner;
-	protected int warriors = 0;
+	protected int warriors = 1;
 
 	/**
 	 * Constructor for a building
@@ -101,6 +101,10 @@ public abstract class Building {
 
 	public int getWarriors() {
 		return this.warriors;
+	}
+
+	public void removeWarriors(int numOfWarriors) {
+		this.warriors -= numOfWarriors;
 	}
 }
 

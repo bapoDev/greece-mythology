@@ -26,7 +26,7 @@ public class BuildAction extends Action {
 		if (this.game.getExt() instanceof Demeter) {
 			buildingList = new Building[]{new Farm(this.player), new Port(this.player)};
 		} else if (this.game.getExt() instanceof Ares) {
-			buildingList = new Building[]{new Army(this.player), new Camp(this.player), new Port(this.player)};
+			buildingList = new Building[]{new Army(this.player), new Camp(this.player), new Port(this.player), new Farm(this.player)};
 		}
 	}
 
@@ -104,6 +104,11 @@ public class BuildAction extends Action {
 		this.player.addBuilding(building);
 		building.setTile(tile);
 		tile.setBuilding(building);
+		if (building instanceof Army) {
+			this.player.removeWarriors(10);
+		} else if (building instanceof Camp) {
+			this.player.removeWarriors(15);
+		}
 	}
 
 	/**

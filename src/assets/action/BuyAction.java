@@ -23,7 +23,7 @@ public class BuyAction extends Action {
 	 */
     public BuyAction(Player pPlayer, Game game) {
         super(pPlayer);
-        itemList = new Item[]{new Thief(), new PhantomDagger(pPlayer, game), new Warrior()};
+        itemList = new Item[]{new Thief(), new PhantomDagger(pPlayer, game)};
     }
 
     /**

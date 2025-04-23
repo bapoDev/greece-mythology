@@ -5,6 +5,8 @@ import region.building.*;
 
 import java.util.Random;
 
+import static utils.StringStyling.stringify;
+
 public class Map {
 
 	private final Random rand;
@@ -161,6 +163,11 @@ public class Map {
 				System.out.printf("%2d", x);
 			}
 		}
+		System.out.printf("\t" + stringify("OCEAN", Biomes.OCEAN.color.bg) + "\t");
+		System.out.printf(stringify("PLAIN", Biomes.PLAIN.color.bg) + "\t");
+		System.out.printf(stringify("CROP", Biomes.CROP.color.bg) + "\t");
+		System.out.printf(stringify("MOUNTAIN", Biomes.MOUNTAIN.color.bg) + "\t");
+		System.out.printf(stringify("FOREST", Biomes.FOREST.color.bg) + "\t");
 		System.out.print('\n');
 		for (int i = 0; i < this.length; i++) {
 			if (i % 2 == 0) {
