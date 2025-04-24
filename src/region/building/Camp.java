@@ -12,6 +12,7 @@ public class Camp extends Building {
 
 	/**
 	 * constructor for Camp
+	 *
 	 * @param owner the owner of the building
 	 */
 	public Camp(Player owner) {
@@ -23,8 +24,8 @@ public class Camp extends Building {
 	}
 
 	/**
-	 * @see Building#getUpgradeCost()
 	 * @return the upgrade cost
+	 * @see Building#getUpgradeCost()
 	 */
 	@Override
 	public HashMap<Resource, Integer> getUpgradeCost() {
@@ -32,8 +33,8 @@ public class Camp extends Building {
 	}
 
 	/**
-	 * @see Building#produce()
 	 * @return the production of the building
+	 * @see Building#produce()
 	 */
 	@Override
 	public HashMap<Resource, Integer> produce() {
@@ -41,8 +42,8 @@ public class Camp extends Building {
 	}
 
 	/**
-	 * @see Building#toMapIcon()
 	 * @return the map icon
+	 * @see Building#toMapIcon()
 	 */
 	public String toMapIcon() {
 		return "C";

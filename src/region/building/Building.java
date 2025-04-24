@@ -9,12 +9,17 @@ import region.Tile;
  * Class representing a building in the game
  */
 public abstract class Building {
+	// the points that a building gives
 	public int points;
-	private String name;
+	// the name of the building
+	private final String name;
+	// the cost of the building
 	private HashMap<Resource, Integer> cost;
+	// the tile where the building is located
 	protected Tile tile;
-    //*the id of the owner */
+    /* the id of the owner */
     protected Player owner;
+	// the number of warriors in the building
 	protected int warriors = 1;
 
 	/**
@@ -22,6 +27,7 @@ public abstract class Building {
 	 * @param name the name of the building
 	 * @param cost the cost in resources to build this building
 	 * @param owner the player that owns the building
+	 * @param points the points the building gives
 	 */
 	public Building(String name, HashMap<Resource, Integer> cost, Player owner, int points) {
 		this.name = name;
@@ -95,14 +101,34 @@ public abstract class Building {
 		return this.owner;
 	}
 
+	/**
+	 * sets the tile of the building
+	 * @param tile the tile to set
+	 */
 	public void setTile(Tile tile) {
 		this.tile = tile;
 	}
 
+	/**
+	 * returns the tile where the building is located
+	 * @return the tile where the building is located
+	 */
+	public Tile getTile() {
+		return this.tile;
+	}
+
+	/**
+	 * returns the number of warriors on the building
+	 * @return the number of warriors on the building
+	 */
 	public int getWarriors() {
 		return this.warriors;
 	}
 
+	/**
+	 * removes a number of warriors from the building
+	 * @param numOfWarriors the number of warriors to remove
+	 */
 	public void removeWarriors(int numOfWarriors) {
 		this.warriors -= numOfWarriors;
 	}

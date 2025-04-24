@@ -1,24 +1,21 @@
 package utils;
 
-import java.util.PriorityQueue;
 import java.util.Random;
 
+/**
+ * class for Dice
+ */
 public class Dice {
 
+    // the random object
     public static Random rand = new Random();
 
+    /**
+     * rolls the dice
+     * @param max the maximum value of the dice
+     * @return the result
+     */
     public static int rollDice(int max){
         return rand.nextInt(max) +1;
     }
-
-    public static PriorityQueue<Integer> rollDice(int nb,int max){
-        PriorityQueue<Integer> result = new PriorityQueue<Integer>();
-        for(int i = 0; i<nb;i++){
-            result.add(max);
-        }
-        return result;
-    }
-
-
-
 }

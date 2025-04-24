@@ -61,12 +61,6 @@ public class PlayerTest {
 	}
 
 	@Test
-	void testCheckVictory() {
-		player.setScore(12);
-		assertTrue(player.checkVictory());
-	}
-
-	@Test
 	void testGetters() {
 		assertEquals(1, player.getPlayerId());
 

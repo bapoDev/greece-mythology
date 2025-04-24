@@ -5,11 +5,21 @@ import extension.Demeter;
 
 import java.util.Scanner;
 
+/**
+ * class for Launcher
+ */
 public class Launcher {
 
+	// the game
 	static Game game;
+	// the replay boolean, true of you want to replay, false otherwise
 	public static boolean replay = true;
 
+	/**
+	 * the entry-point
+	 * @param args the cmdline arguments
+	 * @throws Exception just in case...
+	 */
 	public static void main(String[] args) throws Exception {
 		Scanner scanner = new Scanner(System.in);
 		while (replay) {
@@ -19,21 +29,21 @@ public class Launcher {
 			System.out.println("1 - Ares");
 			System.out.println("2 - Demeter");
 
-			int choix = 0;
+			int choice = 0;
 
-			while (choix != 1 && choix != 2 && choix != 88224646) {
-				System.out.print("Entrez votre choix (1 ou 2) : ");
+			while (choice != 1 && choice != 2 && choice != 88224646) {
+				System.out.print("Choose the game (1 ou 2) : ");
 				if (scanner.hasNextInt()) {
-					choix = scanner.nextInt();
+					choice = scanner.nextInt();
 				} else {
 					scanner.next();
 				}
-				if (choix != 1 && choix != 2 && choix != 88224646){
-					System.out.println("Choix invalide. Veuillez réessayer.");
+				if (choice != 1 && choice != 2 && choice != 88224646){
+					System.out.println("Invalid choice.");
 				}
 			}
 
-			switch (choix) {
+			switch (choice) {
 				case 1 :
 					launchGame();
 					game.setExt(new Ares(game, game.map));
@@ -54,6 +64,9 @@ public class Launcher {
 		scanner.close();
 	}
 
+	/**
+	 * launches the game and asks more info
+	 */
 	public static void launchGame() {
 		Scanner input = new Scanner(System.in);
 

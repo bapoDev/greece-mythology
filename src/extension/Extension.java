@@ -2,8 +2,12 @@ package extension;
 
 import core.Game;
 
+/**
+ * class for Extension
+ */
 public abstract class Extension {
 
+    // the game
     protected Game game;
 
     /**

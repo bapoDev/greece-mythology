@@ -5,19 +5,25 @@ import assets.Resource;
 import core.Player;
 import utils.ChoiceControl;
 
+/**
+ * class for TradeAction
+ */
 public class TradeAction extends Action {
 
-	private Resource[] playerResources;
+	// the resources in the player's inventory
+	private final Resource[] playerResources;
+	// the number of resources that are given
 	protected int nbResourcesToTrade = 3;
+	// the number of resources that are given back
 	protected int nbResourcesToGive = 1;
 
 	/**
-	 * Build a object "TradeAction"
-	 * @param pPlayer The player that perform the action
+	 * Build an object "TradeAction"
+	 * @param pPlayer The player that performs the action
 	 */
 	public TradeAction(Player pPlayer){
 		super(pPlayer);
-		// was genius, but threw an exception :p Too bad ! 
+		// was genius, but threw an exception :p Too bad!
 		Object[] resources = pPlayer.getResources().keySet().toArray();
 		this.playerResources = new Resource[resources.length];
 		for (int i = 0; i < resources.length; i++) {
@@ -39,7 +45,7 @@ public class TradeAction extends Action {
 			System.out.println("The Action was cancelled");
 			return;
 		}
-		System.out.println("\nSelect a resource to recive\n");
+		System.out.println("\nSelect a resource to receive\n");
 		Resource newResource = resourceToTrade();
 		if (newResource == null) {
 			System.out.println("The Action was cancelled");
@@ -54,18 +60,18 @@ public class TradeAction extends Action {
 	 * @return the Player's resources in String format
 	 */
 	private String printResource(){
-		String result = "";
-		result +="=====Resources=====\n";
+		StringBuilder result = new StringBuilder();
+		result.append("=====Resources=====\n");
 		for (int index = 0; index<=this.playerResources.length-1;index++) {
-			result += (index+1 +" : "+ this.playerResources[index] +"\n");
+			result.append(index + 1).append(" : ").append(this.playerResources[index]).append("\n");
 		}
-		result +="===============\n 0 : Cancel";
-		return result;
+		result.append("===============\n 0 : Cancel");
+		return result.toString();
 	}
 
 	/**
-	 * Get the resource choosen by the player
-	 * @return the resource choosen
+	 * Get the resource chosen by the player
+	 * @return the resource chosen
 	 */
 	protected Resource resourceToTrade(){
 		int output = ChoiceControl.inputControl(0, this.playerResources.length+1, printResource());
@@ -73,14 +79,19 @@ public class TradeAction extends Action {
 		return this.playerResources[output-1];
 	}
 
+	/**
+	 * the trade action trading the items
+	 * @param resource the resource to give
+	 * @param newResource the resource to get
+	 */
 	protected void trade(Resource resource, Resource newResource){
 		this.player.removeResources(resource, nbResourcesToTrade);
 		this.player.addResources(newResource, nbResourcesToGive);
 	}
 
 	/**
-	 * if the player has enough ressources to tarde
-	 * @param resource the choosen resource
+	 * if the player has enough resources to trade
+	 * @param resource the chosen resource
 	 * @return if the player can trade
 	 */
 	public boolean canTrade(Resource resource){

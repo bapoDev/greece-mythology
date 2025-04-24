@@ -10,11 +10,16 @@ import region.building.Port;
 import static utils.ChoiceControl.inputControl;
 import static utils.Dice.rollDice;
 
+/**
+ * class for AttackAction
+ */
 public class AttackAction extends Action{
 
+	// the game
     Game game;
+
     /**
-	 * Build an object "AttackAction"
+	 * Builds an object "AttackAction"
 	 * @param player The player that performs the action
 	 */
     public AttackAction(Player player, Game game){
@@ -22,13 +27,20 @@ public class AttackAction extends Action{
 		this.game = game;
     }
 
+	/**
+	 * @see Action#run()
+	 */
     public void run(){
 		Tile[] attackLocation = chooseLocation();
-		if (chooseLocation() != null) {
+		if (attackLocation != null) {
 			battle(player, attackLocation);
 		}
     }
 
+	/**
+	 * manages the player's input for the attack location
+	 * @return the tiles of the attacker and victim
+	 */
 	private Tile[] chooseLocation() {
 		Tile[] res = new Tile[2];
 		System.out.println("Which Army do you want to use ?");
@@ -54,8 +66,12 @@ public class AttackAction extends Action{
 		return res;
 	}
 
-    //TODO : How de we count the number of dice to roll and when to use the phantom dagger ?
-    public void battle(Player player, Tile[] loca){
+	/**
+	 * performs the battle
+	 * @param player the attacker
+	 * @param loca the locations where and to the attack are being performed
+	 */
+	public void battle(Player player, Tile[] loca){
 		if (loca[0].getBuilding() == null || loca[1].getBuilding() == null) return;
 
 		int player1AttackPower = 0;

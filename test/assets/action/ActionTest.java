@@ -1,5 +1,6 @@
 package assets.action;
 
+import core.Game;
 import core.Player;
 import region.building.Building;
 import region.building.*;
@@ -13,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ActionTest {
     private Player player;
+    private Game game;
     private BuyAction buyAction;
     private BuildAction buildAction;
     private TradeAction tradeAction;
@@ -22,8 +24,9 @@ public class ActionTest {
     @BeforeEach
     void setUp() {
         player = new Player(1, "Jeff");
-        buyAction = new BuyAction(player);
-        buildAction = new BuildAction(player, new Map(5, 5));
+        game = new Game(10,10, new Player[]{player});
+        buyAction = new BuyAction(player, game);
+        buildAction = new BuildAction(player, new Map(5, 5), game);
         tradeAction = new TradeAction(player);
         portTradeAction = new TradeWithPort(player);
         upgradeAction = new UpgradeAction(player, new Map(5, 5));
@@ -31,7 +34,7 @@ public class ActionTest {
 
     @Test
     void testBuyAction_CanBuyItem() {
-        Item item = new PhantomDagger();
+        Item item = new PhantomDagger(player, game);
         player.addResources(Resource.WOOD, 10);
         player.addResources(Resource.SHEEP, 10);
         player.addResources(Resource.WHEAT, 10);
@@ -41,7 +44,7 @@ public class ActionTest {
 
     @Test
     void testBuyAction_CannotBuyItem() {
-        Item item = new PhantomDagger();
+        Item item = new PhantomDagger(player, game);
         assertFalse(buyAction.canBuyItem(item));
     }
 

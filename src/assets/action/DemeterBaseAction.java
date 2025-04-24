@@ -1,23 +1,28 @@
 package assets.action;
 
 import core.Player;
-import core.Game;
 import region.Map;
 import region.Tile;
 import region.building.Building;
 import region.building.Farm;
 import utils.ChoiceControl;
 
+/**
+ * class for DemeterBaseAction
+ */
 public class DemeterBaseAction extends Action {
+	// the map
 	private final Map map;
-	private final Game game;
-	private String placedMessage = "the building was placed";
-	private String errorMessage = "you can't build the building";
 
-	public DemeterBaseAction(Player pPlayer, Map map, Game game) {
+	/**
+	 * constructor for DemeterBaseAction
+	 *
+	 * @param pPlayer the player performing the action
+	 * @param map     the map
+	 */
+	public DemeterBaseAction(Player pPlayer, Map map) {
 		super(pPlayer);
 		this.map = map;
-		this.game = game;
 	}
 
 	/**
@@ -33,7 +38,7 @@ public class DemeterBaseAction extends Action {
 	/**
 	 * manage the choice of tile of the player
 	 *
-	 * @return the tile choosen
+	 * @return the tile chosen
 	 */
 	private Tile chooseTile() {
 		int xPos = ChoiceControl.inputControl(0, this.map.length - 1, "witch tile to choose ? x : ");
@@ -47,11 +52,13 @@ public class DemeterBaseAction extends Action {
 	/**
 	 * Add the building to the game with the player's ownership
 	 *
-	 * @param building the building choosen
-	 * @param tile     the tile choosen
+	 * @param building the building chosen
+	 * @param tile     the tile chosen
 	 */
 	private void build(Building building, Tile tile) {
 		if (tile == null) return;
+		// the success message
+		String placedMessage = "the building was placed";
 		System.out.println(placedMessage);
 		this.player.addBuilding(building);
 		building.setTile(tile);

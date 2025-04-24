@@ -7,26 +7,35 @@ import java.util.Random;
 
 import static utils.StringStyling.stringify;
 
+/**
+ * class for Map
+ */
 public class Map {
 
+	// the random object
 	private final Random rand;
+	// the length of the map
 	public int length;
+	// the width of the map
 	public int width;
+	// the map itself
 	public Tile[][] map;
+	// the island map
 	public int[][] islandMap;
+	// the IslandDetector object
 	IslandDetector id;
 
 	/**
 	 * constructor for Map
 	 *
 	 * @param length the length of the map
-	 * @param width the width of the map
+	 * @param width  the width of the map
 	 */
 	public Map(int length, int width) {
 		this.rand = new Random();
 		this.length = length;
 		this.width = width;
-		id = new IslandDetector(this);
+		this.id = new IslandDetector(this);
 	}
 
 	/**
@@ -102,21 +111,19 @@ public class Map {
 	 * @param building the building to place
 	 * @param posX     the X position
 	 * @param posY     the Y position
-	 * @return if the building can be placed
 	 */
-	public boolean placeBuilding(Building building, int posX, int posY) {
+	public void placeBuilding(Building building, int posX, int posY) {
 		if (!canPlaceBuilding(map[posX][posY])) {
-			return false;
+			return;
 		}
 		System.out.println("isNextToOcean:" + isNextToOcean(posX, posY));
 		if (building instanceof Port && !isNextToOcean(posX, posY))
-			return false;
+			return;
 		if (map[posX][posY].getBuilding() instanceof Army) {
 			((Army) map[posX][posY].getBuilding()).addWarriors(1);
-			return true;
+			return;
 		}
 		this.map[posX][posY].setBuilding(building);
-		return true;
 	}
 
 	/**
@@ -143,6 +150,7 @@ public class Map {
 
 	/**
 	 * returns the tile from the given coordinates
+	 *
 	 * @param x the x coordinate
 	 * @param y the y coordinate
 	 * @return the tile
@@ -184,6 +192,7 @@ public class Map {
 
 	/**
 	 * upgrades a building (used in UpgradeAction)
+	 *
 	 * @param building the building to upgrade
 	 */
 	public void upgrade(Building building) {

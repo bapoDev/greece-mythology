@@ -2,22 +2,26 @@ package assets.action;
 
 import assets.Resource;
 import core.Player;
-import region.Map;
 
 import java.util.Scanner;
 
+/**
+ * class for TrainWarriorAction
+ */
 public class TrainWarriorAction extends Action {
 
-
 	/**
-	 * the constructor of a action
+	 * the constructor of an action
 	 *
-	 * @param pPlayer The player that perform the action
+	 * @param pPlayer The player that performs the action
 	 */
-	public TrainWarriorAction(Player pPlayer, Map map) {
+	public TrainWarriorAction(Player pPlayer) {
 		super(pPlayer);
 	}
 
+	/**
+	 * @see Action#run()
+	 */
 	@Override
 	public void run() {
 		Scanner scanner = new Scanner(System.in);
@@ -26,7 +30,7 @@ public class TrainWarriorAction extends Action {
 		if (player.getResources().get(Resource.SHEEP) >= numberOfWarriors * 2 && player.getResources().get(Resource.ORES) >= numberOfWarriors && player.getResources().get(Resource.WHEAT) >= numberOfWarriors * 2) {
 			player.addWarriors(numberOfWarriors);
 			player.removeResources(Resource.SHEEP, 2*numberOfWarriors);
-			player.removeResources(Resource.ORES, 1*numberOfWarriors);
+			player.removeResources(Resource.ORES, numberOfWarriors);
 			player.removeResources(Resource.WHEAT, 2*numberOfWarriors);
 		} else {
 			System.out.println("Nu-uh you don't have enough resources for that...");

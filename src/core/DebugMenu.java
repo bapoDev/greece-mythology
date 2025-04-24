@@ -7,7 +7,6 @@ import assets.action.*;
 
 /** 
  * A menu to test certain features of the game
- * @param sc the scanner to get the user input
  */ 
 public class DebugMenu{
     public Scanner sc = new Scanner(System.in);
@@ -70,7 +69,7 @@ public class DebugMenu{
     }
 
     /**
-     * Display the menu that list all the options available
+     * Displays the menu that lists all the options available
      */
     private void printMenu(){
         System.out.println("Choose a debug mode :");
@@ -93,9 +92,11 @@ public class DebugMenu{
      */
     public void placeBuilding(){
         System.out.println("Place Building");
-        //TODO
     }
 
+    /**
+     * Tests the action list
+     */
     public void testActionList(){
         System.out.println("action list");
         Game game = new Game(10,11,new Player[]{new Player(0, "william")});
@@ -109,8 +110,8 @@ public class DebugMenu{
         player1.addResources(Resource.WHEAT, 20);
         Action choosenAction = player1.getAction(0);
         choosenAction.run();
-        System.out.println(player1.getBuildingList().get(0).toString());
-        System.out.println(player1.getBuildingList().get(0).getOwner());
+        System.out.println(player1.getBuildingList().getFirst().toString());
+        System.out.println(player1.getBuildingList().getFirst().getOwner());
 
     }
 }

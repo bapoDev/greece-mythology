@@ -12,6 +12,7 @@ public class Army extends Building {
 
 	/**
 	 * constructor for Army
+	 *
 	 * @param owner the owner of the building
 	 */
 	public Army(Player owner) {
@@ -24,8 +25,8 @@ public class Army extends Building {
 	}
 
 	/**
-	 * @see Building#getUpgradeCost()
 	 * @return the upgrade cost
+	 * @see Building#getUpgradeCost()
 	 */
 	@Override
 	public HashMap<Resource, Integer> getUpgradeCost() {
@@ -54,6 +55,7 @@ public class Army extends Building {
 
 	/**
 	 * add warriors to the Army
+	 *
 	 * @param amount the number of warriors to add
 	 */
 	public void addWarriors(int amount) {
@@ -62,6 +64,7 @@ public class Army extends Building {
 
 	/**
 	 * removes warriors from the army
+	 *
 	 * @param amount the number of warriors to remove
 	 */
 	public void removeWarriors(int amount) {

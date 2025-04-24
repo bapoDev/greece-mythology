@@ -1,7 +1,7 @@
 package region.building;
 
-import core.Player;
 import assets.Resource;
+import core.Player;
 
 import java.util.HashMap;
 
@@ -10,40 +10,41 @@ import java.util.HashMap;
  */
 public class Port extends Building {
 
-    /**
-     * constructor for Port
-     * @param owner the owner of the building
-     */
-    public Port(Player owner) {
-        super("Port", new HashMap<>() {{
-            put(Resource.WOOD, 1);
-            put(Resource.SHEEP, 2);
-        }}, owner, 0);
-    }
+	/**
+	 * constructor for Port
+	 *
+	 * @param owner the owner of the building
+	 */
+	public Port(Player owner) {
+		super("Port", new HashMap<>() {{
+			put(Resource.WOOD, 1);
+			put(Resource.SHEEP, 2);
+		}}, owner, 0);
+	}
 
-    /**
-     * @see Building#getUpgradeCost()
-     * @return the upgrade cost
-     */
-    @Override
-    public HashMap<Resource, Integer> getUpgradeCost() {
-        return null;
-    }
+	/**
+	 * @return the upgrade cost
+	 * @see Building#getUpgradeCost()
+	 */
+	@Override
+	public HashMap<Resource, Integer> getUpgradeCost() {
+		return null;
+	}
 
-    /**
-     * @see Building#produce()
-     * @return the production of the building
-     */
-    @Override
-    public HashMap<Resource, Integer> produce() {
-        return new HashMap<>();
-    }
+	/**
+	 * @return the production of the building
+	 * @see Building#produce()
+	 */
+	@Override
+	public HashMap<Resource, Integer> produce() {
+		return new HashMap<>();
+	}
 
-    /**
-     * @see Building#toMapIcon()
-     * @return the map icon
-     */
-    public String toMapIcon() {
-        return "P";
-    }
+	/**
+	 * @return the map icon
+	 * @see Building#toMapIcon()
+	 */
+	public String toMapIcon() {
+		return "P";
+	}
 }

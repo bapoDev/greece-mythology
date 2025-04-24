@@ -4,24 +4,36 @@ import extension.Extension;
 import region.Map;
 import region.building.Building;
 
+import java.util.Objects;
+
 import static utils.ChoiceControl.inputControl;
 
+/**
+ * class for Game, contains the common logic and the main game loop
+ */
 public class Game {
 
+	// the extension
 	private Extension ext;
+	// the map
 	public final Map map;
+	// the list of players
 	public final Player[] playerList;
-	int currentTurn = 0; // index of the playerList?
+	// the playerID of the turn
+	int currentTurn = 0;
+	// the total number of turns
 	int totalTurn = 0;
+	// if the game is still ongoing
 	private boolean isPlaying = true;
 
 	/**
 	 * constructor for Game
-	 * @param mapLength the length of the map to generate
-	 * @param mapWidth the width of the map to generate
+	 *
+	 * @param mapLength  the length of the map to generate
+	 * @param mapWidth   the width of the map to generate
 	 * @param playerList the list of players (taken from core.Launcher)
 	 */
-	public Game(int mapLength, int mapWidth,Player[] playerList) {
+	public Game(int mapLength, int mapWidth, Player[] playerList) {
 		this.map = new Map(mapLength, mapWidth);
 		this.playerList = playerList;
 		this.map.generate();
@@ -36,10 +48,9 @@ public class Game {
 		mapCheck();
 		this.ext.playTurn();
 		this.map.printMap();
-		if (this.currentTurn+1 == this.playerList.length) {
+		if (this.currentTurn + 1 == this.playerList.length) {
 			this.currentTurn = 0;
-		}
-		else {
+		} else {
 			this.currentTurn++;
 		}
 		this.totalTurn++;
@@ -47,11 +58,12 @@ public class Game {
 
 	/**
 	 * ends the game and announces the winner
+	 *
 	 * @param winner the winner of the game
 	 */
 	public void endGame(Player winner) {
 		System.out.println(winner.getName() + " won the game !");
-		int result = inputControl(0,1,"Do you want to replay ?");
+		int result = inputControl(0, 1, "Do you want to replay ?");
 		if (result == 0) {
 			core.Launcher.replay = false;
 		}
@@ -60,6 +72,7 @@ public class Game {
 
 	/**
 	 * returns true if the game is ongoing
+	 *
 	 * @return true if the game is ongoing
 	 */
 	public boolean getIsPlaying() {
@@ -75,6 +88,7 @@ public class Game {
 
 	/**
 	 * sets the turn to a playerId
+	 *
 	 * @param newValue the playerId
 	 */
 	public void setCurrentTurn(int newValue) {
@@ -83,6 +97,7 @@ public class Game {
 
 	/**
 	 * returns the playerId who's playing currently
+	 *
 	 * @return the playerId who's playing currently
 	 */
 	public int getCurrentTurn() {
@@ -91,6 +106,7 @@ public class Game {
 
 	/**
 	 * returns the extension
+	 *
 	 * @return the extension
 	 */
 	public Extension getExt() {
@@ -99,6 +115,7 @@ public class Game {
 
 	/**
 	 * set the extension to play
+	 *
 	 * @param ext the extension (Ares or Demeter for now)
 	 */
 	public void setExt(Extension ext) {
@@ -109,17 +126,25 @@ public class Game {
 		}
 	}
 
+	/**
+	 * returns the total number of turns in the game
+	 * @return the total number of turns
+	 */
 	public int getTotalTurn() {
 		return this.totalTurn;
 	}
 
+	/**
+	 * checks the map to verify who has a port
+	 */
 	public void mapCheck() {
 		Player currentPlayer = playerList[currentTurn];
 		for (int x = 0; x < map.length; x++) {
 			for (int y = 0; y < map.width; y++) {
-				Building currentBuilding = map.getTile(x,y).getBuilding();
+				Building currentBuilding = map.getTile(x, y).getBuilding();
 				if (currentBuilding != null) {
-					if (currentBuilding.getName() == "Port" && currentBuilding.getOwner() == currentPlayer) currentPlayer.setHasPort(true);
+					if (Objects.equals(currentBuilding.getName(), "Port") && currentBuilding.getOwner() == currentPlayer)
+						currentPlayer.setHasPort(true);
 				}
 			}
 		}

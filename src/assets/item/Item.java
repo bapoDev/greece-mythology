@@ -3,9 +3,15 @@ package assets.item;
 import java.util.HashMap;
 import assets.Resource;
 
+/**
+ * class for Item
+ */
 public abstract class Item {
-	private String name;
+	// the name of the item
+	private final String name;
+	// the description of the item
 	protected String description = "Dev text, Placeholder";
+	// the cost of the item
 	protected HashMap<Resource, Integer> cost;
 
 	/**
@@ -34,5 +40,8 @@ public abstract class Item {
 		return this.cost;
 	}
 
+	/**
+	 * uses the item, dependent on the item
+	 */
 	public abstract void use();
 }

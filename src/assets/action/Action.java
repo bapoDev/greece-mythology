@@ -2,7 +2,7 @@ package assets.action;
 
 import core.Player;
 /**
- * A abstract class that represent a action
+ * An abstract class that represent an action
  */
 public abstract class Action {
     /**
@@ -10,13 +10,13 @@ public abstract class Action {
     */
     protected String message;
     /**
-    * The player that perform the action
+    * The player that performs the action
     */
     protected Player player;
 
     /**
-     * the constructor of a action
-     * @param pPlayer The player that perform the action
+     * the constructor of an action
+     * @param pPlayer The player that performs the action
      */
     public Action(Player pPlayer){
         this.player = pPlayer;

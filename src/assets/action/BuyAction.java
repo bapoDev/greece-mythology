@@ -9,17 +9,12 @@ import assets.*;
 import assets.item.*;
 
 public class BuyAction extends Action {
-    private Item[] itemList;
+    // the item list that can be sold
+    private final Item[] itemList;
 
-    private final String welcomeMessage = "Got a selection of good things on sale, stranger!";
-    private final String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
-    private final String errorMessage = "Not enough cash, stranger!";
-    private final String buyMessage = "*laughs* Thank you! ";
-    private final String goodbyeMessage = "Come back anytime.";
-
-    /**
+	/**
 	 * Build a object "BuyAction"
-	 * @param pPlayer The player that perform the action
+	 * @param pPlayer The player that performs the action
 	 */
     public BuyAction(Player pPlayer, Game game) {
         super(pPlayer);
@@ -30,14 +25,17 @@ public class BuyAction extends Action {
      * @see Action#run()
      */
     public void run(){
-        System.out.println(welcomeMessage);
+		// the messages of the shop
+		String welcomeMessage = "Got a selection of good things on sale, stranger!";
+		System.out.println(welcomeMessage);
         printItems();
         Item choosenItem = chooseItem();
         if (choosenItem == null) {
             System.out.println("Your valuables won't do you much good in the grave.");
             return;
         }
-        System.out.println(confirmMessage);
+		String confirmMessage = "Not my place to say, really, but sometimes things are more interesting if you keep a level playing field, don't you find?";
+		System.out.println(confirmMessage);
         System.out.println("Cost : "+ choosenItem.getCost());
         int choice = ChoiceControl.inputControl(0,1,"Buy this "+ choosenItem.getName() + " ? : 1 , Cancel : 0");
         switch (choice) {
@@ -47,7 +45,8 @@ public class BuyAction extends Action {
             Buy(choosenItem);
             break;
         }
-        System.out.println(goodbyeMessage);
+		String goodbyeMessage = "Come back anytime.";
+		System.out.println(goodbyeMessage);
     }
 
     /**
@@ -55,18 +54,18 @@ public class BuyAction extends Action {
 	 * @return the available Item in String format
 	 */
     public String printItems(){
-        String result = "";
-        result +="=====Items=====\n";
+        StringBuilder result = new StringBuilder();
+        result.append("=====Items=====\n");
         for (int index = 1; index<=itemList.length;index++) {
-            result += (index +" : "+ itemList[index-1].getName() +"\n");
+            result.append(index).append(" : ").append(itemList[index - 1].getName()).append("\n");
         }
-        result +="===============\n 0 : Cancel";
-        return result;
+        result.append("===============\n 0 : Cancel");
+        return result.toString();
     }
 
     /**
-     * Get a Item that the player will chose
-     * @return the choosen Item
+     * Get an Item that the player will choose
+     * @return the chosen Item
      */
     public Item chooseItem(){
         int output = ChoiceControl.inputControl( 0, this.itemList.length,  printItems());
@@ -80,8 +79,10 @@ public class BuyAction extends Action {
 	 * @param item the item to buy
 	 */
     public void Buy(Item item){
-        if(!canBuyItem(item)) System.out.println(errorMessage);
-        System.out.println(buyMessage);
+		String errorMessage = "Not enough cash, stranger!";
+		if(!canBuyItem(item)) System.out.println(errorMessage);
+		String buyMessage = "*laughs* Thank you! ";
+		System.out.println(buyMessage);
         HashMap<Resource,Integer> cost = item.getCost();
         for (Resource element : cost.keySet()) {
             this.player.removeResources(element, cost.get(element));
@@ -90,8 +91,8 @@ public class BuyAction extends Action {
     }
 
     /**
-     * check if there's a missing ressource or a missing quantity
-     * @param item the choosen item
+     * check if there's a missing resource or a missing quantity
+     * @param item the chosen item
      * @return if the player can buy the item
      */
     public boolean canBuyItem(Item item){
@@ -99,7 +100,7 @@ public class BuyAction extends Action {
         HashMap<Resource,Integer> cost = item.getCost();
         for (Resource element : cost.keySet()) {
             if(!playerResources.containsKey(element)) return false;  //Missing resource
-            if(playerResources.get(element) < cost.get(element)) return false; //Not enough ressource
+            if(playerResources.get(element) < cost.get(element)) return false; //Not enough resources
         }
         return true;
     }

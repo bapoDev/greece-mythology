@@ -6,7 +6,7 @@ package utils;
 public class StringStyling {
 
     /**
-     * constructor for StringStyling, used to suppress the javadoc warning
+     * constructor for StringStyling, used to suppress the Javadoc warning
      */
     public StringStyling() {}
 

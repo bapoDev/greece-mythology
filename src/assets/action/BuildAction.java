@@ -12,20 +12,28 @@ import assets.Resource;
 import region.building.*;
 import utils.ChoiceControl;
 
+/**
+ * class for BuildAction
+ */
 public class BuildAction extends Action {
-	private Map map;
-	private Game game;
+	// the map
+	private final Map map;
+	// the list of buildings that can be built
 	private Building[] buildingList;
-	private String placedMessage = "the building was placed";
-	private String errorMessage = "you can't build the building";
 
+	/**
+	 * constructor for BuildAction
+	 * @param pPlayer the player that builds something
+	 * @param map the map
+	 * @param game the game
+	 */
 	public BuildAction(Player pPlayer, Map map, Game game) {
 		super(pPlayer);
 		this.map = map;
-		this.game = game;
-		if (this.game.getExt() instanceof Demeter) {
+		// the game
+		if (game.getExt() instanceof Demeter) {
 			buildingList = new Building[]{new Farm(this.player), new Port(this.player)};
-		} else if (this.game.getExt() instanceof Ares) {
+		} else if (game.getExt() instanceof Ares) {
 			buildingList = new Building[]{new Army(this.player), new Camp(this.player), new Port(this.player), new Farm(this.player)};
 		}
 	}
@@ -44,26 +52,25 @@ public class BuildAction extends Action {
 		build(building, tile);
 	}
 
-
 	/**
 	 * Display the List of available building
 	 *
 	 * @return the List of available building in string format
 	 */
 	private String printBuilding() {
-		String result = "";
-		result += "=====Building=====\n";
+		StringBuilder result = new StringBuilder();
+		result.append("=====Building=====\n");
 		for (int index = 1; index <= buildingList.length; index++) {
-			result += (index + " : " + buildingList[index - 1].getName() + "\n");
+			result.append(index).append(" : ").append(buildingList[index - 1].getName()).append("\n");
 		}
-		result += "===============\n 0 : Cancel";
-		return result;
+		result.append("===============\n 0 : Cancel");
+		return result.toString();
 	}
 
 	/**
 	 * manage the choice of building of the player
 	 *
-	 * @return the building choosen
+	 * @return the building chosen
 	 */
 	private Building chooseBuilding() {
 		int output = ChoiceControl.inputControl(0, this.buildingList.length, printBuilding());
@@ -74,7 +81,7 @@ public class BuildAction extends Action {
 	/**
 	 * manage the choice of tile of the player
 	 *
-	 * @return the tile choosen
+	 * @return the tile chosen
 	 */
 	private Tile chooseTile() {
 		int xPos = ChoiceControl.inputControl(0, this.map.length - 1, "witch tile to choose ? x : ");
@@ -88,14 +95,18 @@ public class BuildAction extends Action {
 	/**
 	 * Add the building to the game with the player's ownership
 	 *
-	 * @param building the building choosen
-	 * @param tile     the tile choosen
+	 * @param building the building chosen
+	 * @param tile     the tile chosen
 	 */
 	private void build(Building building, Tile tile) {
 		if (!canBuild(building)) {
+			// the error message (duh)
+			String errorMessage = "you can't build the building";
 			System.out.println(errorMessage);
 			return;
 		}
+		// the success message
+		String placedMessage = "the building was placed";
 		System.out.println(placedMessage);
 		HashMap<Resource, Integer> cost = building.getCost();
 		for (Resource element : cost.keySet()) {
@@ -112,9 +123,9 @@ public class BuildAction extends Action {
 	}
 
 	/**
-	 * check if there's a missing ressource or a missing quantity
+	 * check if there's a missing resource or a missing quantity
 	 *
-	 * @param building the choosen building
+	 * @param building the chosen building
 	 * @return if the player can buy the item
 	 */
 	public boolean canBuild(Building building) {
@@ -122,7 +133,7 @@ public class BuildAction extends Action {
 		HashMap<Resource, Integer> cost = building.getCost();
 		for (Resource element : cost.keySet()) {
 			if (!playerResources.containsKey(element)) return false;  //Missing resource
-			if (playerResources.get(element) < cost.get(element)) return false; //Not enough ressource
+			if (playerResources.get(element) < cost.get(element)) return false; //Not enough resources
 		}
 		return true;
 	}

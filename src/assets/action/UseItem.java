@@ -6,13 +6,17 @@ import utils.ChoiceControl;
 import java.util.ArrayList;
 import assets.item.*;
 
+/**
+ * class for UseItem
+ */
 public class UseItem extends Action{
 
-	private ArrayList<Item> playerInventory;
+	// the player's inventory
+	private final ArrayList<Item> playerInventory;
 
 	/**
-	 * Build a object Action "UseItem"
-	 * @param player The player that perform the action
+	 * Build an object Action "UseItem"
+	 * @param player The player that performs the action
 	 */
 	public UseItem(Player player){
 		super(player);
@@ -40,19 +44,19 @@ public class UseItem extends Action{
 	 * @return the Inventory in a String format
 	 */
 	public String printInventory(){
-		String result = "";
-		result +="=====Inventory=====\n";
+		StringBuilder result = new StringBuilder();
+		result.append("=====Inventory=====\n");
 		for (int index = 0; index<this.playerInventory.size();index++) {
-			result += (index +" : "+ this.playerInventory.get(index).getName() +"\n");
+			result.append(index).append(" : ").append(this.playerInventory.get(index).getName()).append("\n");
 		}
-		result +="===============\n";
-		return result;
+		result.append("===============\n");
+		return result.toString();
 	}
 
 
 	/**
-	 * Get a Item that the player will chose
-	 * @return the choosen Item
+	 * Get an Item that the player will choose
+	 * @return the chosen Item
 	 */
 	public Item chooseItem(){
 		int output = ChoiceControl.inputControl( 0, this.playerInventory.size()-1,  printInventory());
@@ -63,7 +67,6 @@ public class UseItem extends Action{
 	 * Use the Item
 	 * @param item the item that will be used
 	 */
-	//TODO : how do we use the item ?
 	public void Use(Item item){
 		item.use();
 		this.player.removeItem(item);

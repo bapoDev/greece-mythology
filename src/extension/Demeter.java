@@ -4,6 +4,7 @@ import assets.Resource;
 import core.Game;
 import core.Player;
 import region.Map;
+import region.Tile;
 import region.building.Building;
 import utils.ChoiceControl;
 import assets.action.*;
@@ -15,6 +16,7 @@ import java.util.ArrayList;
  */
 public class Demeter extends Extension {
 
+	// the map
 	private final Map map;
 
 	/**
@@ -36,13 +38,13 @@ public class Demeter extends Extension {
 
 		Player currentPlayer = game.playerList[game.getCurrentTurn()];
 
-		System.out.println("\n==== Player turn : " + currentPlayer.getName() + "(score: " +currentPlayer.getScore() +") ====\n");
-		System.out.println("\n==== Available Resources : " + currentPlayer.getRes() + " ====\n");
+		System.out.println("==== Player turn : " + currentPlayer.getName() + "(score: " +currentPlayer.getScore() +") ====");
+		System.out.println("==== Available Resources : " + currentPlayer.getRes() + " ====");
 
 		// getting available actions for the player
 		ArrayList<Action> availableActions = getAvailableActionsForPlayer(game.getCurrentTurn());
 
-		// show menu
+		// shows the menu
 		for (int i = 0; i < availableActions.size(); i++) {
 			System.out.println(i + " - " + availableActions.get(i).getClass().getSimpleName());
 		}
@@ -60,6 +62,8 @@ public class Demeter extends Extension {
 
 	/**
 	 * return possible actions for the current player
+	 *
+	 * @param playerId the playerID playing the current turn
 	 */
 	private ArrayList<Action> getAvailableActionsForPlayer(int playerId) {
 		Player player = game.playerList[playerId];
@@ -74,7 +78,7 @@ public class Demeter extends Extension {
 			actions.add(new UseItem(player));
 			actions.add(new SkipTurn(player));
 		} else {
-			actions.add(new DemeterBaseAction(player, map, game));
+			actions.add(new DemeterBaseAction(player, map));
 		}
 
 		return actions;
@@ -89,11 +93,17 @@ public class Demeter extends Extension {
 		int buildingPoints = 0;
 		for (int x = 0; x < game.map.length; x++) {
 			for (int y = 0; y < game.map.width; y++) {
-				Building thisBuilding = game.map.getTile(x, y).getBuilding();
-				if (thisBuilding != null && thisBuilding.getOwner() == game.playerList[pID]) {
-					buildingPoints += thisBuilding.points;
-					for (Resource res : thisBuilding.produce().keySet()) {
-						thisBuilding.getOwner().addResources(res, thisBuilding.produce().get(res));
+				Tile thisTile = game.map.getTile(x, y);
+				Building thisBuilding = thisTile.getBuilding();
+				if (thisBuilding != null) {
+					if (thisBuilding.getOwner() == game.playerList[pID] && game.map.islandMap[thisTile.posX][thisTile.posY] != game.playerList[pID].getBaseIsland()) {
+						conqueredIslands++;
+					}
+					if (thisBuilding.getOwner() == game.playerList[pID]) {
+						buildingPoints += thisBuilding.points;
+						for (Resource res : thisBuilding.produce().keySet()) {
+							thisBuilding.getOwner().addResources(res, thisBuilding.produce().get(res));
+						}
 					}
 				}
 			}
@@ -103,6 +113,7 @@ public class Demeter extends Extension {
 
 	/**
 	 * Win condition: 12 points or more
+	 * @param pID the current player
 	 */
 	public boolean checkVictory(int pID) {
 		return game.playerList[pID].getScore() >= 12;

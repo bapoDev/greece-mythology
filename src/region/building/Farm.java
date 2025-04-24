@@ -1,9 +1,7 @@
 package region.building;
 
-import core.Game;
-import core.Player;
 import assets.Resource;
-import region.Tile;
+import core.Player;
 
 import java.util.HashMap;
 
@@ -11,8 +9,6 @@ import java.util.HashMap;
  * Class representing a Farm in Demeter
  */
 public class Farm extends Building {
-	private Game game;
-	private Tile tile;
 
 	/**
 	 * constructor for Farm
@@ -45,15 +41,6 @@ public class Farm extends Building {
 	}
 
 	/**
-	 * Upgrade the building.
-	 * @return the Upgraded building
-	 */
-	public Building upgrade(){
-		Exploitation explo = new Exploitation(this.owner);
-		return explo;
-	}
-
-	/**
 	 * @see Building#toMapIcon()
 	 * @return the map icon
 	 */
@@ -74,7 +61,4 @@ public class Farm extends Building {
 		return res;
 	}
 
-	public void setTile(Tile tile) {
-		this.tile = tile;
-	}
 }

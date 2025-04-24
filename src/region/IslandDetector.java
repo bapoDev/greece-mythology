@@ -6,13 +6,19 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 /**
- * TODO : for later game logic
+ * class for IslandDetector
  */
-public class IslandDetector
-{
+public class IslandDetector {
+	// the map of islands to give to the game
 	private final int[][] islandMap;
+	// the map
 	private final Map map;
 
+	/**
+	 * constructor for IslandDetector
+	 *
+	 * @param map the map
+	 */
 	public IslandDetector(Map map) {
 		this.map = map;
 		this.islandMap = new int[map.length][map.width];
@@ -20,6 +26,8 @@ public class IslandDetector
 
 	/**
 	 * detects the islands and gives them an ID
+	 *
+	 * @param map the map
 	 */
 	public int[][] detectIslands(Map map) {
 		int idAccumulator = 1;
@@ -29,7 +37,7 @@ public class IslandDetector
 				if (islandMap[x][y] == 0) {
 					enqueueTile(x, y, tileQueue, map.length, map.width);
 
-					while(!tileQueue.isEmpty()) {
+					while (!tileQueue.isEmpty()) {
 						int[] current = tileQueue.remove();
 						islandMap[current[0]][current[1]] = idAccumulator;
 						if (map.getTile(current[0], current[1]).getBiome() != Biomes.OCEAN) {
@@ -43,6 +51,15 @@ public class IslandDetector
 		return islandMap;
 	}
 
+	/**
+	 * enqueues all the tiles around the current tile
+	 *
+	 * @param x         the x position of the current tile
+	 * @param y         the y position of the current tile
+	 * @param tileQueue the tile queue to update
+	 * @param length    the length of the map
+	 * @param width     the width of the map
+	 */
 	private void enqueueTile(int x, int y, Queue<int[]> tileQueue, int length, int width) {
 		int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 		for (int[] dir : directions) {

@@ -3,7 +3,7 @@ package extension.ares.objectives;
 import core.Player;
 
 /**
- * TODO : for Livrable 4
+ * interface for the Objectives in Ares
  */
 public interface Objective {
 
@@ -12,4 +12,10 @@ public interface Objective {
      * @return true if the obj is done, false otherwise
      */
 	boolean isDone(Player player);
+
+	/**
+	 * returns the description
+	 * @return the description
+	 */
+	String toText();
 }

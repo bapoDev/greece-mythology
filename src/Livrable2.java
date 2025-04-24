@@ -4,13 +4,19 @@ import region.building.*;
 
 import java.util.Scanner;
 
-
+/**
+ * class for Livrable 2
+ */
 public class Livrable2 {
+    /**
+     * entry-point for Livrable 2
+     * @param args the cmdline args
+     */
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
 
-        if (args.length != 1) {
+        if (args.length != 2) {
             throw new IllegalArgumentException("Wrong number of arguments, expected 1. Usage : \n java -jar Livrable2.jar <size_of_map>");
         } else if (Integer.parseInt(args[0]) < 10) {
             throw new IllegalArgumentException("The map should be equal or bigger than 10.");

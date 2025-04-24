@@ -4,7 +4,14 @@ import core.Player;
 import core.Game;
 import region.Map;
 
+/**
+ * class for Livrable 3 Demeter
+ */
 public class Livrable3Demeter {
+	/**
+	 * entry-point for Livrable 3 Demeter
+	 * @param args the cmdline args
+	 */
 	public static void main(String[] args) {
 		Game game = new Game(10,10, new Player[]{new Player(1, "Flying Whale")});
 		if (args.length != 2) {

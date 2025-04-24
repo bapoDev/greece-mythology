@@ -18,25 +18,33 @@ import utils.ChoiceControl;
 
 import java.util.ArrayList;
 
+import static utils.Dice.rollDice;
+
+/**
+ * class for Ares
+ */
 public class Ares extends Extension {
 
-	private Objective[] objList;
-	private Map map;
+	// the map
+	private final Map map;
 
 	/**
 	 * constructor for Ares
 	 * @param game the game to attach
+	 * @param map  the map of the game
 	 */
 	public Ares (Game game, Map map) {
 		super(game);
-		this.objList = new Objective[3];
-		this.objList[0] = new ArmyObj(game);
-		this.objList[1] = new Conquer(game);
-		this.objList[2] = new Invade(game);
+		// the list of objectives
+		Objective[] objList = new Objective[3];
+		objList[0] = new ArmyObj(game);
+		objList[1] = new Conquer(game);
+		objList[2] = new Invade(game);
 
 		this.map = map;
 		for (Player p : game.playerList) {
 			p.addWarriors(30);
+			p.setObjective(objList[rollDice(objList.length)]);
 		}
 
 		game.setIsPlaying(true);
@@ -52,13 +60,14 @@ public class Ares extends Extension {
 		Player currentPlayer = game.playerList[game.getCurrentTurn()];
 
 		System.out.println("==== Player turn : " + currentPlayer.getName() + " ====");
+		System.out.println("==== Your objective : " + currentPlayer.getObjective().toText() + " ====");
 		System.out.println("==== Number of warriors : " + currentPlayer.getWarriors() + " ====");
 		System.out.println("==== Available Resources : " + currentPlayer.getRes() + " ====");
 
 		// getting available actions for the player
 		ArrayList<Action> availableActions = getAvailableActionsForPlayer(game.getCurrentTurn());
 
-		// show menu
+		// shows the menu
 		for (int i = 0; i < availableActions.size(); i++) {
 			System.out.println(i + " - " + availableActions.get(i).getClass().getSimpleName());
 		}
@@ -75,6 +84,8 @@ public class Ares extends Extension {
 
 	/**
 	 * return possible actions for the current player
+	 *
+	 * @param playerId the playerID that is currently playing
 	 */
 	private ArrayList<Action> getAvailableActionsForPlayer(int playerId) {
 		Player player = game.playerList[playerId];
@@ -87,10 +98,10 @@ public class Ares extends Extension {
 			actions.add(new UpgradeAction(player, map));
 			actions.add(new TradeAction(player));
 			actions.add(new UseItem(player));
-			actions.add(new TrainWarriorAction(player, map));
+			actions.add(new TrainWarriorAction(player));
 			actions.add(new SkipTurn(player));
 		} else {
-			actions.add(new AresBaseAction(player, map, game));
+			actions.add(new AresBaseAction(player, map));
 		}
 
 		return actions;
@@ -103,11 +114,15 @@ public class Ares extends Extension {
 	 */
 	private void objectiveDone(int playerId) {
 		Player player = game.playerList[playerId];
-		if (objList[playerId].isDone(player)) {
+		if (player.getObjective().isDone(player)) {
 			game.endGame(player);
 		}
 	}
 
+	/**
+	 * checks the map every turn
+	 * @param pID the ID of the player
+	 */
 	private void checkMap(int pID) {
 		for (int x = 0; x < map.length; x++) {
 			for (int y = 0; y < map.width; y++) {

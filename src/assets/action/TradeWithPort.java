@@ -2,14 +2,15 @@ package assets.action;
 
 import assets.Resource;
 import core.Player;
-import region.Map;
 
+/**
+ * class for TradeWithPort
+ */
 public class TradeWithPort extends TradeAction{
 
-	Map map;
     /**
-	 * Build a object "TradeWithPort"
-	 * @param player The player that perform the action
+	 * Build an object "TradeWithPort"
+	 * @param player The player that performs the action
 	 */
     public TradeWithPort(Player player){
         super(player);
@@ -34,7 +35,7 @@ public class TradeWithPort extends TradeAction{
 			System.out.println("The Action was cancelled");
 			return;
 		}
-		System.out.println("\nSelect a resource to recive\n");
+		System.out.println("\nSelect a resource to receive\n");
 		Resource newResource = resourceToTrade();
 		if (newResource == null) {
 			System.out.println("The Action was cancelled");

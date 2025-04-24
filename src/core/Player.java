@@ -5,26 +5,34 @@ import java.util.HashMap;
 import assets.Resource;
 import  assets.action.*;
 import assets.item.Item;
-import region.building.Building;;
+import extension.ares.objectives.Objective;
+import region.building.Building;
 
 /**
  * Class representing a player in the game.
- * <p>
- * Each player has an inventory of resources, buildings, and specific attributes based on the game mode (Ares or Demeter). 
- * The player can perform actions such as gathering resources, exchanging them, and constructing buildings. 
- * The class also handles victory conditions.
  */
 public class Player {
+	// the playerID
 	private final int playerId;
+	// the player's name
 	private final String name;
+	// the player's resources
 	private final HashMap<Resource, Integer> resources;
+	// the player's inventory
 	private final ArrayList<Item> inventory;
+	// the list of buildings owned by the player
 	private final ArrayList<Building> buildingsList;
-	private final String objective;
+	// the objective of the player, only used for Ares
+	private Objective objective;
+	// the possible actions for the player
 	private final ArrayList<Action> actionList;
+	// the score, for Demeter only
 	private int score;
+	// if the player has a port or not
 	private boolean hasPort = false;
+	// the player's base island ID, the base island is the first island the player chose
 	private int baseIsland;
+	// the number of warriors
 	private int warriors;
 
 	/**
@@ -41,17 +49,16 @@ public class Player {
 		this.resources.put(Resource.SHEEP, 0);
 		this.resources.put(Resource.WHEAT, 0);
 		this.resources.put(Resource.ORES, 0);
-		this.inventory = new ArrayList<Item>();
-		this.buildingsList = new ArrayList<Building>();
+		this.inventory = new ArrayList<>();
+		this.buildingsList = new ArrayList<>();
 		this.score = 0;
-		this.objective = null;
-		this.actionList = new ArrayList<Action>();
+		this.actionList = new ArrayList<>();
 	}
 
 
 	/**
 	 * Add an action to the action list
-	 * @param pAction the choosen action
+	 * @param pAction the chosen action
 	 */
 	public void addAction(Action pAction){
 		this.actionList.add(pAction);
@@ -85,7 +92,7 @@ public class Player {
 	}
 
 	/**
-	 * Add a item to the player's inventory.
+	 * Add an item to the player's inventory.
 	 *
 	 * @param item the item to add
 	 */
@@ -94,7 +101,7 @@ public class Player {
 	}
 
 	/**
-	 * remove a item to the player's inventory.
+	 * remove an item to the player's inventory.
 	 *
 	 * @param item the item to remove
 	 */
@@ -218,31 +225,75 @@ public class Player {
 		this.score = score;
 	}
 
+	/**
+	 * returns the port status
+	 * @return the port status
+	 */
 	public boolean getHasPort() {
 		return this.hasPort;
 	}
 
+	/**
+	 * sets if the player has a port, updated every turn
+	 * @param b true if the player has a port, false otherwise
+	 */
 	public void setHasPort(boolean b) {
 		this.hasPort = b;
 	}
 
+	/**
+	 * returns the base island
+	 * @return the base island
+	 */
 	public int getBaseIsland() {
 		return baseIsland;
 	}
 
+	/**
+	 * sets the base island for the player
+	 * @param baseIsland the island ID
+	 */
 	public void setBaseIsland(int baseIsland) {
 		this.baseIsland = baseIsland;
 	}
 
+	/**
+	 * returns the number of warriors
+	 * @return the number of warriors
+	 */
 	public int getWarriors() {
 		return this.warriors;
 	}
 
+	/**
+	 * adds a certain number of warriors to the player's inventory
+	 * @param numberOfWarriors the number of warriors to add
+	 */
 	public void addWarriors(int numberOfWarriors) {
 		this.warriors += numberOfWarriors;
 	}
 
+	/**
+	 * remove a certain number of warriors to the player's inventory
+	 * @param i the number of warriors to remove
+	 */
 	public void removeWarriors(int i) {
 		this.warriors -= i;
+	}
+
+	/**
+	 * sets the objective
+	 * @param obj the objective
+	 */
+	public void setObjective(Objective obj) {
+		this.objective = obj;
+	}
+
+	/**
+	 * returns the objective
+	 * @return the objective
+	 */
+	public Objective getObjective() {
+		return this.objective;
 	}
 }
