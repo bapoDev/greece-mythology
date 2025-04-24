@@ -80,7 +80,7 @@ The actions are mostly done, the map is now fixed to show the coordinates and th
 The tests are not all done, there are some bit of workarounds for now to achieve some required behavior for this deliverable.
 The docs are incomplete and will be worked on (will delete when done)
 
-### How to launch the game ?
+### How to launch the game?
 To compile the source code, the docs and the test, you can type the command :
 
 ``` 
@@ -93,9 +93,55 @@ The command should tell you how to launch the jar-
 
 ## Deliverable  4
 
+### UML
+
+<img src="../images/UML_Mita.png" alt="diagram final">
+
 ### Achievement of objectives
 
+The games work both... but there's a catch!
+We've changed the rules (oh no!).
+Actually, we made the games actually last so you can use every feature instead of winning in three turns.
+So Demeter still works like it should.
+Ares on the other hand has a fixed limit of warriors in Armies and Camps (10 and 15 respectively).
+The battles can destroy farms so you can regulate the market and now the battle system is a bit different
+(but not unbalanced !).
+
+So now we had the instruction to use a ListChooser we were given, but since we're bad students, we made our own version!
+On the other hand, we used the same algorithm for the island detection which is now done.
+We also made the objectives system for Ares which is literally just predicates that are being run every turn.
+
+The test coverage is pretty good, could be better but there are a lot of getters,
+so it definitely underestimates the number of tests.
+
+
 ### Remaining issues to be resolved
+
+We had no time to make the Items work entirely, it might do something unexpected or not work at all... 
+Even after all those hours of work (around 30 hours the last 3 days !!!!!!!)
+we didn't have time to make all the aspects in the game,
+which is why we don't have another system for Ares.
+
+### How to launch the game ???
+
+Well, here we also changed the rules, we made a launcher back in the first few commits,
+and we didn't want to change a convenient system for two different executables, this is the same but with a menu...
+
+To launch the game, easy, simply do this once :
+```bash
+make generateJar
+```
+This generates the documentation, runs the tests and compiles the whole code and creates the executable.
+
+And then :
+```bash
+make jar
+```
+To launch the game :3
+
+### Abandoned parts of the project (outside the subject)
+There is still a "proof of concept" of a GUI in another branch if you want to take a look. 
+
 
 # Logbook
 

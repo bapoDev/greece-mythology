@@ -16,17 +16,13 @@ import java.util.ArrayList;
  */
 public class Demeter extends Extension {
 
-	// the map
-	private final Map map;
-
 	/**
 	 * the constructor for Demeter
 	 * @param game the game object
 	 * @param map the map
 	 */
 	public Demeter(Game game, Map map) {
-		super(game);
-		this.map = map;
+		super(game, map);
 	}
 
 	/**

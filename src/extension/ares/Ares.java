@@ -25,23 +25,19 @@ import static utils.Dice.rollDice;
  */
 public class Ares extends Extension {
 
-	// the map
-	private final Map map;
-
 	/**
 	 * constructor for Ares
 	 * @param game the game to attach
 	 * @param map  the map of the game
 	 */
 	public Ares (Game game, Map map) {
-		super(game);
+		super(game, map);
 		// the list of objectives
 		Objective[] objList = new Objective[3];
 		objList[0] = new ArmyObj(game);
 		objList[1] = new Conquer(game);
 		objList[2] = new Invade(game);
 
-		this.map = map;
 		for (Player p : game.playerList) {
 			p.addWarriors(30);
 			p.setObjective(objList[rollDice(objList.length)-1]);
