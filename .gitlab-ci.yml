@@ -46,3 +46,10 @@ livrable 3:
     - echo "JAR generation"
     - make livrable3ares
     - make livrable3demeter
+
+livrable 4:
+  stage: package
+  script:
+    - echo "JAR generation"
+    - make generateJar
+    - make livrable3demeter
