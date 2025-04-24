@@ -44,7 +44,7 @@ public class Ares extends Extension {
 		this.map = map;
 		for (Player p : game.playerList) {
 			p.addWarriors(30);
-			p.setObjective(objList[rollDice(objList.length)]);
+			p.setObjective(objList[rollDice(objList.length)-1]);
 		}
 
 		game.setIsPlaying(true);

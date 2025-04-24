@@ -59,7 +59,7 @@ public class TradeAction extends Action {
 	 * Display the Player's resource in String format
 	 * @return the Player's resources in String format
 	 */
-	private String printResource(){
+	String printResource(){
 		StringBuilder result = new StringBuilder();
 		result.append("=====Resources=====\n");
 		for (int index = 0; index<=this.playerResources.length-1;index++) {

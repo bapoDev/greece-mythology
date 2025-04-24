@@ -55,7 +55,7 @@ public class DemeterBaseAction extends Action {
 	 * @param building the building chosen
 	 * @param tile     the tile chosen
 	 */
-	private void build(Building building, Tile tile) {
+	void build(Building building, Tile tile) {
 		if (tile == null) return;
 		// the success message
 		String placedMessage = "the building was placed";

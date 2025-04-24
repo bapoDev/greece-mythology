@@ -28,6 +28,7 @@ public class IslandDetector {
 	 * detects the islands and gives them an ID
 	 *
 	 * @param map the map
+	 * @return int[][] containing the island IDs
 	 */
 	public int[][] detectIslands(Map map) {
 		int idAccumulator = 1;

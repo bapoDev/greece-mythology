@@ -110,8 +110,8 @@ public class DebugMenu{
         player1.addResources(Resource.WHEAT, 20);
         Action choosenAction = player1.getAction(0);
         choosenAction.run();
-        System.out.println(player1.getBuildingList().getFirst().toString());
-        System.out.println(player1.getBuildingList().getFirst().getOwner());
+        System.out.println(player1.getBuildingList().get(0).toString());
+        System.out.println(player1.getBuildingList().get(0).getOwner());
 
     }
 }

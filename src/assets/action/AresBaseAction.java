@@ -54,7 +54,7 @@ public class AresBaseAction extends Action {
 	 * @param building the chosen building
 	 * @param tile     the chosen tile
 	 */
-	private void build(Building building, Tile tile) {
+	void build(Building building, Tile tile) {
 		if (tile == null) return;
 		// the message saying the building was placed successfully
 		String placedMessage = "the building was placed";

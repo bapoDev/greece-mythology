@@ -21,6 +21,7 @@ public class AttackAction extends Action{
     /**
 	 * Builds an object "AttackAction"
 	 * @param player The player that performs the action
+	 * @param game the game
 	 */
     public AttackAction(Player player, Game game){
         super(player);

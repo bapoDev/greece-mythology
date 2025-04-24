@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import extension.Extension;
 import region.Map;
 
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+
 public class GameTest {
 
 	@Test
@@ -28,10 +31,16 @@ public class GameTest {
 
 	@Test
 	public void testEndGame() {
+		InputStream sysInBackup = System.in;
+		ByteArrayInputStream in = new ByteArrayInputStream("0".getBytes());
+		System.setIn(in);
+
 		Player[] players = { new Player(0, "Player1"), new Player(1, "Player2") };
 		Game game = new Game(10, 10, players);
 		game.endGame(players[0]);
 		assertFalse(game.getIsPlaying());
+
+		System.setIn(sysInBackup);
 	}
 
 	@Test

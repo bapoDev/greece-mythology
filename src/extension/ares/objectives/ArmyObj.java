@@ -25,7 +25,7 @@ public class ArmyObj implements Objective{
      * @return true if the objective is done, false otherwise
      */
     public boolean isDone(Player player) {
-        return player.getWarriors() > 50;
+        return player.getWarriors() >= 50;
     }
 
     /**

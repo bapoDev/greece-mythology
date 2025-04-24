@@ -15,6 +15,7 @@ public class BuyAction extends Action {
 	/**
 	 * Build a object "BuyAction"
 	 * @param pPlayer The player that performs the action
+	 * @param game the game
 	 */
     public BuyAction(Player pPlayer, Game game) {
         super(pPlayer);

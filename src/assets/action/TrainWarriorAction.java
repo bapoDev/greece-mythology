@@ -25,10 +25,10 @@ public class TrainWarriorAction extends Action {
 	@Override
 	public void run() {
 		Scanner scanner = new Scanner(System.in);
-		System.out.println("How many warriors do you want to buy ? (Cost : 2 Wheat, 1 Ore, 2 Sheep)");
+		System.out.println("How many pack of 5 warriors do you want to buy ? (Cost : 2 Wheat, 1 Ore, 2 Sheep for 5)");
 		int numberOfWarriors = scanner.nextInt();
 		if (player.getResources().get(Resource.SHEEP) >= numberOfWarriors * 2 && player.getResources().get(Resource.ORES) >= numberOfWarriors && player.getResources().get(Resource.WHEAT) >= numberOfWarriors * 2) {
-			player.addWarriors(numberOfWarriors);
+			player.addWarriors(numberOfWarriors*5);
 			player.removeResources(Resource.SHEEP, 2*numberOfWarriors);
 			player.removeResources(Resource.ORES, numberOfWarriors);
 			player.removeResources(Resource.WHEAT, 2*numberOfWarriors);

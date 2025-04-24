@@ -19,7 +19,7 @@ public class BuildAction extends Action {
 	// the map
 	private final Map map;
 	// the list of buildings that can be built
-	private Building[] buildingList;
+	Building[] buildingList;
 
 	/**
 	 * constructor for BuildAction
@@ -72,7 +72,7 @@ public class BuildAction extends Action {
 	 *
 	 * @return the building chosen
 	 */
-	private Building chooseBuilding() {
+	Building chooseBuilding() {
 		int output = ChoiceControl.inputControl(0, this.buildingList.length, printBuilding());
 		if (output == 0) return null;
 		return this.buildingList[output - 1];
@@ -83,7 +83,7 @@ public class BuildAction extends Action {
 	 *
 	 * @return the tile chosen
 	 */
-	private Tile chooseTile() {
+	Tile chooseTile() {
 		int xPos = ChoiceControl.inputControl(0, this.map.length - 1, "witch tile to choose ? x : ");
 		int yPos = ChoiceControl.inputControl(0, this.map.width - 1, "witch tile to choose ? y : ");
 		if (this.player.getBaseIsland() == 0) this.player.setBaseIsland(map.islandMap[xPos][yPos]);
@@ -98,7 +98,7 @@ public class BuildAction extends Action {
 	 * @param building the building chosen
 	 * @param tile     the tile chosen
 	 */
-	private void build(Building building, Tile tile) {
+	public void build(Building building, Tile tile) {
 		if (!canBuild(building)) {
 			// the error message (duh)
 			String errorMessage = "you can't build the building";

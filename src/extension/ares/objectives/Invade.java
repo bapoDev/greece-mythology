@@ -16,7 +16,7 @@ public class Invade implements Objective{
 	// the game
 	private final Game game;
 	// the goal islandID
-	private final int goal;
+	final int goal;
 
 	/**
 	 * constructor for Invade
@@ -33,7 +33,7 @@ public class Invade implements Objective{
 				}
 			}
 		}
-		this.goal = islandList.get(rollDice(islandList.toArray().length));
+		this.goal = islandList.get(rollDice(islandList.toArray().length)-1);
 	}
 
 	/**
