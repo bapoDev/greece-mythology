@@ -9,6 +9,7 @@ jar: generateJar
 	@java -jar Mita.jar
 
 generateJar: cls
+	@mkdir -p jar
 	@echo "compiling jar file"
 	@jar cfe jar/Mita.jar core.Launcher -C classes .
 
@@ -31,12 +32,15 @@ test: cls
 	@java -jar junit-console.jar -classpath test:classes -scan-classpath --reports-dir=test-results
 
 livrable2: cls
+	@mkdir -p jar
 	@jar cvfe jar/Livrable2.jar Livrable2 -C classes .
 
 livrable3ares: cls
+	@mkdir -p jar
 	@jar cvfe jar/Livrable3Ares.jar Livrable3Ares -C classes .
 
 livrable3demeter: cls
+	@mkdir -p jar	
 	@jar cvfe jar/Livrable3Demeter.jar Livrable3Demeter -C classes .
 
 
