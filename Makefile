@@ -8,33 +8,40 @@ jar: generateJar
 	@echo "execute jar"
 	@java -jar Mita.jar
 
-generateJar: compile
+generateJar: cls
 	@echo "compiling jar file"
-	@jar cfe Mita.jar Launcher -C classes .
+	@jar cfe jar/Mita.jar core.Launcher -C classes .
 
 doc:
 	@echo "generation of the docs"
 	@javadoc -sourcepath src -subpackages assets utils region region.building -d docs
 
-compile:
+cls:
 	@javac -sourcepath src src/*.java src/*/*.java -d classes
 
-exec: compile
+exec: cls
 	@echo "execution of the program"
 	@java -classpath classes Launcher
 
-test: compile
+test: cls
 	@javac -classpath junit-console.jar:classes test/region/*.java
 	@javac -classpath junit-console.jar:classes test/extension/*.java
 	@javac -classpath junit-console.jar:classes test/assets/*.java
 	@javac -classpath junit-console.jar:classes test/assets/action/*.java
 	@java -jar junit-console.jar -classpath test:classes -scan-classpath --reports-dir=test-results
 
-livrable2: compile
-	@jar cvfe Livrable2.jar Livrable2 -C classes .
+livrable2: cls
+	@jar cvfe jar/Livrable2.jar Livrable2 -C classes .
 
-livrable3ares: compile
-	@jar cvfe Livrable3Ares.jar Livrable3Ares -C classes .
+livrable3ares: cls
+	@jar cvfe jar/Livrable3Ares.jar Livrable3Ares -C classes .
 
-livrable3demeter: compile
-	@jar cvfe Livrable3Demeter.jar Livrable3Demeter -C classes .
+livrable3demeter: cls
+	@jar cvfe jar/Livrable3Demeter.jar Livrable3Demeter -C classes .
+
+
+clean:
+	@echo "Removing temporary files..."
+	@rm -rf classes
+	@rm -rf docs
+	@rm -rf test-results

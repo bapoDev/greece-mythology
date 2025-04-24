@@ -16,7 +16,7 @@ Compilation:
   stage: build
   script:
     - echo "Compilation of the project"
-    - make compile
+    - make cls
 
 Doc:
   stage: build
