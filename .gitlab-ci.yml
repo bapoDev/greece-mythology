@@ -32,7 +32,7 @@ test:
   artifacts:
     when: always
     reports:
-      junit: test-results/TEST-junit-jupiter.xml
+      junit: tests-results/TEST-junit-jupiter.xml
 
 livrable 2:
   stage: package
