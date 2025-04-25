@@ -7,7 +7,7 @@
 - [Mathéo CASTRE](matheo.castre.etu@univ-lille.fr)
 - [Antoine DIREZ](antoine.direz.etu@univ-lille.fr)
 - [Maxence MAGRAS](maxence.magras.etu@univ-lille.fr)
-- [Axelle VIANDIER](axelle.viandier2.etu@univ-lille.fr)
+- [Mohamed Saad Dia Eddine ](mohamedsaad.diaeddine.etu@univ-lille.fr)
 
 # Subject
 
