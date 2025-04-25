@@ -1,13 +1,13 @@
 package core;
 
+import extension.Extension;
 import extension.ares.Ares;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import extension.Extension;
-import region.Map;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameTest {
 

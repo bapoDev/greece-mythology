@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import region.Map;
 import region.Tile;
 import region.building.Army;
-import region.building.Building;
 import region.building.Farm;
 
 import java.io.ByteArrayInputStream;

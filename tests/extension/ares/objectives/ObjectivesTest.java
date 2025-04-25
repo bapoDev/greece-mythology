@@ -2,14 +2,14 @@ package extension.ares.objectives;
 
 import core.Game;
 import core.Player;
-import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import region.Map;
 import region.Tile;
 import region.building.Farm;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ObjectivesTest {
 

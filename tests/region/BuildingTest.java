@@ -1,14 +1,14 @@
 package region;
 
 import core.Player;
-import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
-import region.building.Port;
 import region.building.Exploitation;
 import region.building.Farm;
+import region.building.Port;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class BuildingTest {
 
