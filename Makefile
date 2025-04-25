@@ -1,4 +1,4 @@
-all: doc test livrable2
+all: doc tests livrable2
 	@#@echo "All done, to launch the program either use \"make exec\" or \"make jar\""
 	@echo "All done, to launch the jar livrable2 use \"java -jar Livrable2.jar <sizeOfMap>\""
 	@echo "All done, to launch the jar livrable3Ares use \"java -jar Livrable3Ares.jar <sizeOfMap>\""
@@ -24,12 +24,12 @@ exec: cls
 	@echo "execution of the program"
 	@java -classpath classes Launcher
 
-test: cls
-	@javac -classpath junit-console.jar:classes test/region/*.java
-	@javac -classpath junit-console.jar:classes test/extension/*.java
-	@javac -classpath junit-console.jar:classes test/assets/*.java
-	@javac -classpath junit-console.jar:classes test/assets/action/*.java
-	@java -jar junit-console.jar -classpath test:classes -scan-classpath --reports-dir=test-results
+tests: cls
+	@javac -classpath junit-console.jar:classes tests/region/*.java
+	@javac -classpath junit-console.jar:classes tests/extension/*.java
+	@javac -classpath junit-console.jar:classes tests/assets/*.java
+	@javac -classpath junit-console.jar:classes tests/assets/action/*.java
+	@java -jar junit-console.jar -classpath tests:classes -scan-classpath --reports-dir=tests-results
 
 livrable2: cls
 	@mkdir -p jar
@@ -48,4 +48,4 @@ clean:
 	@echo "Removing temporary files..."
 	@rm -rf classes
 	@rm -rf docs
-	@rm -rf test-results
+	@rm -rf tests-results
