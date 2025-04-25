@@ -6,7 +6,7 @@ all: doc test livrable2
 
 jar: generateJar
 	@echo "execute jar"
-	@java -jar Mita.jar
+	@java -jar jar/Mita.jar
 
 generateJar: cls
 	@mkdir -p jar
