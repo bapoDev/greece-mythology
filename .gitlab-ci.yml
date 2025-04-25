@@ -52,4 +52,4 @@ livrable 4:
   script:
     - echo "JAR generation"
     - make generateJar
-    - make livrable3demeter
+    - make jar
