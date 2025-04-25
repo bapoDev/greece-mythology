@@ -27,7 +27,7 @@ Un lien vers une image de l'UML doit être fourni ( une photo d'un diagramme UML
 
 We've made a Diagram with the world generation and the ressources
 
-<img src="../images/Diagram_V0.1.png" alt="diagram V0.1">
+<img src="../uml/Livrable1.png" alt="diagram deliverable 1">
 
 ### Remaining issues to be resolved
 We are missing the Biome and Building class and the class name doesn't match the one in the diagram
@@ -39,7 +39,7 @@ We've decided that we would make an abstract class "Building" to represent the c
 And then create children class that will implement the Building class.
 
 ### UML
-<img src="../images/Diagram_V0.3.png" alt="diagram V0.3">
+<img src="../uml/Livrable2.png" alt="diagram deliverable 2">
 
 ### How to launch the game ?  
 To compile the source code, the docs and the test, you can type the command :  
@@ -58,7 +58,7 @@ The command should tell you how to launch the jar
 ## Deliverable  3
 
 ### UML
-<img src="../images/uml3.drawio.png" alt="diagram v0.4">
+<img src="../uml/Livrable3.png" alt="diagram deliverable 3">
 
 ### Choices and Modelisation
 We chose to make the actions in an abstract class that is inherited by all the possible actions in every game
@@ -95,7 +95,7 @@ The command should tell you how to launch the jar-
 
 ### UML
 
-<img src="../images/UML_Mita.png" alt="diagram final">
+<img src="../uml/UML.png" alt="diagram final">
 
 ### Achievement of objectives
 
