@@ -28,7 +28,7 @@ test:
   stage: test
   script:
     - echo "Execution of the tests"
-    - make test
+    - make tests
   artifacts:
     when: always
     reports:
